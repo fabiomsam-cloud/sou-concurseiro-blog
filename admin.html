@@ -230,6 +230,7 @@
         <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">Ver blog ↗</a>
         <button class="btn btn-sm" id="btn-metrics" type="button">📊 Métricas comerciais</button>
         <button class="btn btn-sm" id="btn-depoimentos" type="button">🎬 Depoimentos</button>
+        <button class="btn btn-sm" id="btn-leads" type="button">💬 Leads WhatsApp</button>
         <button class="btn btn-sm" id="btn-config" type="button">Identidade visual</button>
         <button class="btn btn-sm" id="btn-logout" type="button">Sair</button>
       </span>
@@ -434,6 +435,7 @@
     if (showConfig) renderConfig();
     else if (showMetrics) renderMetrics();
     else if (showDepoimentos) renderDepoimentos();
+    else if (showLeads) renderLeads();
     else if (editingId) renderForm(editingId);
     else renderList();
   }
@@ -1229,6 +1231,68 @@
     return { mentoria_nome: "", aluno_nome: "", aluno_contexto: "", youtube_id: "", citacao: "", ordem: "", status: "ativo" };
   }
 
+  // Leads de WhatsApp capturados pelo mini-formulário "Prefere que a gente
+  // te chame no WhatsApp sobre essa mentoria?" que aparece em todo CTA de
+  // Mentoria Elite no blog (ver leadCaptureHtml()/submitLeadWhatsapp() em
+  // index.html). O público só INSERE na tabela (RLS anon insert-only);
+  // esta tela é a única forma de ler o que foi capturado.
+  let showLeads = false; // true = tela de Leads WhatsApp
+  let LEADS = [];
+
+  async function loadLeads(){
+    const res = await authFetch("/rest/v1/leads_whatsapp?select=*&order=created_at.desc");
+    if (!res.ok) throw new Error("Não foi possível carregar os leads.");
+    LEADS = await res.json();
+  }
+
+  function renderLeads(){
+    let html = '<div class="toolbar"><h1>Leads WhatsApp ('+LEADS.length+')</h1>' +
+      '<button class="btn btn-sm" id="btn-leads-back">← Voltar</button></div>';
+    html += '<div class="hint" style="margin:-8px 0 16px;">Contatos deixados no mini-formulário de WhatsApp dentro das matérias com Mentoria Elite. Ninguém é avisado automaticamente — chame pelo WhatsApp e depois marque como atendido (exclui da lista).</div>';
+
+    if (!LEADS.length){
+      html += '<div class="empty">Nenhum lead capturado ainda.</div>';
+    } else {
+      LEADS.forEach(l => {
+        const dt = new Date(l.created_at);
+        const dataFmt = dt.toLocaleDateString("pt-BR") + " " + dt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+        const waDigits = (l.whatsapp || "").replace(/\D/g, "");
+        const waLink = waDigits ? "https://wa.me/55" + waDigits : null;
+        html += '<div class="post-row">' +
+          '<div class="post-body">' +
+            '<div class="post-title">' + esc(l.nome || "(sem nome)") + ' — ' + esc(l.whatsapp || "") + '</div>' +
+            '<div class="post-meta">' +
+              '<span>' + esc(l.mentoria_nome || "—") + '</span>' +
+              (l.post_id ? '<span>post: ' + esc(l.post_id) + '</span>' : '') +
+              (l.posicao ? '<span>posição: ' + esc(l.posicao) + '</span>' : '') +
+              '<span>' + dataFmt + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="post-actions">' +
+            (waLink ? '<a class="btn btn-sm" href="'+waLink+'" target="_blank" rel="noopener">Abrir WhatsApp</a>' : '') +
+            '<button class="btn btn-sm btn-danger" data-lead-del="'+l.id+'">Marcar como atendido</button>' +
+          '</div>' +
+        '</div>';
+      });
+    }
+    $("#main-app").innerHTML = html;
+    $("#btn-leads-back").addEventListener("click", () => { showLeads = false; render(); });
+    document.querySelectorAll("[data-lead-del]").forEach(el => {
+      el.addEventListener("click", () => deleteLead(parseInt(el.dataset.leadDel, 10)));
+    });
+  }
+
+  async function deleteLead(id){
+    if (!confirm("Marcar esse lead como atendido? Ele some da lista (não dá pra desfazer).")) return;
+    try {
+      const res = await authFetch("/rest/v1/leads_whatsapp?id=eq." + id, { method: "DELETE" });
+      if (!res.ok) throw new Error("Falha ao remover (HTTP " + res.status + ")");
+      await loadLeads();
+      toast("Lead marcado como atendido.");
+      renderLeads();
+    } catch(e){ toast(e.message, true); }
+  }
+
   function renderDepoimentoForm(id){
     const isNew = id === "__new__";
     const d = isNew ? blankDepoimento() : (DEPOIMENTOS.find(x => x.id === id) || blankDepoimento());
@@ -1601,6 +1665,7 @@
     showConfig = which === "config";
     showMetrics = which === "metrics";
     showDepoimentos = which === "depoimentos";
+    showLeads = which === "leads";
     editingId = null;
     if (which !== "depoimentos") depoEditingId = null;
   }
@@ -1611,6 +1676,11 @@
     goToScreen("depoimentos");
     render();
     loadDepoimentos().then(() => { if (showDepoimentos) renderDepoimentos(); }).catch(e => toast(e.message, true));
+  });
+  $("#btn-leads").addEventListener("click", () => {
+    goToScreen("leads");
+    render();
+    loadLeads().then(() => { if (showLeads) renderLeads(); }).catch(e => toast(e.message, true));
   });
 
   function applyThemeLabel(){
