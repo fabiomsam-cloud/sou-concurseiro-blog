@@ -97,6 +97,7 @@
   setTimeout(()=>{T.notifications.push({id:'n3',data:{to:'demo',from:'bruno',type:'mention',k:'cards',item:'c3',ref:null,t:'Matéria SEO: edital PC-AM',text:'mencionou você em um comentário: "@Você pode revisar o título?"',at:Date.now(),done:false,cleared:false}});fire('notifications')},12000);
 })();
 </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=add_reaction,alarm,arrow_downward,arrow_upward,assignment,attach_file,badge,bolt,brush,calendar_month,celebration,chat_bubble,check,check_box,check_box_outline_blank,checklist,close,cloud,cloud_download,content_copy,contrast,dark_mode,delete,description,download,edit,edit_note,event,expand_more,extension,flag,folder,format_align_center,format_align_left,format_align_right,format_clear,format_list_bulleted,format_list_numbered,front_hand,group,history,hourglass_empty,inventory_2,light_mode,link,location_on,monitoring,notes,notifications,notifications_off,open_in_new,palette,pause,person,person_add,photo_camera,play_arrow,push_pin,replay,reply,restore_from_trash,rocket_launch,schedule,sentiment_satisfied,settings,slideshow,smart_display,sticky_note_2,table_chart,task_alt,timer,view_kanban,view_sidebar,visibility,warning&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ferramenta de trabalho, direta, sem enfeite
@@ -141,7 +142,7 @@ button{cursor:pointer}
 <header class="top">
   <span class="dot"></span>
   <h1 id="bname" title="Renomear quadro">Sou Demanda</h1>
-  <div class="who"><span class="sync ok" id="syncSt" aria-live="polite">✓ Salvo</span><button id="modeBtn" title="Trocar entre claro, escuro e automático">◐ Automático</button><button id="meBtn">Minha conta</button></div>
+  <div class="who"><span class="sync ok" id="syncSt" aria-live="polite"><span class="ms">check</span> Salvo</span><button id="modeBtn" title="Trocar entre claro, escuro e automático"><span class="ms">contrast</span> Automático</button><button id="meBtn">Minha conta</button></div>
 </header>
 <div class="note" id="note"></div>
 
@@ -227,16 +228,16 @@ button{cursor:pointer}
 <div class="shell">
 <nav class="side" aria-label="Menu">
   <small>MENU</small>
-  <a href="#caixa-de-entrada" id="t-inbox"><span class="ico">🔔</span>Caixa de entrada<span class="nbadge" id="nbadge"></span></a>
-  <a href="#demandas" id="t-dem"><span class="ico">▦</span>Demandas</a>
-  <a href="#linha-editorial" id="t-cal"><span class="ico">📅</span>Linha editorial</a>
-  <a href="#agora" id="t-now"><span class="ico">⚡</span>Agora</a>
-  <a href="#blueprint" id="t-bp"><span class="ico">🗺️</span>Blueprint</a>
-  <a href="#rascunhos" id="t-notes"><span class="ico">📝</span>Rascunhos</a>
+  <a href="#caixa-de-entrada" id="t-inbox"><span class="ico"><span class="ms">notifications</span></span>Caixa de entrada<span class="nbadge" id="nbadge"></span></a>
+  <a href="#demandas" id="t-dem"><span class="ico"><span class="ms">view_kanban</span></span>Demandas</a>
+  <a href="#linha-editorial" id="t-cal"><span class="ico"><span class="ms">calendar_month</span></span>Linha editorial</a>
+  <a href="#agora" id="t-now"><span class="ico"><span class="ms">bolt</span></span>Agora</a>
+  <a href="#blueprint" id="t-bp"><span class="ico"><span class="ms">flag</span></span>Blueprint</a>
+  <a href="#rascunhos" id="t-notes"><span class="ico"><span class="ms">edit_note</span></span>Rascunhos</a>
   <hr>
-  <a href="#desempenho" id="t-perf"><span class="ico">📊</span>Desempenho</a>
-  <button id="histBtn" style="display:none" title="Tudo o que foi feito no quadro"><span class="ico">🕘</span>Histórico</button>
-  <button id="team" style="display:none" title="Equipe, colunas, etiquetas e formatos"><span class="ico">⚙</span>Configurações</button>
+  <a href="#desempenho" id="t-perf"><span class="ico"><span class="ms">monitoring</span></span>Desempenho</a>
+  <button id="histBtn" style="display:none" title="Tudo o que foi feito no quadro"><span class="ico"><span class="ms">history</span></span>Histórico</button>
+  <button id="team" style="display:none" title="Equipe, colunas, etiquetas e formatos"><span class="ico"><span class="ms">settings</span></span>Configurações</button>
 </nav>
 <div class="mainwrap">
 <section class="view" id="v-inbox">
@@ -252,7 +253,7 @@ button{cursor:pointer}
     <select id="flab" aria-label="Filtrar por etiqueta"></select>
     <button class="chip" id="mine" aria-pressed="false">Minhas tarefas</button>
     <button class="chip" id="late" aria-pressed="false">Atrasadas</button>
-    <button class="chip" id="archBtn" title="Demandas arquivadas e excluídas">🗄 Arquivo</button>
+    <button class="chip" id="archBtn" title="Demandas arquivadas e excluídas"><span class="ms">inventory_2</span> Arquivo</button>
     <span class="count" id="count"></span>
   </div>
   <main class="board" id="board"><p class="empty">Carregando o quadro…</p></main>
@@ -298,22 +299,22 @@ button{cursor:pointer}
     <select id="ysel" class="msel" aria-label="Ano"></select>
     <button class="chip" id="next" aria-label="Próximo mês">›</button>
     <button class="chip" id="hoje">Hoje</button>
-    <button class="chip" id="jump">📅 Ir para data</button>
+    <button class="chip" id="jump"><span class="ms">event</span> Ir para data</button>
     <select id="fper" aria-label="Filtrar por perfil"></select>
     <select id="ffor" aria-label="Filtrar por formato"></select>
     <select id="fsta" aria-label="Filtrar por status"></select>
     <button class="chip" id="pmine" aria-pressed="false">Meus posts</button>
-    <button class="chip" id="parchBtn" title="Posts arquivados e excluídos">🗄 Arquivo</button>
+    <button class="chip" id="parchBtn" title="Posts arquivados e excluídos"><span class="ms">inventory_2</span> Arquivo</button>
     <span class="count" id="pcount"></span>
   </div>
   <div class="cal"><div class="legend" id="legend" style="margin-bottom:8px"></div><div class="grid7" id="cal"></div></div>
 </section>
 <section class="view" id="v-now">
-  <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif">⚡ Agora</h2><span class="hint" style="margin:0">quem está fazendo o quê, em tempo real</span><select id="nowSec" aria-label="Setor" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);padding:0 8px"></select></div>
+  <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif"><span class="ms">bolt</span> Agora</h2><span class="hint" style="margin:0">quem está fazendo o quê, em tempo real</span><select id="nowSec" aria-label="Setor" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);padding:0 8px"></select></div>
   <div class="nowgrid" id="nowgrid"></div>
 </section>
 <section class="view" id="v-bp">
-  <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif">🗺️ Blueprint</h2>
+  <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif"><span class="ms">flag</span> Blueprint</h2>
     <select id="bpY" aria-label="Ano" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);padding:0 8px"></select>
     <select id="bpA" aria-label="Área" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);padding:0 8px"></select>
     <input id="bpQ" type="search" placeholder="Buscar blueprint" aria-label="Buscar blueprint"><button class="chip" id="bpHide" aria-pressed="false">Ocultar concluídos</button>
@@ -322,13 +323,13 @@ button{cursor:pointer}
 </section>
 <section class="view" id="v-perf">
   <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif">Desempenho</h2>
-    <button class="chip" id="pt-geral" aria-pressed="true">📊 Visão geral</button><button class="chip" id="pt-hist" aria-pressed="false">🕘 Histórico de atividades</button></div>
+    <button class="chip" id="pt-geral" aria-pressed="true"><span class="ms">monitoring</span> Visão geral</button><button class="chip" id="pt-hist" aria-pressed="false"><span class="ms">history</span> Histórico de atividades</button></div>
   <div class="pfbar" id="pfbar"></div>
   <div class="pbody" id="pbody"></div>
 </section>
 <section class="view" id="v-notes">
   <div class="bar"><h2 style="margin:0;font:700 20px 'Inter Tight',sans-serif">Rascunhos</h2>
-    <button class="chip" id="nt-mine" aria-pressed="true">Minhas notas</button><button class="chip" id="nt-shared" aria-pressed="false">Compartilhadas</button><button class="chip" id="nt-arch" aria-pressed="false">🗄 Arquivadas</button><button class="chip" id="nt-trash" aria-pressed="false">🗑 Lixeira</button>
+    <button class="chip" id="nt-mine" aria-pressed="true">Minhas notas</button><button class="chip" id="nt-shared" aria-pressed="false">Compartilhadas</button><button class="chip" id="nt-arch" aria-pressed="false"><span class="ms">inventory_2</span> Arquivadas</button><button class="chip" id="nt-trash" aria-pressed="false"><span class="ms">delete</span> Lixeira</button>
     <input id="nq" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas"></div>
   <div class="notes-wrap"><div class="newnote" id="newnote"></div><div class="ngrid" id="ngrid"></div></div>
 </section>
@@ -719,6 +720,17 @@ button.mrow{border:1px solid transparent;background:none;border-radius:16px;padd
 .pick button{display:flex;align-items:center;gap:10px;height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px;font-weight:600}
 .pick .pin{width:30px;height:30px;font-size:13px}
 
+
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;width:1em;overflow:hidden;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;vertical-align:-0.24em;user-select:none;flex:none}
+.side .ico .ms{font-size:21px;vertical-align:middle}
+.side a[aria-current=page] .ico .ms,.side a:hover .ico .ms{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20}
+.tiny .ms{font-size:16px;margin-right:2px}
+.chip .ms,.btn .ms{margin-right:2px}
+.ib .ms{font-size:20px;vertical-align:middle}
+.lico .ms{font-size:19px;color:var(--ink)}
+.bpempty .ms{font-size:44px}
+.tiny:has(>.ms),.locb{display:inline-flex;align-items:center;gap:3px}
+.dh .ok,.dh .pend{white-space:nowrap}.dh .ok .ms{font-size:14px;width:14px;vertical-align:-2px}
 /* ---- comentários: leitura confortável ---- */
 .cbox{gap:10px;margin-bottom:18px}
 .cbox textarea,.rbox textarea{min-height:110px;max-height:55vh;padding:12px 14px;font-size:15px;line-height:1.6;border-radius:10px;overflow-y:auto}
@@ -776,7 +788,7 @@ button.mrow{border:1px solid transparent;background:none;border-radius:16px;padd
 .ev.del b+span{color:var(--red)}
 </style>
 <aside class="drawer" id="drawer" aria-label="Histórico">
-  <header><h2>Histórico</h2><button class="ib" id="hclose" aria-label="Fechar histórico">✕</button></header>
+  <header><h2>Histórico</h2><button class="ib" id="hclose" aria-label="Fechar histórico"><span class="ms">close</span></button></header>
   <div class="fl"><select id="hp" aria-label="Filtrar por pessoa"></select><select id="hk" aria-label="Filtrar por área"><option value="">Tudo</option><option value="cards">Demandas</option><option value="posts">Linha editorial</option><option value="board">Configurações</option></select></div>
   <div class="hl-list" id="hlist"></div>
 </aside>
@@ -787,6 +799,8 @@ button.mrow{border:1px solid transparent;background:none;border-radius:16px;padd
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msT=t=>esc(t).replace(/&lt;span class=&quot;ms&quot;&gt;([a-z_0-9]+)&lt;\/span&gt;/g,'<span class="ms">$1</span>');
+const I=n=>`<span class="ms" aria-hidden="true">${n}</span>`;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const COLORS=['#e8251a','#e8590c','#f5a400','#2f9e44','#0ca678','#1c7ed6','#5f3dc4','#c2255c','#795548','#868e96'];
 const DEF_STATUS=[{id:'afazer',name:'A fazer',color:'#868e96',g:'todo'},{id:'producao',name:'Em produção',color:'#1c7ed6',g:'active'},{id:'revisao',name:'Em revisão',color:'#f5a400',g:'active'},{id:'concluido',name:'Concluído',color:'#2f9e44',g:'done'},{id:'cancelado',name:'Cancelado',color:'#e8251a',g:'done'}];
@@ -810,7 +824,7 @@ let board=null,cards=[],posts=[],comments=[],open=null,unsubCom=null,unsubPosts=
 const F={q:'',mem:'',lab:'',mine:false,late:false};
 const P={per:'',for:'',sta:'',mine:false};
 let month=(()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
-const note=t=>{$('#note').textContent=t||''};
+const note=t=>{$('#note').innerHTML=msT(t||'')};
 
 /* ---------- escrita ---------- */
 const q={};
@@ -898,11 +912,11 @@ let prof=null;
 function openProfile(){const t=tm(me)||{};prof={nickname:t.nickname||'',emoji:t.emoji||'',color:t.color||'#868e96',status:t.status||'',avatar:t.avatar||'',file:null,preview:''};closePop();open={kind:'prof'};applyLay();$('#shade').classList.add('on');renderProfile()}
 function renderProfile(){if(!open||open.kind!=='prof')return;const t=tm(me)||{},P=prof;
   const av=P.preview||(P.avatar&&furl(P.avatar));
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>
   <h2 style="margin:0 0 4px;font:700 22px 'Inter Tight'">Meu perfil</h2><p class="hint" style="margin:0 0 16px">Deixe com a sua cara. Tudo aqui aparece para a equipe nos cards, comentários e notificações.</p>
   <div class="prof"><div style="text-align:center">
     <div class="pbig ${!av&&P.emoji?'emo':''}" style="--pc:${esc(P.color)};background-color:${esc(P.color)};${av?`background-image:url('${esc(av)}')`:''}">${av?'':esc(P.emoji||ini(P.nickname||t.name))}</div>
-    <label class="btn g" style="display:inline-flex;align-items:center;cursor:pointer;font-size:13px">📷 Trocar foto<input type="file" id="pfile" accept="image/*" hidden></label>
+    <label class="btn g" style="display:inline-flex;align-items:center;cursor:pointer;font-size:13px"><span class="ms">photo_camera</span> Trocar foto<input type="file" id="pfile" accept="image/*" hidden></label>
     ${av?'<p style="margin:6px 0 0"><button class="tiny" id="prm">tirar foto</button></p>':''}
   </div><div>
     <label class="fld">Como quer ser chamada(o)<input id="pnick" maxlength="40" value="${esc(P.nickname)}" placeholder="${esc(t.name||'')}"></label>
@@ -912,7 +926,7 @@ function renderProfile(){if(!open||open.kind!=='prof')return;const t=tm(me)||{},
     <div class="fld">Emoji (aparece quando não tem foto)<div class="egrid">${EMOJIS.map(e=>`<button data-em="${esc(e)}" aria-pressed="${e===P.emoji}" title="${e?'':'Sem emoji'}">${e||'Aa'}</button>`).join('')}</div></div>
     <div class="row" style="margin-top:6px"><button class="btn" id="psave">Salvar perfil</button><small id="pmsg" style="color:var(--mute)"></small></div>
   </div></div>
-  <label class="row" style="gap:8px;margin-top:14px;font-size:14px;cursor:pointer"><input type="checkbox" id="psnd" ${soundOn?'checked':''} style="width:18px;height:18px;accent-color:var(--red)"> 🔔 Tocar um som quando chegar notificação</label>
+  <label class="row" style="gap:8px;margin-top:14px;font-size:14px;cursor:pointer"><input type="checkbox" id="psnd" ${soundOn?'checked':''} style="width:18px;height:18px;accent-color:var(--red)"> <span class="ms">notifications</span> Tocar um som quando chegar notificação</label>
   <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
   <div class="row" style="align-items:flex-end;gap:10px"><label class="fld" style="flex:1;min-width:160px;margin:0">Nova senha<input type="password" id="np1" autocomplete="new-password"></label>
     <label class="fld" style="flex:1;min-width:160px;margin:0">Repita a nova senha<input type="password" id="np2" autocomplete="new-password"></label><button class="btn g" id="npS">Trocar senha</button></div>
@@ -982,7 +996,7 @@ const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const firstName=t=>norm((tm(t)||{}).name||'').split(/\s+/)[0];
 const nickName=t=>norm((tm(t)||{}).nickname||'').split(/\s+/)[0];
 function mentionsIn(text){const T=norm(text);return activeTeam().filter(t=>[firstName(t.id),nickName(t.id)].some(f=>f&&new RegExp('@'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u').test(T))).map(t=>t.id)}
-const mentionHL=t=>esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,u=>{const raw=u.replace(/&amp;/g,'&'),inf=linkInfo(raw);return `<a class="clink" href="${u}" target="_blank" rel="noopener noreferrer">${inf[0]} ${esc(inf[1])}</a>`}).replace(/(^|[^\w/])@([\p{L}]+)/gu,(m0,pre,n)=>activeTeam().some(x=>firstName(x.id)===norm(n)||nickName(x.id)===norm(n))?`${pre}<b class="mention">@${n}</b>`:m0);
+const mentionHL=t=>esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,u=>{const raw=u.replace(/&amp;/g,'&'),inf=linkInfo(raw);return `<a class="clink" href="${u}" target="_blank" rel="noopener noreferrer">${I(inf[2])} ${esc(inf[1])}</a>`}).replace(/(^|[^\w/])@([\p{L}]+)/gu,(m0,pre,n)=>activeTeam().some(x=>firstName(x.id)===norm(n)||nickName(x.id)===norm(n))?`${pre}<b class="mention">@${n}</b>`:m0);
 const mentionHL_old=t=>esc(t).replace(/@([\p{L}]+)/gu,(m,n)=>activeTeam().some(x=>firstName(x.id)===norm(n)||nickName(x.id)===norm(n))?`<b class="mention">@${n}</b>`:m);
 function notify(to,type,K,it,text,ref){if(!to||to===me||!db||!tm(to))return;
   const n={to,from:me,type,k:K,item:it.id,ref:ref||null,t:itemTitle(K,it).slice(0,160),text:String(text||'').slice(0,240),at:Date.now(),done:false,cleared:false};
@@ -1010,12 +1024,12 @@ function renderInbox(){renderBadge();if(view()!=='inbox')return;
   $('#it-p').setAttribute('aria-pressed',itab==='p');$('#it-d').setAttribute('aria-pressed',itab==='d');$('#iclear').style.display=itab==='p'&&pendingN().length?'':'none';
   const L=itab==='p'?pendingN():notifs.filter(n=>n.done||n.cleared).slice(0,60);let out='',last='';
   if(itab==='p'&&('Notification' in window)){const P=Notification.permission,on=P==='granted'&&deskOn;
-    out+=`<p style="margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${P==='denied'?'<span class="hint" style="margin:0">🔕 Aviso no computador bloqueado pelo navegador. Para liberar, clique no cadeado ao lado do endereço do site → Notificações → Permitir.</span>'
-      :`<button class="tiny" id="nperm">${on?'🔕 Desativar aviso no computador':'🔔 Ativar aviso no computador quando chegar notificação'}</button>${on?'<span class="hint" style="margin:0">✓ ativado neste computador</span>':''}`}</p>`}
+    out+=`<p style="margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${P==='denied'?'<span class="hint" style="margin:0"><span class="ms">notifications_off</span> Aviso no computador bloqueado pelo navegador. Para liberar, clique no cadeado ao lado do endereço do site → Notificações → Permitir.</span>'
+      :`<button class="tiny" id="nperm">${on?'<span class="ms">notifications_off</span> Desativar aviso no computador':'<span class="ms">notifications</span> Ativar aviso no computador quando chegar notificação'}</button>${on?'<span class="hint" style="margin:0"><span class="ms">check</span> ativado neste computador</span>':''}`}</p>`}
   for(const n of L){const d=dayLbl(n.at);if(d!==last){out+=`<div class="hday">${esc(d)}</div>`;last=d}const ty=NT[n.type]||NT.comment;
     out+=`<div class="nrow">${pin(n.from)}<button class="go" data-ngo="${esc(n.nid)}"><span class="ntype" style="background:${ty[1]}">${ty[0]}</span><b>${esc(tname(n.from))}</b> ${esc(n.text)}
-      <small>${esc(KN[n.k]||'')} · ${esc(n.t)} · ${hm(n.at)}${n.done?' · ✓ concluída':''}</small></button>${itab==='p'?`<button class="tiny" data-nclr="${esc(n.nid)}">Limpar</button>`:''}</div>`}
-  $('#ilist').innerHTML=out||`<p style="color:var(--mute)">${itab==='p'?'Nada pendente para você. 🎉':'Nada por aqui ainda.'}</p>`;
+      <small>${esc(KN[n.k]||'')} · ${esc(n.t)} · ${hm(n.at)}${n.done?' · <span class="ms">check</span> concluída':''}</small></button>${itab==='p'?`<button class="tiny" data-nclr="${esc(n.nid)}">Limpar</button>`:''}</div>`}
+  $('#ilist').innerHTML=out||`<p style="color:var(--mute)">${itab==='p'?'Nada pendente para você. <span class="ms">celebration</span>':'Nada por aqui ainda.'}</p>`;
   const pb=$('#nperm');if(pb)pb.onclick=()=>{const save=v=>{deskOn=v;try{localStorage.setItem('quadro-desk',v?'1':'0')}catch(e){}renderInbox()};
     if(Notification.permission==='granted'){save(!deskOn);return}Notification.requestPermission().then(r=>save(r==='granted'))}}
 function onNotifs(list){const fresh=list.filter(n=>!seenN.has(n.nid));list.forEach(n=>seenN.add(n.nid));notifs=list;
@@ -1038,7 +1052,7 @@ const nextColor=c=>COLORS[(COLORS.indexOf(c)+1)%COLORS.length];
 function renderCfg(focusSel){
   const m=$('#modal'),act=activeTeam(),old=team().filter(t=>t.active===false),lists=board.lists||[],labs=board.labels||[];
   const used=id=>cards.filter(c=>c.list===id&&liveCard(c)).length;
-  m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>
+  m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>
   <h2 style="margin:0 0 4px;font:700 22px 'Inter Tight'">Configurações</h2>
   <p style="color:var(--mute);margin:0 0 18px;font-size:13px">As mudanças são salvas na hora e valem para toda a equipe.</p>
   <div class="cfg">
@@ -1047,20 +1061,20 @@ function renderCfg(focusSel){
       <input data-te="${esc(t.id)}" value="${esc(t.email||'')}" placeholder="e-mail" type="email" aria-label="E-mail">
       <select data-tsec="${esc(t.id)}" aria-label="Setor" style="max-width:140px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col)">${allSectors().map(x=>`<option ${x===sectorOf(t.id)?'selected':''}>${esc(x)}</option>`).join('')}</select>
       <select data-trole="${esc(t.id)}" ${t.id===me?'disabled title="Você não pode mudar o próprio papel"':''}><option value="member" ${t.role!=='admin'?'selected':''}>Membro</option><option value="admin" ${t.role==='admin'?'selected':''}>Admin</option></select>
-      <span class="hint" style="margin:0">${t.user_id?'✓ acesso ativo':'⏳ aguardando primeiro acesso'}${t.nickname?` · chamada(o) de ${esc(t.nickname)}`:''}</span>
+      <span class="hint" style="margin:0">${t.user_id?'<span class="ms">check</span> acesso ativo':'<span class="ms">hourglass_empty</span> aguardando primeiro acesso'}${t.nickname?` · chamada(o) de ${esc(t.nickname)}`:''}</span>
       ${t.user_id&&t.id!==me?`<button class="btn g" data-treset="${esc(t.id)}" title="Para quem esqueceu a senha: a pessoa faz o primeiro acesso de novo">Liberar novo acesso</button>`:''}
       ${t.id!==me?`<button class="del" data-tx="${esc(t.id)}">Remover</button>`:''}</div>`).join('')||'<p class="hint">Ninguém cadastrado.</p>'}
     <div class="inl" style="flex-wrap:wrap"><input id="tnew" placeholder="Nome" style="max-width:180px"><input id="tmail" type="email" placeholder="E-mail da pessoa"><select id="trole" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col)"><option value="member">Membro</option><option value="admin">Admin</option></select><button class="btn" data-c="tadd">Adicionar</button></div>
     <small class="hint" id="tmsg">${esc(cfgMsg)}</small>
     ${old.length?`<details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Ex-integrantes (${old.length})</summary>${old.map(t=>`<div class="crow">${pin(t.id)}<span style="flex:1">${esc(t.name)}</span><button class="btn g" data-tr="${esc(t.id)}">Reativar</button></div>`).join('')}</details>`:''}
     <datalist id="secList">${[...new Set(team().map(t=>t.sector).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
-    <label class="fld" style="margin-top:10px">Quem pode ver o desempenho de todos na aba 📊 Desempenho<select id="perfVis" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);max-width:360px">
+    <label class="fld" style="margin-top:10px">Quem pode ver o desempenho de todos na aba <span class="ms">monitoring</span> Desempenho<select id="perfVis" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--col);max-width:360px">
       <option value="admins" ${(board.perfVis||'admins')==='admins'?'selected':''}>Só admins (cada membro vê só o próprio)</option><option value="all" ${board.perfVis==='all'?'selected':''}>Toda a equipe</option></select></label>
     <p class="hint">Cada pessoa nova ganha uma coluna própria no quadro de demandas. Quem sai some das listas, mas o nome continua nas tarefas e posts antigos (a coluna fica até você excluir).</p></section>
   <section><h3>Colunas do quadro de demandas</h3>
     ${lists.map((l,i)=>`<div class="crow"><button class="pinb" data-lc="${esc(l.id)}" aria-label="Trocar cor"><span class="pin" style="background:${esc(l.color)}"></span></button><input data-ln="${esc(l.id)}" value="${esc(l.name)}" aria-label="Nome da coluna">
       <label class="hint" title="Coluna de finalizadas: não marca atraso"><input type="checkbox" data-ld="${esc(l.id)}" ${l.done?'checked':''}> finalizadas</label>
-      <button class="ib" data-lu="${i}" ${i?'':'disabled'} aria-label="Subir">↑</button><button class="ib" data-ldn="${i}" ${i<lists.length-1?'':'disabled'} aria-label="Descer">↓</button>
+      <button class="ib" data-lu="${i}" ${i?'':'disabled'} aria-label="Subir"><span class="ms">arrow_upward</span></button><button class="ib" data-ldn="${i}" ${i<lists.length-1?'':'disabled'} aria-label="Descer"><span class="ms">arrow_downward</span></button>
       <button class="del" data-lx="${esc(l.id)}" ${used(l.id)?`disabled title="Tem ${used(l.id)} tarefa(s). Mova antes de excluir."`:''}>Excluir</button></div>`).join('')}
     <div class="inl"><input id="lnew" placeholder="Nome da nova coluna"><button class="btn" data-c="ladd">Adicionar</button></div></section>
   <section><h3>Etiquetas</h3>
@@ -1180,10 +1194,10 @@ function toggleDone(id){
     if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&B.scrollWidth>B.clientWidth){B.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}
 
 /* ---------- tema ---------- */
-const MODES=[['auto','◐ Automático'],['light','☀ Claro'],['dark','🌙 Escuro']];
+const MODES=[['auto','<span class="ms">contrast</span> Automático'],['light','<span class="ms">light_mode</span> Claro'],['dark','<span class="ms">dark_mode</span> Escuro']];
 let mode='auto';try{mode=localStorage.getItem('quadro-modo')||'auto'}catch(e){}
 function applyMode(){if(mode==='auto')document.documentElement.removeAttribute('data-mode');else document.documentElement.setAttribute('data-mode',mode);
-  $('#modeBtn').textContent=(MODES.find(x=>x[0]===mode)||MODES[0])[1]}
+  $('#modeBtn').innerHTML=msT((MODES.find(x=>x[0]===mode)||MODES[0])[1])}
 $('#modeBtn').onclick=()=>{const i=MODES.findIndex(x=>x[0]===mode);mode=MODES[(i+1)%MODES.length][0];try{localStorage.setItem('quadro-modo',mode)}catch(e){}applyMode()};
 applyMode();
 
@@ -1224,7 +1238,7 @@ function renderBoard(){
   $('#flab').innerHTML='<option value="">Todas as etiquetas</option>'+labs.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');$('#flab').value=F.lab;
   const liveC=cards.filter(liveCard),shown=liveC.filter(visible);
   $('#count').textContent=shown.length+' de '+liveC.length+' tarefas';
-  {const na=cards.filter(c=>c.archived&&!c.trashed).length,nt=cards.filter(c=>c.trashed).length;$('#archBtn').textContent=`🗄 Arquivo${na||nt?` (${na+nt})`:''}`}
+  {const na=cards.filter(c=>c.archived&&!c.trashed).length,nt=cards.filter(c=>c.trashed).length;$('#archBtn').innerHTML=msT(`<span class="ms">inventory_2</span> Arquivo${na||nt?` (${na+nt})`:''}`)}
   $('#board').innerHTML=lists.map(l=>{
     const cs=shown.filter(c=>c.list===l.id).sort((a,b)=>(a.pos||0)-(b.pos||0));
     return `<section class="list" style="--c:${esc(l.color)}"><div class="lh"><b>${esc(l.name)}</b><span class="n">${cs.length}</span>${canWrite?`<button class="ib" data-a="lmenu" data-l="${esc(l.id)}" aria-label="Opções da coluna">⋯</button>`:''}</div>
@@ -1236,11 +1250,11 @@ function cardHTML(c){
   const labs=(board.labels||[]).filter(l=>(c.labels||[]).includes(l.id)),ck=c.check||[],dn=ck.filter(x=>x.done).length,done=(listOf(c.list)||{}).done;
   const isCx=done&&/cancel/i.test((listOf(c.list)||{}).name||'');
   return `<article class="card ${done?(isCx?'iscancel':'isdone'):''}" draggable="${canWrite}" data-c="${esc(c.id)}" tabindex="0">
-    ${canWrite?`<button class="ckb ${done?'on':''}" data-done="${esc(c.id)}" title="${done?'Reabrir tarefa':'Marcar como concluída'}" aria-label="${done?'Reabrir tarefa':'Marcar como concluída'}">✓</button>`:''}
+    ${canWrite?`<button class="ckb ${done?'on':''}" data-done="${esc(c.id)}" title="${done?'Reabrir tarefa':'Marcar como concluída'}" aria-label="${done?'Reabrir tarefa':'Marcar como concluída'}"><span class="ms">check</span></button>`:''}
     ${c.cover&&furl(c.cover)?`<div class="cov" style="background-image:url('${esc(furl(c.cover))}')"></div>`:''}
     ${labs.length?`<div class="labs">${labs.map(l=>`<span class="lab" style="background:${esc(l.color)}">${esc(l.name)}</span>`).join('')}</div>`:''}
     <h3>${esc(c.title)}</h3>
-    <div class="meta">${c.due?`<span class="due ${isLate(c)?'late':done?'ok':c.due===today()?'today':''}">📅 ${fmtD(c.due)}${c.dueTime?' · '+esc(c.dueTime):''}</span>`:''}${ck.length?`<span>☑ ${dn}/${ck.length}</span>`:''}${(()=>{const n=openTasks.filter(t=>t.card===c.id).length;return n?`<span class="tasks" title="Comentários atribuídos ainda não resolvidos">💬 ${n}</span>`:''})()}${(()=>{if(done)return'';const ms=(c.members||[]).map(m=>[m,wk(c,m)]).filter(x=>x[1]);const r=ms.find(x=>x[1].st==='run');if(r)return `<span class="runb" title="Em andamento: ${esc(ms.filter(x=>x[1].st==='run').map(x=>tname(x[0])).join(', '))}">● ${liveSpan(r[1])}</span>`;const pz=ms.find(x=>x[1].st==='pause');return pz?`<span class="pzb" title="Missão pausada">⏸ ${fmtDur(wMs(pz[1]))}</span>`:''})()}${c.desc?'<span title="Tem descrição">≡</span>':''}${(c.files||[]).length+(c.links||[]).length?`<span>📎 ${(c.files||[]).length+(c.links||[]).length}</span>`:''}
+    <div class="meta">${c.due?`<span class="due ${isLate(c)?'late':done?'ok':c.due===today()?'today':''}"><span class="ms">event</span> ${fmtD(c.due)}${c.dueTime?' · '+esc(c.dueTime):''}</span>`:''}${ck.length?`<span><span class="ms">checklist</span> ${dn}/${ck.length}</span>`:''}${(()=>{const n=openTasks.filter(t=>t.card===c.id).length;return n?`<span class="tasks" title="Comentários atribuídos ainda não resolvidos"><span class="ms">chat_bubble</span> ${n}</span>`:''})()}${(()=>{if(done)return'';const ms=(c.members||[]).map(m=>[m,wk(c,m)]).filter(x=>x[1]);const r=ms.find(x=>x[1].st==='run');if(r)return `<span class="runb" title="Em andamento: ${esc(ms.filter(x=>x[1].st==='run').map(x=>tname(x[0])).join(', '))}">● ${liveSpan(r[1])}</span>`;const pz=ms.find(x=>x[1].st==='pause');return pz?`<span class="pzb" title="Missão pausada"><span class="ms">pause</span> ${fmtDur(wMs(pz[1]))}</span>`:''})()}${c.desc?'<span title="Tem descrição"><span class="ms">notes</span></span>':''}${(c.files||[]).length+(c.links||[]).length?`<span><span class="ms">attach_file</span> ${(c.files||[]).length+(c.links||[]).length}</span>`:''}
       <span class="av">${(c.members||[]).slice(0,4).map(pin).join('')}</span></div></article>`}
 function posAt(listId,idx,skip){const cs=cards.filter(c=>c.list===listId&&c.id!==skip).sort((a,b)=>(a.pos||0)-(b.pos||0));const p=cs[idx-1],n=cs[idx];
   if(!p&&!n)return 1024;if(!p)return(n.pos||0)-1024;if(!n)return(p.pos||0)+1024;return((p.pos||0)+(n.pos||0))/2}
@@ -1259,22 +1273,22 @@ function missionSet(c,m,act){const now=Date.now(),w=wk(c,m)||{};let nw;
 setInterval(()=>{document.querySelectorAll('[data-live]').forEach(el=>{const ms=(+el.dataset.acc||0)+Date.now()-(+el.dataset.live);el.textContent=el.dataset.fmt==='c'?fmtClock(ms):fmtDur(ms)})},1000);
 function missionHTML(it){const mem=(it.members||[]);const done=!!(listOf(it.list)||{}).done,mine=mem.includes(me)&&canWrite,w=wk(it,me);
   let my='';
-  if(!mem.includes(me)&&canWrite&&!done&&!it.archived&&!it.trashed&&meOk())my=mem.length?`<span class="hint" style="margin:0">Só quem é responsável dá start na missão.</span><button class="mbtn ghost" data-m="mjoin">✋ Assumir e dar start</button>`
-    :`<button class="mbtn go big" data-m="mjoin">▶ Assumir e dar start</button><span class="hint" style="margin:0">Ninguém é responsável por esta demanda ainda. Ao clicar, você vira responsável e o tempo começa a contar.</span>`;
+  if(!mem.includes(me)&&canWrite&&!done&&!it.archived&&!it.trashed&&meOk())my=mem.length?`<span class="hint" style="margin:0">Só quem é responsável dá start na missão.</span><button class="mbtn ghost" data-m="mjoin"><span class="ms">front_hand</span> Assumir e dar start</button>`
+    :`<button class="mbtn go big" data-m="mjoin"><span class="ms">play_arrow</span> Assumir e dar start</button><span class="hint" style="margin:0">Ninguém é responsável por esta demanda ainda. Ao clicar, você vira responsável e o tempo começa a contar.</span>`;
   if(mine&&!done&&!it.archived&&!it.trashed){
-    if(!w)my=`<button class="mbtn go big" data-m="mstart">▶ Dar start na missão</button><span class="hint" style="margin:0">Clique quando começar. A equipe vê na aba ⚡ Agora e o tempo começa a contar.</span>`;
-    else if(w.st==='run')my=`<button class="mbtn pz" data-m="mpause">⏸ Pausar</button><span class="mclock">● ${liveSpan(w,true)}</span><span class="hint" style="margin:0">em andamento</span>`;
-    else my=`<button class="mbtn go" data-m="mresume">▶ Retomar</button><span class="hint" style="margin:0">pausada · ${fmtDur(wMs(w))} trabalhadas</span>`}
-  const st=m=>{const x=wk(it,m);if(!x)return done?'<span class="mst">—</span>':'<span class="mst wait">⏳ ainda não deu start</span>';
-    if(x.st==='run')return `<span class="mst run">▶ em andamento · ${liveSpan(x)}</span>`;if(x.st==='pause')return `<span class="mst pz">⏸ pausada · ${fmtDur(wMs(x))}</span>`;return `<span class="mst ok">✓ ${fmtDur(wMs(x))} trabalhadas</span>`};
-  return `<div class="mission ${(mine&&!w||!mem.length)&&!done&&!it.archived&&!it.trashed?'pending':''}"><div class="mtitle">🎯 Missão</div>${my?`<div class="row" style="gap:10px;align-items:center">${my}</div>`:''}<div class="mteam">${mem.length?'':'<span class="hint" style="margin:0">Sem responsável. Também dá para escolher em "Responsáveis", ao lado.</span>'}${mem.map(m=>`<button class="mrow" data-now="${esc(m)}" title="Ver o que ${esc(tname(m))} está fazendo agora">${pin(m)}<b>${esc(tname(m))}</b>${st(m)}</button>`).join('')}</div></div>`}
+    if(!w)my=`<button class="mbtn go big" data-m="mstart"><span class="ms">play_arrow</span> Dar start na missão</button><span class="hint" style="margin:0">Clique quando começar. A equipe vê na aba <span class="ms">bolt</span> Agora e o tempo começa a contar.</span>`;
+    else if(w.st==='run')my=`<button class="mbtn pz" data-m="mpause"><span class="ms">pause</span> Pausar</button><span class="mclock">● ${liveSpan(w,true)}</span><span class="hint" style="margin:0">em andamento</span>`;
+    else my=`<button class="mbtn go" data-m="mresume"><span class="ms">play_arrow</span> Retomar</button><span class="hint" style="margin:0">pausada · ${fmtDur(wMs(w))} trabalhadas</span>`}
+  const st=m=>{const x=wk(it,m);if(!x)return done?'<span class="mst">—</span>':'<span class="mst wait"><span class="ms">hourglass_empty</span> ainda não deu start</span>';
+    if(x.st==='run')return `<span class="mst run"><span class="ms">play_arrow</span> em andamento · ${liveSpan(x)}</span>`;if(x.st==='pause')return `<span class="mst pz"><span class="ms">pause</span> pausada · ${fmtDur(wMs(x))}</span>`;return `<span class="mst ok"><span class="ms">check</span> ${fmtDur(wMs(x))} trabalhadas</span>`};
+  return `<div class="mission ${(mine&&!w||!mem.length)&&!done&&!it.archived&&!it.trashed?'pending':''}"><div class="mtitle"><span class="ms">rocket_launch</span> Missão</div>${my?`<div class="row" style="gap:10px;align-items:center">${my}</div>`:''}<div class="mteam">${mem.length?'':'<span class="hint" style="margin:0">Sem responsável. Também dá para escolher em "Responsáveis", ao lado.</span>'}${mem.map(m=>`<button class="mrow" data-now="${esc(m)}" title="Ver o que ${esc(tname(m))} está fazendo agora">${pin(m)}<b>${esc(tname(m))}</b>${st(m)}</button>`).join('')}</div></div>`}
 function archiveList(id,onlyDone){const L=cards.filter(c=>c.list===id&&liveCard(c));if(!L.length){note('Não há demandas para arquivar nessa coluna.');return}
   const now=Date.now();L.forEach(c=>upd('cards',c.id,{archived:true,archivedAt:now,archivedBy:me},true));resolveNotifsMany(L.map(c=>c.id));
-  logIt('cards',null,lname(id),`arquivou ${L.length} demanda${L.length>1?'s':''} da coluna ${lname(id)}`);renderAll();note(`${L.length} demanda${L.length>1?'s':''} arquivada${L.length>1?'s':''}. Estão em 🗄 Arquivo, onde dá para desarquivar.`)}
+  logIt('cards',null,lname(id),`arquivou ${L.length} demanda${L.length>1?'s':''} da coluna ${lname(id)}`);renderAll();note(`${L.length} demanda${L.length>1?'s':''} arquivada${L.length>1?'s':''}. Estão em <span class="ms">inventory_2</span> Arquivo, onde dá para desarquivar.`)}
 function resolveNotifsMany(ids){ids.forEach(x=>resolveNotifs(x))}
 function listMenu(btn,id){
   const lists=board.lists,i=lists.findIndex(l=>l.id===id),l=lists[i];let col=l.color;const empty=!cards.some(c=>c.list===id&&liveCard(c));const nLive=cards.filter(c=>c.list===id&&liveCard(c)).length;
-  const arch=`<button class="btn g" id="lA" ${nLive?'':'disabled'} style="justify-content:flex-start;display:flex">🗄 Arquivar ${l.done?'todas as concluídas':'todas as demandas'} desta coluna (${nLive})</button>`;
+  const arch=`<button class="btn g" id="lA" ${nLive?'':'disabled'} style="justify-content:flex-start;display:flex"><span class="ms">inventory_2</span> Arquivar ${l.done?'todas as concluídas':'todas as demandas'} desta coluna (${nLive})</button>`;
   if(!isAdmin){pop(btn,arch,d=>{const a=d.querySelector('#lA');a.onclick=()=>{if(!a.classList.contains('sure')){a.classList.add('sure');a.textContent=`Confirmar: arquivar ${nLive}`;return}closePop();archiveList(id)}});return}
   pop(btn,`${arch}<hr style="border:0;border-top:1px solid var(--line);margin:2px 0;width:100%"><input id="ln" value="${esc(l.name)}" aria-label="Nome da coluna">${swatches(col)}
     <label class="row" style="font-size:13px"><input type="checkbox" id="ld" ${l.done?'checked':''} style="width:18px;height:18px">Coluna de finalizadas (não marca atraso)</label>
@@ -1338,11 +1352,11 @@ function renderCal(){
   $('#cal').innerHTML=WD.map(w=>`<div class="wd">${w}</div>`).join('')+cells.map((d,i)=>{
     const k=ymd(d),ps=vis.filter(p=>p.date===k).sort(dsort);
     const all=posts.filter(p=>p.date===k&&p.status!=='cancelado'),dn=all.filter(p=>isFin(p.status)).length;
-    const badge=all.length?(dn===all.length?`<span class="ok">✓ ${dn}/${all.length}</span>`:`<span class="pend">${dn}/${all.length}</span>`):'';
+    const badge=all.length?(dn===all.length?`<span class="ok"><span class="ms">check</span> ${dn}/${all.length}</span>`:`<span class="pend">${dn}/${all.length}</span>`):'';
     return `<div class="day ${d.getMonth()!==month.m?'out':''} ${k===t?'today':''} ${k===hlDay?'hl':''}" data-day="${k}">
-      <div class="dh"><b data-w="${WD[i%7]}">${d.getDate()}</b>${badge}${canWrite&&all.length?`<button class="dsel" data-sel="${k}" title="Selecionar os posts do dia (apagar, duplicar, mover, arquivar)" aria-label="Selecionar posts de ${fmtD(k)}">☑</button>`:''}${canWrite?`<button data-add="${k}" aria-label="Adicionar post em ${fmtD(k)}">+</button>`:''}</div>
+      <div class="dh"><b data-w="${WD[i%7]}">${d.getDate()}</b>${badge}${canWrite&&all.length?`<button class="dsel" data-sel="${k}" title="Selecionar os posts do dia (apagar, duplicar, mover, arquivar)" aria-label="Selecionar posts de ${fmtD(k)}"><span class="ms">checklist</span></button>`:''}${canWrite?`<button data-add="${k}" aria-label="Adicionar post em ${fmtD(k)}">+</button>`:''}</div>
       ${ps.slice(0,3).map(p=>{const s=stOf(p.status);return `<div class="post ${p.status==='cancelado'?'cx':''}" style="--s:${s[2]}" draggable="${canWrite}" data-p="${esc(p.id)}" tabindex="0" title="${esc(s[1])}">
-        <div class="h"><span>${picon(p.perfil,14)}<time>${esc(p.time||'--:--')}</time> · ${esc(p.perfil||'')} · ${esc(p.formato||'')}${(p.subs||[]).length?`<span class="sbc">☑ ${p.subs.filter(x=>x.done).length}/${p.subs.length}</span>`:''}</span></div>
+        <div class="h"><span>${picon(p.perfil,14)}<time>${esc(p.time||'--:--')}</time> · ${esc(p.perfil||'')} · ${esc(p.formato||'')}${(p.subs||[]).length?`<span class="sbc"><span class="ms">checklist</span> ${p.subs.filter(x=>x.done).length}/${p.subs.length}</span>`:''}</span></div>
         ${p.tema?`<div class="t">${esc(p.tema)}</div>`:''}${(p.members||[]).length?`<div class="av" style="margin:3px 0 0">${p.members.slice(0,3).map(pin).join('')}</div>`:''}</div>`}).join('')}
       ${ps.length>3?`<button class="more" data-dayopen="${k}">+${ps.length-3} mais · ver o dia</button>`:''}
     </div>`}).join('')}
@@ -1357,12 +1371,12 @@ function renderDay(){if(!open||open.kind!=='day')return;const k=open.day,d=new D
       <span><b>${picon(p.perfil,18)}${esc(p.perfil||'')} · ${esc(p.formato||'')}${p.tema?' · '+esc(p.tema):''}</b><span class="br">${esc((p.brief||'Sem briefing ainda').split('\n').filter(Boolean).slice(0,2).join(' · ').slice(0,160))}</span>
       ${(p.members||[]).length?`<span class="av" style="margin:6px 0 0;display:flex">${p.members.map(pin).join('')}</span>`:''}</span>
       <span class="spill" style="background:${s[2]}">${s[1]}</span></button>`};
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>
     <h2 style="margin:0;font:700 24px 'Inter Tight',sans-serif">${(t=>t.charAt(0).toUpperCase()+t.slice(1))(d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}))}</h2>
     <p style="color:var(--mute);margin:4px 0 0">${ps.length?`${ps.length} post${ps.length>1?'s':''} · ${dn} de ${live.length} concluído${live.length===1?'':'s'}`:'Nenhum post neste dia.'}</p>
     ${canWrite&&ps.length?(DS.on?`<div class="dsbar"><label><input type="checkbox" id="dsAll" ${allOn?'checked':''}> Selecionar todos</label><span class="hint" style="margin:0">${ns} selecionado${ns===1?'':'s'}</span>
-      <span class="row" style="gap:6px;margin-left:auto;flex-wrap:wrap"><button class="btn g" data-ds="dup" ${ns?'':'disabled'}>⧉ Duplicar para…</button><button class="btn g" data-ds="move" ${ns?'':'disabled'}>📅 Mover para…</button><button class="btn g" data-ds="arch" ${ns?'':'disabled'}>🗄 Arquivar</button><button class="del" data-ds="del" ${ns?'':'disabled'}>🗑 Excluir</button><button class="tiny" data-ds="off">cancelar</button></span></div>`
-      :`<p style="margin:10px 0 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="tiny" data-ds="on">☑ Selecionar posts (apagar, duplicar, mover, arquivar)</button>${ps.length>1?`<span class="hint" style="margin:0">⠿ arraste os posts para mudar a ordem${ps.some(p=>p.ord!=null)?' · <button class="tiny" data-ds="reord">voltar à ordem por horário</button>':''}</span>`:''}</p>`):''}
+      <span class="row" style="gap:6px;margin-left:auto;flex-wrap:wrap"><button class="btn g" data-ds="dup" ${ns?'':'disabled'}>⧉ Duplicar para…</button><button class="btn g" data-ds="move" ${ns?'':'disabled'}><span class="ms">event</span> Mover para…</button><button class="btn g" data-ds="arch" ${ns?'':'disabled'}><span class="ms">inventory_2</span> Arquivar</button><button class="del" data-ds="del" ${ns?'':'disabled'}><span class="ms">delete</span> Excluir</button><button class="tiny" data-ds="off">cancelar</button></span></div>`
+      :`<p style="margin:10px 0 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="tiny" data-ds="on"><span class="ms">checklist</span> Selecionar posts (apagar, duplicar, mover, arquivar)</button>${ps.length>1?`<span class="hint" style="margin:0">⠿ arraste os posts para mudar a ordem${ps.some(p=>p.ord!=null)?' · <button class="tiny" data-ds="reord">voltar à ordem por horário</button>':''}</span>`:''}</p>`):''}
     <div class="dayp">${ps.map(p=>DS.on?`<div class="dsrow ${DS.sel.has(p.id)?'on':''}"><input type="checkbox" data-dsc="${esc(p.id)}" ${DS.sel.has(p.id)?'checked':''} aria-label="Selecionar post">${card(p)}</div>`:card(p)).join('')}</div>
     ${canWrite?`<p style="margin:14px 0 0"><button class="btn" data-m="dayadd">+ Novo post neste dia</button></p>`:''}`;
   const m=$('#modal');
@@ -1399,9 +1413,9 @@ function dayBulk(a,b,k,L){
   if(!L.length)return;const n=L.length,pl=n===1?'post':'posts';
   if(a==='dup')return datePick(b,k,v=>{if(!v)return;L.forEach(p=>dupPost(p,v));renderAll();renderDay();note(`${n} ${pl} duplicado${n===1?'':'s'} para ${fmtD(v)}.`)},true);
   if(a==='move')return datePick(b,k,v=>{if(!v||v===k)return;L.forEach(p=>upd('posts',p.id,{date:v},true));DS.sel=new Set();renderDay();note(`${n} ${pl} movido${n===1?'':'s'} para ${fmtD(v)}.`)},true);
-  if(a==='arch'){softPosts(L,'arch');DS.sel=new Set();renderDay();note(`${n} ${pl} arquivado${n===1?'':'s'}. Veja em 🗄 Arquivo.`);return}
+  if(a==='arch'){softPosts(L,'arch');DS.sel=new Set();renderDay();note(`${n} ${pl} arquivado${n===1?'':'s'}. Veja em <span class="ms">inventory_2</span> Arquivo.`);return}
   if(a==='del'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=`Clique de novo para excluir ${n}`;return}
-    softPosts(L,'trash');DS.sel=new Set();DS.on=false;renderDay();note(`${n} ${pl} na lixeira. Dá pra restaurar em 🗄 Arquivo → Lixeira por 30 dias.`)}}
+    softPosts(L,'trash');DS.sel=new Set();DS.on=false;renderDay();note(`${n} ${pl} na lixeira. Dá pra restaurar em <span class="ms">inventory_2</span> Arquivo → Lixeira por 30 dias.`)}}
 function newPost(date){
   const id=uid(),p={date,time:'09:00',perfil:perfis()[0],formato:formatos()[0],tema:'',brief:'',status:STATUSL()[0][0],members:me?[me]:[],files:[],links:[],by:me,at:Date.now(),upd:Date.now()};
   posts.push({id,...p});renderAll();openItem('posts',id);enqueue('posts'+id,()=>db.doc('posts/'+id).set(p));logIt('posts',id,pcode(p),`criou um post para ${fmtD(date)}`)}
@@ -1424,13 +1438,13 @@ function renderNow(){if(view()!=='now'||!board)return;
     const doneToday=cards.filter(c=>!c.trashed&&(c.members||[]).includes(t.id)&&c.doneAt>=t0&&(listOf(c.list)||{}).done&&!/cancel/i.test(lname(c.list))).length;return{t,run,pz,wait,doneToday}});
   rows.sort((a,b)=>(b.run.length-a.run.length)||(b.pz.length-a.pz.length)||tname(a.t.id).localeCompare(tname(b.t.id)));
   const item=(c,t,kind)=>{const w=wk(c,t);return `<div class="nitem ${kind}" data-oc="${esc(c.id)}" role="button" tabindex="0"><span>${esc(c.title||'tarefa')}<small class="${isLate(c)?'late':''}">${c.due?'prazo '+esc(dueTxt(c.due,c.dueTime))+' · ':''}${esc(lname(c.list))}</small></span>
-    <span class="nact">${kind==='run'?`<b class="nclock">${liveSpan(w,true)}</b>`:kind==='pz'?`<em>${fmtDur(wMs(w))}</em>`:''}${t===me&&kind!=='run'&&canWrite?`<button class="qs" data-qs="${esc(c.id)}" title="${kind==='pz'?'Retomar':'Dar start'}">▶</button>`:''}<button class="ql" data-loc="${esc(c.id)}" title="Ver no quadro">📍</button></span></div>`};
+    <span class="nact">${kind==='run'?`<b class="nclock">${liveSpan(w,true)}</b>`:kind==='pz'?`<em>${fmtDur(wMs(w))}</em>`:''}${t===me&&kind!=='run'&&canWrite?`<button class="qs" data-qs="${esc(c.id)}" title="${kind==='pz'?'Retomar':'Dar start'}"><span class="ms">play_arrow</span></button>`:''}<button class="ql" data-loc="${esc(c.id)}" title="Ver no quadro"><span class="ms">location_on</span></button></span></div>`};
   $('#nowgrid').innerHTML=rows.map(({t,run,pz,wait,doneToday})=>`<div class="ncard ${run.length?'on':''}" data-p="${esc(t.id)}">
-    <div class="nh">${pin(t.id)}<div><b>${esc(tname(t.id))}</b><small>${esc(t.status||sectorOf(t.id))}</small></div><span class="nstate">${run.length?'<i class="dot"></i> em missão':pz.length?'⏸ pausado':'○ sem missão ativa'}</span></div>
+    <div class="nh">${pin(t.id)}<div><b>${esc(tname(t.id))}</b><small>${esc(t.status||sectorOf(t.id))}</small></div><span class="nstate">${run.length?'<i class="dot"></i> em missão':pz.length?'<span class="ms">pause</span> pausado':'○ sem missão ativa'}</span></div>
     ${run.length?run.map(c=>item(c,t.id,'run')).join(''):'<p class="hint" style="margin:6px 0">Nada em andamento agora.</p>'}
-    ${pz.length?`<div class="nsec">⏸ Pausadas (${pz.length})</div>${pz.slice(0,3).map(c=>item(c,t.id,'pz')).join('')}`:''}
-    ${wait.length?`<div class="nsec">⏳ Aguardando start (${wait.length})</div>${wait.slice(0,3).map(c=>item(c,t.id,'wait')).join('')}${wait.length>3?`<small class="hint">+${wait.length-3} outras</small>`:''}`:''}
-    <div class="nfoot">✓ ${doneToday} concluída${doneToday===1?'':'s'} hoje · ${run.length+pz.length+wait.length} em aberto</div></div>`).join('')||'<p class="hint">Ninguém da equipe neste filtro.</p>';
+    ${pz.length?`<div class="nsec"><span class="ms">pause</span> Pausadas (${pz.length})</div>${pz.slice(0,3).map(c=>item(c,t.id,'pz')).join('')}`:''}
+    ${wait.length?`<div class="nsec"><span class="ms">hourglass_empty</span> Aguardando start (${wait.length})</div>${wait.slice(0,3).map(c=>item(c,t.id,'wait')).join('')}${wait.length>3?`<small class="hint">+${wait.length-3} outras</small>`:''}`:''}
+    <div class="nfoot"><span class="ms">check</span> ${doneToday} concluída${doneToday===1?'':'s'} hoje · ${run.length+pz.length+wait.length} em aberto</div></div>`).join('')||'<p class="hint">Ninguém da equipe neste filtro.</p>';
   $('#nowgrid').querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>openItem('cards',b.dataset.oc));
   $('#nowgrid').querySelectorAll('[data-qs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=cards.find(x=>x.id===b.dataset.qs);if(c)missionSet(c,me,'start')});
   $('#nowgrid').querySelectorAll('[data-loc]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=cards.find(x=>x.id===b.dataset.loc);if(c)locateCard(c)});
@@ -1442,14 +1456,14 @@ const ymNow=()=>today().slice(0,7);
 const ymLbl=ym=>{const[y,m]=ym.split('-');return MESES[+m-1]+' '+y};
 function bpForm(b){const it=b||{month:ymNow()};const areas=[...new Set(blueprints.map(x=>x.area).filter(Boolean))];
   open={kind:'bp',id:b?b.id:null};applyLay();$('#shade').classList.add('on');
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button><h2 style="margin:0 0 14px;font:800 22px 'Inter Tight',sans-serif">${b?'Editar blueprint':'Novo blueprint'}</h2>
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button><h2 style="margin:0 0 14px;font:800 22px 'Inter Tight',sans-serif">${b?'Editar blueprint':'Novo blueprint'}</h2>
     <label class="fld">Título<input id="bpt" maxlength="120" value="${esc(it.title||'')}" placeholder="Ex.: Blueprint dezembro · Lançamento TJ-AM"></label>
     <label class="fld">Link<input id="bpu" value="${esc(it.url||'')}" placeholder="https://docs.google.com/…"></label>
     <div class="row" style="gap:10px"><label class="fld" style="flex:1">Mês de referência<input id="bpm" type="month" value="${esc(it.month||ymNow())}"></label>
       <label class="fld" style="flex:1.4">Área / campanha (opcional)<input id="bpa" list="bpAreas" maxlength="50" value="${esc(it.area||'')}" placeholder="Ex.: Orgânico, Tráfego, Lançamento"><datalist id="bpAreas">${areas.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label></div>
     <div class="row" style="gap:10px"><label class="fld" style="flex:1">Data da ação (opcional)<input id="bpd" type="date" value="${esc(it.date||'')}"></label><label class="fld" style="flex:1">Até (opcional)<input id="bpd2" type="date" value="${esc(it.date2||'')}"></label></div>
     <label class="fld">Observação (opcional)<textarea id="bpn" rows="3" maxlength="400" style="border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card)">${esc(it.note||'')}</textarea></label>
-    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="bpp" ${it.pinned?'checked':''} style="width:18px;height:18px"> 📌 Fixar no topo</label>
+    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="bpp" ${it.pinned?'checked':''} style="width:18px;height:18px"> <span class="ms">push_pin</span> Fixar no topo</label>
     <div class="row" style="justify-content:space-between;margin-top:14px"><small id="bpmsg" class="hint" style="margin:0"></small><span class="row">${b?'<button class="del" id="bpdel">Excluir</button>':''}<button class="btn" id="bps">${b?'Salvar':'Adicionar blueprint'}</button></span></div>`;
   const m=$('#modal');m.querySelector('#bpt').focus();
   m.querySelector('#bps').onclick=()=>{const title=m.querySelector('#bpt').value.trim(),url=m.querySelector('#bpu').value.trim(),month=m.querySelector('#bpm').value||ymNow();
@@ -1465,21 +1479,21 @@ function renderBp(){if(view()!=='bp')return;
   $('#bpY').innerHTML=`<option value="">Todos os anos</option>`+ys.map(y=>`<option ${y===BP.y?'selected':''}>${y}</option>`).join('');
   const areas=[...new Set(blueprints.map(b=>b.area).filter(Boolean))].sort();
   $('#bpA').innerHTML=`<option value="">Todas as áreas</option>`+areas.map(a=>`<option ${a===BP.a?'selected':''}>${esc(a)}</option>`).join('');$('#bpA').style.display=areas.length?'':'none';
-  $('#bpNew').style.display=canWrite?'':'none';{const h=$('#bpHide');h.setAttribute('aria-pressed',!!BP.hideDone);const nd=blueprints.filter(b=>b.done).length;h.textContent=BP.hideDone?`👁 Mostrar concluídos (${nd})`:'Ocultar concluídos';h.style.display=nd?'':'none'}
+  $('#bpNew').style.display=canWrite?'':'none';{const h=$('#bpHide');h.setAttribute('aria-pressed',!!BP.hideDone);const nd=blueprints.filter(b=>b.done).length;h.innerHTML=msT(BP.hideDone?`<span class="ms">visibility</span> Mostrar concluídos (${nd})`:'Ocultar concluídos');h.style.display=nd?'':'none'}
   const q=norm(BP.q),L=blueprints.filter(b=>(!BP.hideDone||!b.done)&&(!BP.y||(b.month||'').startsWith(BP.y))&&(!BP.a||b.area===BP.a)&&(!q||norm(b.title+' '+(b.area||'')+' '+(b.note||'')+' '+ymLbl(b.month||ymNow())).includes(q)));
   const t=today(),dd=x=>Math.round((new Date(x+'T00:00')-new Date(t+'T00:00'))/864e5);
   const when=b=>{if(!b.date)return'';const end=b.date2||b.date,a=dd(b.date),z=dd(end),lbl=b.date2&&b.date2!==b.date?`${fmtD(b.date)} a ${fmtD(b.date2)}`:fmtD(b.date);
-    if(b.done)return `<span class="bpw">📅 ${lbl}</span>`;if(z<0)return `<span class="bpw late">⏰ ação passou há ${-z} dia${-z>1?'s':''}</span>`;if(a<=0)return `<span class="bpw now">● acontecendo ${a===0&&z===0?'hoje':'agora'}</span>`;return `<span class="bpw">📅 ${lbl} · ${a===1?'amanhã':'faltam '+a+' dias'}</span>`};
-  const card=b=>{const inf=linkInfo(b.url||''),passed=!b.done&&b.date&&dd(b.date2||b.date)<0;return `<div class="bpc ${b.done?'done':b.month===ymNow()?'cur':''}"><div class="bph"><span class="lico">${b.done?'✅':inf[0]}</span><div style="min-width:0"><b>${b.pinned?'📌 ':''}${esc(b.title)}</b><small>${esc(inf[1])}${b.area?` · <span class="bpa">${esc(b.area)}</span>`:''}</small></div>${b.done?'<span class="bpdone">✓ Concluído</span>':''}</div>
+    if(b.done)return `<span class="bpw"><span class="ms">event</span> ${lbl}</span>`;if(z<0)return `<span class="bpw late"><span class="ms">alarm</span> ação passou há ${-z} dia${-z>1?'s':''}</span>`;if(a<=0)return `<span class="bpw now">● acontecendo ${a===0&&z===0?'hoje':'agora'}</span>`;return `<span class="bpw"><span class="ms">event</span> ${lbl} · ${a===1?'amanhã':'faltam '+a+' dias'}</span>`};
+  const card=b=>{const inf=linkInfo(b.url||''),passed=!b.done&&b.date&&dd(b.date2||b.date)<0;return `<div class="bpc ${b.done?'done':b.month===ymNow()?'cur':''}"><div class="bph"><span class="lico">${b.done?'<span class="ms">task_alt</span>':I(inf[2])}</span><div style="min-width:0"><b>${b.pinned?'<span class="ms">push_pin</span> ':''}${esc(b.title)}</b><small>${esc(inf[1])}${b.area?` · <span class="bpa">${esc(b.area)}</span>`:''}</small></div>${b.done?'<span class="bpdone"><span class="ms">check</span> Concluído</span>':''}</div>
     ${when(b)}${b.note?`<p>${esc(b.note)}</p>`:''}
     ${passed&&canWrite?`<div class="bpask">A data já passou. <button class="tiny" data-bpd="${esc(b.id)}">marcar como concluído</button></div>`:''}
-    <div class="bpf"><a class="btn ${b.done?'bpblue':''}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Abrir ↗</a><button class="btn g" data-bpc="${esc(b.id)}">Copiar link</button>
-      ${canWrite?`<button class="tiny" data-bpd="${esc(b.id)}" title="${b.done?'Voltar para em andamento':'Marcar a ação como concluída'}">${b.done?'↺ reabrir':'✓ concluir'}</button><button class="tiny" data-bpe="${esc(b.id)}">editar</button><button class="tiny bpdel" data-bpx="${esc(b.id)}">excluir</button>`:''}<small>${esc(tname(b.by))}${b.done&&b.doneBy?' · ✓ '+esc(tname(b.doneBy)):''}</small></div></div>`};
+    <div class="bpf"><a class="btn ${b.done?'bpblue':''}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Abrir <span class="ms">open_in_new</span></a><button class="btn g" data-bpc="${esc(b.id)}">Copiar link</button>
+      ${canWrite?`<button class="tiny" data-bpd="${esc(b.id)}" title="${b.done?'Voltar para em andamento':'Marcar a ação como concluída'}">${b.done?'<span class="ms">replay</span> reabrir':'<span class="ms">check</span> concluir'}</button><button class="tiny" data-bpe="${esc(b.id)}">editar</button><button class="tiny bpdel" data-bpx="${esc(b.id)}">excluir</button>`:''}<small>${esc(tname(b.by))}${b.done&&b.doneBy?' · <span class="ms">check</span> '+esc(tname(b.doneBy)):''}</small></div></div>`};
   const pins=L.filter(b=>b.pinned),months=[...new Set(L.filter(b=>!b.pinned).map(b=>b.month||ymNow()))].sort().reverse();
-  $('#bpwrap').innerHTML=(pins.length?`<h3 class="bpm">📌 Fixados</h3><div class="bpg">${pins.map(card).join('')}</div>`:'')+months.map(mo=>{const M=L.filter(b=>!b.pinned&&(b.month||ymNow())===mo),nd=M.filter(b=>b.done).length;return `<h3 class="bpm">${esc(ymLbl(mo))}${mo===ymNow()?' <span class="bpnow">este mês</span>':''}${M.length?` <span class="bpcount">${nd}/${M.length} concluídos</span>`:''}</h3><div class="bpg">${M.sort((a,b)=>(!!a.done-!!b.done)||((a.date||'9')<(b.date||'9')?-1:(a.date||'9')>(b.date||'9')?1:(b.at||0)-(a.at||0))).map(card).join('')}</div>`}).join('')
-    ||`<div class="bpempty"><p style="font-size:40px;margin:0">🗺️</p><p><b>Nenhum blueprint${BP.y?' em '+BP.y:''}${q?' com essa busca':''}.</b></p><p class="hint">Junte aqui todos os links de blueprint, organizados por mês.</p>${canWrite?'<button class="btn" id="bpNew2">+ Adicionar o primeiro</button>':''}</div>`;
+  $('#bpwrap').innerHTML=(pins.length?`<h3 class="bpm"><span class="ms">push_pin</span> Fixados</h3><div class="bpg">${pins.map(card).join('')}</div>`:'')+months.map(mo=>{const M=L.filter(b=>!b.pinned&&(b.month||ymNow())===mo),nd=M.filter(b=>b.done).length;return `<h3 class="bpm">${esc(ymLbl(mo))}${mo===ymNow()?' <span class="bpnow">este mês</span>':''}${M.length?` <span class="bpcount">${nd}/${M.length} concluídos</span>`:''}</h3><div class="bpg">${M.sort((a,b)=>(!!a.done-!!b.done)||((a.date||'9')<(b.date||'9')?-1:(a.date||'9')>(b.date||'9')?1:(b.at||0)-(a.at||0))).map(card).join('')}</div>`}).join('')
+    ||`<div class="bpempty"><p style="font-size:40px;margin:0"><span class="ms">flag</span></p><p><b>Nenhum blueprint${BP.y?' em '+BP.y:''}${q?' com essa busca':''}.</b></p><p class="hint">Junte aqui todos os links de blueprint, organizados por mês.</p>${canWrite?'<button class="btn" id="bpNew2">+ Adicionar o primeiro</button>':''}</div>`;
   const w=$('#bpwrap');w.querySelectorAll('[data-bpe]').forEach(x=>x.onclick=()=>bpForm(blueprints.find(b=>b.id===x.dataset.bpe)));
-  w.querySelectorAll('[data-bpc]').forEach(x=>x.onclick=()=>{const b=blueprints.find(y=>y.id===x.dataset.bpc);navigator.clipboard.writeText(b.url).then(()=>{x.textContent='✓ copiado'},()=>{})});
+  w.querySelectorAll('[data-bpc]').forEach(x=>x.onclick=()=>{const b=blueprints.find(y=>y.id===x.dataset.bpc);navigator.clipboard.writeText(b.url).then(()=>{x.innerHTML=msT('<span class="ms">check</span> copiado')},()=>{})});
   w.querySelectorAll('[data-bpd]').forEach(x=>x.onclick=()=>{const b=blueprints.find(y=>y.id===x.dataset.bpd);if(!b)return;const p={done:!b.done,doneAt:!b.done?Date.now():null,doneBy:!b.done?me:null};Object.assign(b,p);
     enqueue('bp'+b.id,()=>db.doc('blueprints/'+b.id).update(p));logIt('blueprints',b.id,b.title,p.done?'marcou o blueprint como concluído':'reabriu o blueprint');renderBp()});
   w.querySelectorAll('[data-bpx]').forEach(x=>x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='confirmar exclusão';return}const b=blueprints.find(y=>y.id===x.dataset.bpx);if(!b)return;
@@ -1495,7 +1509,7 @@ async function loadPArch(){PA.busy=true;try{const[a,t]=await Promise.all([db.col
     PA.T=t.docs.map(d=>({id:d.id,...d.data()}));PA.A=a.docs.map(d=>({id:d.id,...d.data()})).filter(p=>!p.trashed);
     if(!purgedP&&canWrite){purgedP=true;const old=PA.T.filter(p=>Date.now()-(p.trashedAt||Date.now())>30*864e5);old.forEach(p=>enqueue('posts'+p.id,()=>db.doc('posts/'+p.id).delete()));PA.T=PA.T.filter(p=>!old.includes(p))}}
   catch(e){PA.A=PA.A||[];PA.T=PA.T||[];note('Não foi possível carregar o arquivo da linha editorial.')}PA.busy=false;renderPArch();updPArchBtn()}
-function updPArchBtn(){const b=$('#parchBtn');if(b)b.textContent=`🗄 Arquivo${PA.A?` (${PA.A.length+PA.T.length})`:''}`}
+function updPArchBtn(){const b=$('#parchBtn');if(b)b.innerHTML=msT(`<span class="ms">inventory_2</span> Arquivo${PA.A?` (${PA.A.length+PA.T.length})`:''}`)}
 function openPArch(){open={kind:'parch'};applyLay();$('#shade').classList.add('on');renderPArch();loadPArch()}
 function pArchSet(p,patch,msg){Object.assign(p,patch);enqueue('posts'+p.id,()=>db.doc('posts/'+p.id).update({...patch,upd:Date.now()}));logIt('posts',p.id,pcode(p),msg);
   if(livePost(p)){PA.A=PA.A.filter(x=>x!==p);PA.T=PA.T.filter(x=>x!==p);if(p.date&&posts.length&&!posts.some(x=>x.id===p.id)){const a=new Date(month.y,month.m,1),off=(a.getDay()+6)%7,st=ymd(new Date(month.y,month.m,1-off)),en=new Date(month.y,month.m,1-off+41);if(p.date>=st&&p.date<=ymd(en))posts.push(p)}renderAll()}
@@ -1504,15 +1518,15 @@ function renderPArch(){if(!open||open.kind!=='parch')return;const q=norm(PA.q),A
   const L=(PA.tab==='arch'?A:Tr).filter(p=>!q||norm(pcode(p)+' '+(p.tema||'')+' '+(p.brief||'')+' '+(p.perfil||'')+' '+(p.formato||'')+' '+(p.members||[]).map(tname).join(' ')).includes(q))
     .sort((a,b)=>(PA.tab==='arch'?(b.archivedAt||0)-(a.archivedAt||0):(b.trashedAt||0)-(a.trashedAt||0)));
   const dleft=p=>Math.max(0,30-Math.floor((Date.now()-(p.trashedAt||Date.now()))/864e5));
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>
   <h2 style="margin:0 0 4px;font:700 22px 'Inter Tight',sans-serif">Arquivo da linha editorial</h2>
   <p class="hint" style="margin:0 0 12px">Arquivados saem do calendário, mas continuam aqui e no Desempenho. Excluídos ficam na lixeira por 30 dias.</p>
-  <div class="row" style="gap:8px;margin-bottom:12px"><button class="chip" data-pt="arch" aria-pressed="${PA.tab==='arch'}">🗄 Arquivados (${A.length})</button><button class="chip" data-pt="trash" aria-pressed="${PA.tab==='trash'}">🗑 Lixeira (${Tr.length})</button>
+  <div class="row" style="gap:8px;margin-bottom:12px"><button class="chip" data-pt="arch" aria-pressed="${PA.tab==='arch'}"><span class="ms">inventory_2</span> Arquivados (${A.length})</button><button class="chip" data-pt="trash" aria-pressed="${PA.tab==='trash'}"><span class="ms">delete</span> Lixeira (${Tr.length})</button>
     <input id="pq" type="search" placeholder="Buscar por tema, perfil, formato ou pessoa" value="${esc(PA.q)}" style="flex:1;min-width:180px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card)"></div>
   ${canWrite&&L.length>1?`<div class="row" style="justify-content:flex-end;margin-bottom:8px">${PA.tab==='arch'?'<button class="tiny" id="pall">desarquivar todos os listados</button>':'<button class="tiny" id="prall">restaurar todos os listados</button>'+(isAdmin?'<button class="tiny" id="pempty" style="color:var(--red)">esvaziar lixeira</button>':'')}</div>`:''}
   <div class="mk">${!PA.A&&PA.busy?'<p class="hint">Carregando…</p>':L.map(p=>`<div class="mkr" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0">
       <b>${picon(p.perfil,16)} ${esc(pcode(p))}</b><small>${esc(fmtD(p.date))}${(p.members||[]).length?' · '+p.members.map(tname).map(esc).join(', '):''} · ${PA.tab==='arch'?`arquivado em ${new Date(p.archivedAt||0).toLocaleDateString('pt-BR')}${p.archivedBy?' por '+esc(tname(p.archivedBy)):''}`:`excluído em ${new Date(p.trashedAt||0).toLocaleDateString('pt-BR')}${p.trashedBy?' por '+esc(tname(p.trashedBy)):''} · apaga em ${dleft(p)} dia(s)`}</small></div>
-      <span class="row" style="gap:6px">${canWrite?(PA.tab==='arch'?`<button class="btn g" data-pu="${esc(p.id)}">Desarquivar</button><button class="del" data-pd="${esc(p.id)}">🗑</button>`:`<button class="btn g" data-pr="${esc(p.id)}">Restaurar</button>${isAdmin?`<button class="del" data-pk="${esc(p.id)}">Excluir para sempre</button>`:''}`):''}</span></div>`).join('')||`<p class="hint">${q?'Nada encontrado.':PA.tab==='arch'?'Nenhum post arquivado. Abra um dia e use ☑ Selecionar para arquivar vários de uma vez.':'A lixeira está vazia.'}</p>`}</div>`;
+      <span class="row" style="gap:6px">${canWrite?(PA.tab==='arch'?`<button class="btn g" data-pu="${esc(p.id)}">Desarquivar</button><button class="del" data-pd="${esc(p.id)}"><span class="ms">delete</span></button>`:`<button class="btn g" data-pr="${esc(p.id)}">Restaurar</button>${isAdmin?`<button class="del" data-pk="${esc(p.id)}">Excluir para sempre</button>`:''}`):''}</span></div>`).join('')||`<p class="hint">${q?'Nada encontrado.':PA.tab==='arch'?'Nenhum post arquivado. Abra um dia e use <span class="ms">checklist</span> Selecionar para arquivar vários de uma vez.':'A lixeira está vazia.'}</p>`}</div>`;
   const m=$('#modal'),byId=id=>A.concat(Tr).find(x=>x.id===id);
   m.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{PA.tab=b.dataset.pt;renderPArch()});
   const pq=m.querySelector('#pq');pq.oninput=()=>{PA.q=pq.value;const pos=pq.selectionStart;renderPArch();const n=$('#pq');n.focus();n.setSelectionRange(pos,pos)};
@@ -1534,10 +1548,10 @@ function renderArch(){if(!open||open.kind!=='arch')return;const q=norm(AV.q);
   const L=(AV.tab==='arch'?A:Tr).filter(c=>!q||norm((c.title||'')+' '+(c.desc||'')+' '+lname(c.list)+' '+(c.members||[]).map(tname).join(' ')).includes(q))
     .sort((a,b)=>(AV.tab==='arch'?(b.archivedAt||0)-(a.archivedAt||0):(b.trashedAt||0)-(a.trashedAt||0)));
   const dleft=c=>Math.max(0,30-Math.floor((Date.now()-(c.trashedAt||Date.now()))/864e5));
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>
   <h2 style="margin:0 0 4px;font:700 22px 'Inter Tight',sans-serif">Arquivo das demandas</h2>
   <p class="hint" style="margin:0 0 12px">Arquivadas saem do quadro, mas continuam aqui e no Desempenho. Excluídas ficam na lixeira por 30 dias.</p>
-  <div class="row" style="gap:8px;margin-bottom:12px"><button class="chip" data-at="arch" aria-pressed="${AV.tab==='arch'}">🗄 Arquivadas (${A.length})</button><button class="chip" data-at="trash" aria-pressed="${AV.tab==='trash'}">🗑 Lixeira (${Tr.length})</button>
+  <div class="row" style="gap:8px;margin-bottom:12px"><button class="chip" data-at="arch" aria-pressed="${AV.tab==='arch'}"><span class="ms">inventory_2</span> Arquivadas (${A.length})</button><button class="chip" data-at="trash" aria-pressed="${AV.tab==='trash'}"><span class="ms">delete</span> Lixeira (${Tr.length})</button>
     <input id="aq" type="search" placeholder="Buscar por título, pessoa ou coluna" value="${esc(AV.q)}" style="flex:1;min-width:180px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card)"></div>
   ${canWrite&&L.length>1?`<div class="row" style="justify-content:flex-end;margin-bottom:8px">${AV.tab==='arch'?'<button class="tiny" id="aall">desarquivar todas as listadas</button>':isAdmin?'<button class="tiny" id="aempty" style="color:var(--red)">esvaziar lixeira</button>':''}</div>`:''}
   <div class="mk">${L.map(c=>`<div class="mkr" style="grid-template-columns:minmax(0,1fr) auto"><button class="go" data-ao="${esc(c.id)}" style="border:0;background:none;text-align:left;padding:0;color:var(--ink);font:inherit;cursor:pointer">
@@ -1647,7 +1661,7 @@ function renderPerf(){if(view()!=='perf'||!board)return;
     <div class="kpi"><span>Posts concluídos</span><b>${X.pd}</b><small>de ${X.pt} no período (${pct(X.pd,X.pt)})</small></div>
     <div class="kpi"><span>Subtarefas concluídas</span><b>${X.sd}</b><small>de ${X.st} atribuídas</small></div>
     <div class="kpi"><span>Em aberto agora</span><b>${X.open}</b><small>${X.run?`<span style="color:#2f9e44;font-weight:700">● ${X.run} em andamento</span> · `:''}${X.late?`<span style="color:var(--red);font-weight:700">${X.late} atrasada${X.late>1?'s':''}</span>`:'nenhuma atrasada'}</small></div>
-    <div class="kpi"><span>Tempo médio por demanda</span><b>${X.wn?fmtDur(X.wt/X.wn):'—'}</b><small>${X.wn?`${fmtDur(X.wt)} trabalhadas em ${X.wn}`:'use o ▶ start nas demandas'}</small></div>
+    <div class="kpi"><span>Tempo médio por demanda</span><b>${X.wn?fmtDur(X.wt/X.wn):'—'}</b><small>${X.wn?`${fmtDur(X.wt)} trabalhadas em ${X.wn}`:'use o <span class="ms">play_arrow</span> start nas demandas'}</small></div>
     <div class="kpi"><span>Atividades no quadro</span><b>${X.act}</b><small>ações registradas</small></div></div>`;
   const MET={all:['Tudo entregue',x=>x.cd+x.pd+x.sd],cd:['Demandas',x=>x.cd],pd:['Posts',x=>x.pd],sd:['Subtarefas',x=>x.sd],act:['Atividades',x=>x.act],open:['Em aberto',x=>x.open]};
   const mf=MET[PF.metric]||MET.all;
@@ -1668,7 +1682,7 @@ function renderPerf(){if(view()!=='perf'||!board)return;
     const cst=c=>{const L=listOf(c.list)||{};if(L.done&&/cancel/i.test(L.name||''))return['Cancelada','#868e96'];if(L.done)return['Concluída','#2f9e44'];if(isLate(c))return['Atrasada','#e8251a'];return['Em aberto','#1c7ed6']};
     const t=tm(sel)||{};
     head=`<div class="dcard"><div class="phead">${pin(sel)}<div><h3>${esc(tname(sel))}</h3><span class="hint" style="margin:0">${esc(sectorOf(sel))}${t.status?' · '+esc(t.status):''}</span></div>${canSeeAll()?'<button class="tiny" data-pp="" style="margin-left:auto">← ver equipe toda</button>':''}</div></div>`;
-    detail=`<div class="pgrid"><div class="dcard"><h3>Demandas <small>${myC.length} · criadas ou concluídas no período, e as em aberto</small></h3><div class="mk">${myC.slice(0,60).map(c=>{const[l,co]=cst(c);return `<button class="mkr" data-oc="${esc(c.id)}"><span class="stg" style="background:${co}">${l}</span><span>${esc(c.title||'tarefa')}<small>${c.due?'Prazo '+esc(dueTxt(c.due,c.dueTime))+' · ':''}${c.doneAt&&(listOf(c.list)||{}).done?'concluída em '+new Date(c.doneAt).toLocaleDateString('pt-BR'):'em '+esc(lname(c.list))}${(()=>{const w=wk(c,sel);return w?` · ${w.st==='run'?'● em andamento · ':w.st==='pause'?'⏸ ':'⏱ '}${fmtDur(wMs(w))}`:(!(listOf(c.list)||{}).done?' · ⏳ sem start':'')})()}</small></span><span>›</span></button>`}).join('')||'<p class="hint">Nenhuma demanda.</p>'}</div></div>
+    detail=`<div class="pgrid"><div class="dcard"><h3>Demandas <small>${myC.length} · criadas ou concluídas no período, e as em aberto</small></h3><div class="mk">${myC.slice(0,60).map(c=>{const[l,co]=cst(c);return `<button class="mkr" data-oc="${esc(c.id)}"><span class="stg" style="background:${co}">${l}</span><span>${esc(c.title||'tarefa')}<small>${c.due?'Prazo '+esc(dueTxt(c.due,c.dueTime))+' · ':''}${c.doneAt&&(listOf(c.list)||{}).done?'concluída em '+new Date(c.doneAt).toLocaleDateString('pt-BR'):'em '+esc(lname(c.list))}${(()=>{const w=wk(c,sel);return w?` · ${w.st==='run'?'● em andamento · ':w.st==='pause'?'<span class="ms">pause</span> ':'<span class="ms">timer</span> '}${fmtDur(wMs(w))}`:(!(listOf(c.list)||{}).done?' · <span class="ms">hourglass_empty</span> sem start':'')})()}</small></span><span>›</span></button>`}).join('')||'<p class="hint">Nenhuma demanda.</p>'}</div></div>
     <div class="dcard"><h3>Posts da Linha editorial <small>${myP.length} no período</small></h3><div class="mk">${myP.slice(0,80).map(p=>{const s2=stOf(p.status);return `<button class="mkr" data-op="${esc(p.id)}"><span class="stg" style="background:${esc(s2[2])}">${esc(s2[1])}</span><span>${picon(p.perfil,14)}${esc(pcode(p))}</span><span>›</span></button>`}).join('')||'<p class="hint">Nenhum post.</p>'}</div>
       ${mySub.length?`<h3 style="margin-top:16px">Subtarefas <small>${mySub.filter(x=>x.done).length} de ${mySub.length} concluídas</small></h3><div class="mk">${mySub.map(x=>`<button class="mkr" data-op="${esc(x.p.id)}"><span class="stg" style="background:${x.done?'#2f9e44':'#1c7ed6'}">${x.done?'Feita':'A fazer'}</span><span>${esc(x.t)}<small>${esc(pcode(x.p))}</small></span><span>›</span></button>`).join('')}</div>`:''}</div></div>`}
   body.innerHTML=head+kpis+`<div class="pgrid">${pieCard||''}${barCard}</div>`+detail+tbl+`<p class="hint">Concluídas contam para todos os responsáveis do card. Posts contam pela data de publicação. "Em aberto" e "atrasadas" mostram a situação de agora.</p>`;
@@ -1774,7 +1788,7 @@ function rtLink(anchor){const s=getSelection();const cur=s.rangeCount&&rtUp(s.ge
       if(cur){cur.setAttribute('href',v)}else{const r=getSelection().rangeCount&&getSelection().getRangeAt(0);if(r&&r.collapsed)document.execCommand('insertHTML',false,`<a href="${esc(v)}">${esc(v)}</a>`);else document.execCommand('createLink',false,v)}rtChanged()};
     d.querySelector('#rlok').onclick=go;d.querySelector('#rl').onkeydown=e=>{if(e.key==='Enter')go()};
     const x=d.querySelector('#rlx');if(x)x.onclick=()=>{closePop();rtRestore();rtUnwrap(cur);rtChanged()}})}
-function rtAlign(anchor){pop(anchor,`<div class="row">${[['justifyLeft','⯇ Esquerda'],['justifyCenter','≡ Centro'],['justifyRight','Direita ⯈']].map(([c,l])=>`<button class="btn g" data-al="${c}">${l}</button>`).join('')}</div>`,d=>{d.dataset.nofocus=1;
+function rtAlign(anchor){pop(anchor,`<div class="row">${[['justifyLeft','<span class="ms">format_align_left</span> Esquerda'],['justifyCenter','<span class="ms">format_align_center</span> Centro'],['justifyRight','Direita <span class="ms">format_align_right</span>']].map(([c,l])=>`<button class="btn g" data-al="${c}">${l}</button>`).join('')}</div>`,d=>{d.dataset.nofocus=1;
   d.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
   d.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{rtRestore();document.execCommand('styleWithCSS',false,true);document.execCommand(b.dataset.al);closePop();rtChanged()})})}
 function rteHTML(it,K){const f=K==='cards'?'desc':'brief',fh=f+'Html';const html=it[fh]!=null?cleanHTML(it[fh]):cleanHTML(txt2html(it[f]||''));
@@ -1782,13 +1796,13 @@ function rteHTML(it,K){const f=K==='cards'?'desc':'brief',fh=f+'Html';const html
   if(!canWrite)return `<div class="rte ro ${K==='posts'?'big':''}">${html}</div>`;
   return `<div class="rtb" role="toolbar" aria-label="Formatação">
     <select data-rb aria-label="Tipo de texto"><option value="div">Texto</option><option value="h1">Título 1</option><option value="h2">Título 2</option><option value="h3">Título 3</option><option value="blockquote">Citação</option></select><span class="sep"></span>
-    <button type="button" data-rc="colors" title="Cores, destaques e selos" aria-label="Cores, destaques e selos"><span class="cdot"></span>▾</button>
+    <button type="button" data-rc="colors" title="Cores, destaques e selos" aria-label="Cores, destaques e selos"><span class="cdot"></span><span class="ms">expand_more</span></button>
     <button type="button" data-rc="bold" title="Negrito (Ctrl+B)"><b>B</b></button><button type="button" data-rc="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
     <button type="button" data-rc="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button><button type="button" data-rc="strikeThrough" title="Tachado"><s>S</s></button>
     <button type="button" data-rc="code" title="Código" style="font-family:monospace">&lt;/&gt;</button><span class="sep"></span>
-    <button type="button" data-rc="insertUnorderedList" title="Lista com marcadores">• ≡</button><button type="button" data-rc="insertOrderedList" title="Lista numerada">1. ≡</button>
-    <button type="button" data-rc="align" title="Alinhamento">≡ ▾</button><button type="button" data-rc="link" title="Link">🔗</button>
-    <button type="button" data-rc="removeFormat" title="Limpar formatação">⌫</button></div>
+    <button type="button" data-rc="insertUnorderedList" title="Lista com marcadores"><span class="ms">format_list_bulleted</span></button><button type="button" data-rc="insertOrderedList" title="Lista numerada"><span class="ms">format_list_numbered</span></button>
+    <button type="button" data-rc="align" title="Alinhamento"><span class="ms">format_align_left</span> <span class="ms">expand_more</span></button><button type="button" data-rc="link" title="Link"><span class="ms">link</span></button>
+    <button type="button" data-rc="removeFormat" title="Limpar formatação"><span class="ms">format_clear</span></button></div>
     <div class="rte ${K==='posts'?'big':''}" id="red" contenteditable="true" spellcheck="true" data-ph="${esc(ph)}" aria-label="${K==='cards'?'Descrição':'Briefing'}">${html}</div>`}
 let rtTimer=null;
 function rtChanged(){clearTimeout(rtTimer);rtTimer=setTimeout(rtSave,4000);const ed=document.getElementById('red');if(ed&&ed._h&&!ed._h.lock){clearTimeout(ed._h.t);ed._h.t=setTimeout(()=>rtSnap(ed),350)}}
@@ -1814,7 +1828,7 @@ function bindRte(){const m=$('#modal'),ed=m.querySelector('#red');if(!ed)return;
     if(d&&it&&!ed.dataset.chk){ed.dataset.chk=1;const f=open.kind==='cards'?'desc':'brief',fh=f+'Html',cur=it[fh]!=null?cleanHTML(it[fh]):cleanHTML(txt2html(it[f]||'')),dh=cleanHTML(d.html);
       if(dh===cur){try{localStorage.removeItem(k)}catch(e){}}
       else if(Date.now()-d.at<14*864e5){const bar=document.createElement('div');bar.className='rtrec';
-        if(d.at>=(it.upd||0)-2000){ed.innerHTML=dh;fillImgs(ed);bar.innerHTML='↺ Recuperamos um texto seu que ainda não tinha sido salvo. Já está salvando.';note('↺ Recuperamos um texto que você escreveu e ainda não tinha sido salvo.');setTimeout(rtSave,300)}
+        if(d.at>=(it.upd||0)-2000){ed.innerHTML=dh;fillImgs(ed);bar.innerHTML='<span class="ms">replay</span> Recuperamos um texto seu que ainda não tinha sido salvo. Já está salvando.';note('<span class="ms">replay</span> Recuperamos um texto que você escreveu e ainda não tinha sido salvo.');setTimeout(rtSave,300)}
         else{bar.innerHTML='Você tem um rascunho deste texto que não foi salvo, mas alguém editou depois. <button class="tiny" data-rr>usar meu rascunho</button> <button class="tiny" data-rx>descartar</button>';
           bar.querySelector('[data-rr]').onclick=()=>{ed.innerHTML=dh;fillImgs(ed);bar.remove();rtSave()};bar.querySelector('[data-rx]').onclick=()=>{try{localStorage.removeItem(k)}catch(e){}bar.remove()}}
         ed.parentNode.insertBefore(bar,ed.previousElementSibling&&ed.previousElementSibling.classList.contains('rtb')?ed.previousElementSibling:ed)}}}
@@ -1836,22 +1850,22 @@ function bindRte(){const m=$('#modal'),ed=m.querySelector('#red');if(!ed)return;
     const after=node.splitText(start);const rest=after.splitText(u.length);const a=document.createElement('a');a.setAttribute('href',u);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');a.textContent=shortLink(u);after.replaceWith(a);
     if(off!=null){const r=document.createRange();r.setStart(rest,Math.min(rest.length,1));r.collapse(true);sel.removeAllRanges();sel.addRange(r)}});ed.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ed&&!document.getElementById('pop'))rtSave()},0));
   const putPrints=async files=>{const K=open.kind,it=arr(K).find(x=>x.id===open.id);if(!it)return;
-    for(const f of files){const ph=document.createElement('span');ph.className='uploading';ph.textContent='📸 enviando print…';{const sx=getSelection();if(!(document.activeElement===ed&&sx.rangeCount&&ed.contains(sx.anchorNode)))rtRestore()}const s0=getSelection();if(s0.rangeCount){const r=s0.getRangeAt(0);r.collapse(false);r.insertNode(ph)}else ed.append(ph);
+    for(const f of files){const ph=document.createElement('span');ph.className='uploading';ph.innerHTML=msT('<span class="ms">photo_camera</span> enviando print…');{const sx=getSelection();if(!(document.activeElement===ed&&sx.rangeCount&&ed.contains(sx.anchorNode)))rtRestore()}const s0=getSelection();if(s0.rangeCount){const r=s0.getRangeAt(0);r.collapse(false);r.insertNode(ph)}else ed.append(ph);
       try{const path=await uploadPrint(f,(K==='cards'?'c':'p')+'-'+it.id);const img=document.createElement('img');img.setAttribute('data-path',path);img.setAttribute('alt','print');img.src=furl(path);ph.replaceWith(img);if(document.activeElement===ed){const r=document.createRange();r.setStartAfter(img);r.collapse(true);const s1=getSelection();s1.removeAllRanges();s1.addRange(r)}rtChanged();rtDraft()}
-      catch(err){ph.textContent='⚠️ não deu para enviar o print';setTimeout(()=>ph.remove(),3000)}}};
+      catch(err){ph.innerHTML=msT('<span class="ms">warning</span> não deu para enviar o print');setTimeout(()=>ph.remove(),3000)}}};
   ed.addEventListener('paste',e=>{const imgs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/^image\//.test(f.type));if(imgs.length){e.preventDefault();putPrints(imgs);return}
     const h=e.clipboardData&&e.clipboardData.getData('text/html'),t=e.clipboardData&&e.clipboardData.getData('text/plain');if(!h&&!t){e.preventDefault();return}e.preventDefault();
     document.execCommand('insertHTML',false,h?cleanHTML(h,true):cleanHTML(txt2html(t)));rtChanged()});
   ed.addEventListener('drop',e=>{const dt=e.dataTransfer;if(dt&&dt.files&&dt.files.length){e.preventDefault();const imgs=[...dt.files].filter(f=>/^image\//.test(f.type));if(imgs.length){const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(e.clientX,e.clientY);if(r){const s=getSelection();s.removeAllRanges();s.addRange(r)}putPrints(imgs)}else note('Só dá para soltar prints (imagens). Para arquivos, use um link do Drive.');return}if(!dt){e.preventDefault();return}const h=dt.getData('text/html'),t=dt.getData('text/plain');if(!h&&!t)return;e.preventDefault();
     const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(e.clientX,e.clientY);if(r){const s=getSelection();s.removeAllRanges();s.addRange(r)}document.execCommand('insertHTML',false,h?cleanHTML(h,true):cleanHTML(txt2html(t)));rtChanged()});
-  ed.addEventListener('click',e=>{const im=e.target.closest('img[data-path]');if(im&&ed.contains(im)){pop(im,`<div class="row"><a class="btn" href="${esc(im.src)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Ver em tamanho real ↗</a><button type="button" class="del" id="imx">Apagar print</button></div>`,d=>{d.dataset.nofocus=1;d.querySelector('a').onclick=()=>closePop();d.querySelector('#imx').onclick=()=>{im.remove();closePop();rtChanged();rtDraft()}});return}
+  ed.addEventListener('click',e=>{const im=e.target.closest('img[data-path]');if(im&&ed.contains(im)){pop(im,`<div class="row"><a class="btn" href="${esc(im.src)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Ver em tamanho real <span class="ms">open_in_new</span></a><button type="button" class="del" id="imx">Apagar print</button></div>`,d=>{d.dataset.nofocus=1;d.querySelector('a').onclick=()=>closePop();d.querySelector('#imx').onclick=()=>{im.remove();closePop();rtChanged();rtDraft()}});return}
     const a=e.target.closest('a');if(!a||!ed.contains(a))return;e.preventDefault();if(e.ctrlKey||e.metaKey){window.open(a.href,'_blank','noopener');return}
     const href=a.getAttribute('href')||'';if(!/^(https?:|mailto:)/i.test(href))return;
     pop(a,`<small style="overflow-wrap:anywhere;color:var(--mute);font-size:11px">${esc(href)}</small>
-      <div class="row"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir ↗</a><button type="button" class="btn g" id="lcp">Copiar link</button></div>
+      <div class="row"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir <span class="ms">open_in_new</span></a><button type="button" class="btn g" id="lcp">Copiar link</button></div>
       <div class="row" id="lrw"><button type="button" class="tiny" id="lrn">renomear</button><button type="button" class="tiny" id="lfull">mostrar link inteiro</button><button type="button" class="tiny" id="lrm" style="color:var(--red)">apagar</button></div>`,d=>{d.dataset.nofocus=1;
       d.querySelector('a').onclick=()=>closePop();
-      d.querySelector('#lcp').onclick=ev=>navigator.clipboard.writeText(href).then(()=>{ev.target.textContent='✓ copiado'},()=>{});
+      d.querySelector('#lcp').onclick=ev=>navigator.clipboard.writeText(href).then(()=>{ev.target.innerHTML=msT('<span class="ms">check</span> copiado')},()=>{});
       d.querySelector('#lfull').onclick=()=>{a.textContent=href;closePop();rtChanged()};
       d.querySelector('#lrm').onclick=()=>{a.remove();closePop();rtChanged()};
       d.querySelector('#lrn').onclick=()=>{d.querySelector('#lrw').outerHTML=`<div class="inl"><input id="lrnI" value="${esc(a.textContent)}" maxlength="80"><button type="button" class="btn g" id="lrnOk">OK</button></div>`;
@@ -1867,9 +1881,9 @@ function layPick(anchor){const mini={modal:'<i style="left:14px;top:7px;width:32
 
 /* ---------- status (seletor e edição) ---------- */
 function statusPick(anchor,cur,cb){
-  pop(anchor,`<input id="sq" placeholder="Pesquisar…" aria-label="Pesquisar status"><div id="sl"></div>${canWrite?'<button type="button" class="tiny" id="sedit">⚙ editar status</button>':''}`,d=>{d.classList.add('spop');
+  pop(anchor,`<input id="sq" placeholder="Pesquisar…" aria-label="Pesquisar status"><div id="sl"></div>${canWrite?'<button type="button" class="tiny" id="sedit"><span class="ms">settings</span> editar status</button>':''}`,d=>{d.classList.add('spop');
     const list=q=>{const Q=norm(q);d.querySelector('#sl').innerHTML=SGROUPS.map(([g,lab])=>{const xs=STATUSL().filter(s=>s[3]===g&&norm(s[1]).includes(Q));
-      return xs.length?`<div class="sg">${lab}</div>`+xs.map(s=>`<button type="button" class="sopt ${s[0]===cur?'on':''}" data-s="${esc(s[0])}"><i class="sdot ${g}" style="--c:${esc(s[2])}"></i>${esc(s[1])}${s[0]===cur?'<span>✓</span>':''}</button>`).join(''):''}).join('')||'<p class="hint">Nenhum status encontrado.</p>';
+      return xs.length?`<div class="sg">${lab}</div>`+xs.map(s=>`<button type="button" class="sopt ${s[0]===cur?'on':''}" data-s="${esc(s[0])}"><i class="sdot ${g}" style="--c:${esc(s[2])}"></i>${esc(s[1])}${s[0]===cur?'<span><span class="ms">check</span></span>':''}</button>`).join(''):''}).join('')||'<p class="hint">Nenhum status encontrado.</p>';
       d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{closePop();cb(b.dataset.s)})};
     list('');const q=d.querySelector('#sq');q.oninput=()=>list(q.value);
     q.onkeydown=e=>{if(e.key==='Enter'){const f=d.querySelector('[data-s]');if(f)f.click()}};
@@ -1879,7 +1893,7 @@ function editStatuses(anchor){let L=stRaw().map(s=>({...s,g:s.g||'todo'}));const
   const draw=d=>{d.innerHTML=`<b style="font-size:13px">Status da Linha editorial</b><p class="hint" style="margin:0">Cor · nome · grupo. "Fechado" conta como concluído no calendário.</p>
     <div style="display:grid;gap:6px">${L.map((s,i)=>`<div class="strow"><input type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#868e96')}" data-sc="${i}" aria-label="Cor"><input value="${esc(s.name)}" data-sn="${i}" aria-label="Nome do status" maxlength="30">
       <select data-sg="${i}" aria-label="Grupo" ${fixed.includes(s.id)?'disabled':''}>${SGROUPS.map(([g,l])=>`<option value="${g}" ${g===s.g?'selected':''}>${l}</option>`).join('')}</select>
-      ${fixed.includes(s.id)?'<span></span>':`<button type="button" class="ib" data-sx="${i}" aria-label="Remover status" style="width:26px;height:26px;font-size:14px">✕</button>`}</div>`).join('')}</div>
+      ${fixed.includes(s.id)?'<span></span>':`<button type="button" class="ib" data-sx="${i}" aria-label="Remover status" style="width:26px;height:26px;font-size:14px"><span class="ms">close</span></button>`}</div>`).join('')}</div>
     <div class="row"><button type="button" class="tiny" id="sadd">+ novo status</button>${WEEK_ST.some(w=>!L.some(s=>s.id===w[0]))?'<button type="button" class="tiny" id="swd">+ dias da semana</button>':''}</div>
     <div class="row"><button type="button" class="btn" id="ssave">Salvar status</button><button type="button" class="btn g" id="sback">Voltar</button></div>`;
     d.querySelectorAll('[data-sc]').forEach(x=>x.oninput=()=>L[+x.dataset.sc].color=x.value);
@@ -1901,10 +1915,10 @@ function subsHTML(it){const S=it.subs||[],dn=S.filter(x=>x.done).length,t=today(
   return `<div class="sec"><div class="subh"><h4 style="margin:0">Subtarefas</h4>${S.length?`<span class="hint" style="margin:0">Total concluído: ${dn}/${S.length}</span><div class="prog"><i style="width:${Math.round(dn/S.length*100)}%"></i></div>`:''}</div>
     <div class="subs" style="margin-top:8px">${S.map(x=>{const late=!x.done&&x.due&&(x.due<t||(x.due===t&&x.time&&x.time<new Date().toTimeString().slice(0,5)));
       return `<div class="subr ${x.done?'done':''}"><input type="checkbox" data-sbk="${esc(x.id)}" ${x.done?'checked':''} ${canWrite?'':'disabled'} aria-label="Concluir subtarefa">
-      <span class="st" ${canWrite?`data-sbt="${esc(x.id)}" tabindex="0" title="Clique para renomear"`:''}>${esc(x.t)}${x.done&&x.doneBy?`<small class="ckby">✓ concluída por ${esc(tname(x.doneBy))}</small>`:''}</span>
+      <span class="st" ${canWrite?`data-sbt="${esc(x.id)}" tabindex="0" title="Clique para renomear"`:''}>${esc(x.t)}${x.done&&x.doneBy?`<small class="ckby"><span class="ms">check</span> concluída por ${esc(tname(x.doneBy))}</small>`:''}</span>
       <button type="button" class="sw2" data-sbw="${esc(x.id)}" ${canWrite?'':'disabled'} title="Responsável">${x.who?pin(x.who):'<span class="pin" style="background:none;border:1px dashed var(--mute);color:var(--mute)">+</span>'}</button>
-      <button type="button" class="sw2 ${late?'late':x.due&&x.due>=t&&!x.done?'ok':''}" data-sbd="${esc(x.id)}" ${canWrite?'':'disabled'} title="Data de vencimento">${x.due?`📅 ${x.due===t?'Hoje':fmtD(x.due)}${x.time?', '+esc(x.time):''}`:'📅 Prazo'}</button>
-      ${canWrite?`<button type="button" class="ib" data-sbx="${esc(x.id)}" aria-label="Remover subtarefa" style="width:26px;height:26px;font-size:13px">✕</button>`:'<span></span>'}</div>`}).join('')}
+      <button type="button" class="sw2 ${late?'late':x.due&&x.due>=t&&!x.done?'ok':''}" data-sbd="${esc(x.id)}" ${canWrite?'':'disabled'} title="Data de vencimento">${x.due?`<span class="ms">event</span> ${x.due===t?'Hoje':fmtD(x.due)}${x.time?', '+esc(x.time):''}`:'<span class="ms">event</span> Prazo'}</button>
+      ${canWrite?`<button type="button" class="ib" data-sbx="${esc(x.id)}" aria-label="Remover subtarefa" style="width:26px;height:26px;font-size:13px"><span class="ms">close</span></button>`:'<span></span>'}</div>`}).join('')}
     ${canWrite?`<div class="inl" style="padding:6px 8px;${S.length?'border-top:1px solid var(--line)':''}"><input id="sbn" placeholder="+ Adicionar subtarefa (Enter)" style="border:0;background:none"><button class="btn g" data-m="sbadd">Adicionar</button></div>`:(S.length?'':'<p class="hint" style="padding:8px;margin:0">Nenhuma subtarefa.</p>')}</div></div>`}
 function bindSubs(it){const m=$('#modal'),S=()=>(posts.find(x=>x.id===it.id)||it).subs||[],put=(subs)=>upd('posts',it.id,{subs});
   m.querySelectorAll('[data-sbk]').forEach(b=>b.onchange=()=>{const id=b.dataset.sbk;put(S().map(x=>x.id===id?{...x,done:b.checked,doneBy:b.checked?me:null,doneAt:b.checked?Date.now():null}:x));
@@ -1914,7 +1928,7 @@ function bindSubs(it){const m=$('#modal'),S=()=>(posts.find(x=>x.id===it.id)||it
     pop(b,`<input id="sbe" value="${esc(x.t)}" maxlength="200"><button class="btn" id="sbeok">Salvar</button>`,d=>{const go=()=>{const v=d.querySelector('#sbe').value.trim();closePop();if(v&&v!==x.t)put(S().map(y=>y.id===x.id?{...y,t:v}:y))};
       d.querySelector('#sbeok').onclick=go;d.querySelector('#sbe').onkeydown=e=>{if(e.key==='Enter')go()}})};b.onclick=ed;b.onkeydown=e=>{if(e.key==='Enter')ed()}});
   m.querySelectorAll('[data-sbw]').forEach(b=>b.onclick=()=>{const x=S().find(y=>y.id===b.dataset.sbw);if(!x)return;
-    pop(b,`<b style="font-size:13px">Responsável pela subtarefa</b>${activeTeam().map(t=>`<button type="button" class="btn g" style="justify-content:flex-start;display:flex;gap:8px;align-items:center" data-who="${esc(t.id)}">${pin(t.id)} ${esc(tname(t.id))}${t.id===x.who?' ✓':''}</button>`).join('')}${x.who?'<button type="button" class="tiny" data-who="">tirar responsável</button>':''}`,d=>{
+    pop(b,`<b style="font-size:13px">Responsável pela subtarefa</b>${activeTeam().map(t=>`<button type="button" class="btn g" style="justify-content:flex-start;display:flex;gap:8px;align-items:center" data-who="${esc(t.id)}">${pin(t.id)} ${esc(tname(t.id))}${t.id===x.who?' <span class="ms">check</span>':''}</button>`).join('')}${x.who?'<button type="button" class="tiny" data-who="">tirar responsável</button>':''}`,d=>{
       d.querySelectorAll('[data-who]').forEach(w=>w.onclick=()=>{closePop();const who=w.dataset.who||null;if(who===x.who)return;put(S().map(y=>y.id===x.id?{...y,who}:y));
         if(x.who)resolveNotifs(it.id,x.id);if(who&&!x.done)notify(who,'sub','posts',it,`atribuiu a subtarefa "${x.t.slice(0,80)}" a você`,x.id)})})});
   m.querySelectorAll('[data-sbd]').forEach(b=>b.onclick=()=>{const x=S().find(y=>y.id===b.dataset.sbd);if(!x)return;
@@ -1923,16 +1937,16 @@ function bindSubs(it){const m=$('#modal'),S=()=>(posts.find(x=>x.id===it.id)||it
 
 /* ---------- menu ⋯ ---------- */
 const itemLink=(K,id)=>location.origin+location.pathname+'?abrir='+K+'.'+encodeURIComponent(id)+(K==='posts'?'#linha-editorial':'#demandas');
-function moreMenu(anchor,K,it){const cp=(txt,b,ok)=>navigator.clipboard.writeText(txt).then(()=>{b.textContent=ok},()=>{b.textContent='não deu para copiar'});
-  pop(anchor,`<button type="button" class="btn g" data-mm="link">🔗 Copiar link</button><button type="button" class="btn g" data-mm="tab">↗ Abrir em nova aba</button><button type="button" class="btn g" data-mm="id">🆔 Copiar ID</button>
-    <button type="button" class="btn g" data-mm="txt">📋 Copiar ${K==='cards'?'descrição':'briefing'} (texto)</button>
-    ${canWrite&&K==='posts'?'<button type="button" class="btn g" data-mm="move">📅 Mover para outra data</button><button type="button" class="btn g" data-mm="dup">⧉ Duplicar</button>':''}
-    ${canWrite?`${K==='cards'?`<button type="button" class="btn g" data-mm="arch">${it.archived?'🗄 Desarquivar':'🗄 Arquivar'}</button>`:'<button type="button" class="btn g" data-mm="parch">🗄 Arquivar post</button>'}<button type="button" class="del" data-mm="del">🗑 Excluir ${K==='cards'?'tarefa':'post'}</button>`:''}`,d=>{d.dataset.nofocus=1;d.style.width='240px';
+function moreMenu(anchor,K,it){const cp=(txt,b,ok)=>navigator.clipboard.writeText(txt).then(()=>{b.innerHTML=ok},()=>{b.textContent='não deu para copiar'});
+  pop(anchor,`<button type="button" class="btn g" data-mm="link"><span class="ms">link</span> Copiar link</button><button type="button" class="btn g" data-mm="tab"><span class="ms">open_in_new</span> Abrir em nova aba</button><button type="button" class="btn g" data-mm="id"><span class="ms">badge</span> Copiar ID</button>
+    <button type="button" class="btn g" data-mm="txt"><span class="ms">content_copy</span> Copiar ${K==='cards'?'descrição':'briefing'} (texto)</button>
+    ${canWrite&&K==='posts'?'<button type="button" class="btn g" data-mm="move"><span class="ms">event</span> Mover para outra data</button><button type="button" class="btn g" data-mm="dup">⧉ Duplicar</button>':''}
+    ${canWrite?`${K==='cards'?`<button type="button" class="btn g" data-mm="arch">${it.archived?'<span class="ms">inventory_2</span> Desarquivar':'<span class="ms">inventory_2</span> Arquivar'}</button>`:'<button type="button" class="btn g" data-mm="parch"><span class="ms">inventory_2</span> Arquivar post</button>'}<button type="button" class="del" data-mm="del"><span class="ms">delete</span> Excluir ${K==='cards'?'tarefa':'post'}</button>`:''}`,d=>{d.dataset.nofocus=1;d.style.width='240px';
     d.querySelectorAll('.btn').forEach(b=>{b.style.justifyContent='flex-start';b.style.display='flex'});
-    d.querySelector('[data-mm=link]').onclick=e=>cp(itemLink(K,it.id),e.currentTarget,'✓ Link copiado');
+    d.querySelector('[data-mm=link]').onclick=e=>cp(itemLink(K,it.id),e.currentTarget,'<span class="ms">check</span> Link copiado');
     d.querySelector('[data-mm=tab]').onclick=()=>{rtSave();window.open(itemLink(K,it.id),'_blank','noopener');closePop()};
-    d.querySelector('[data-mm=id]').onclick=e=>cp(it.id,e.currentTarget,'✓ ID copiado');
-    d.querySelector('[data-mm=txt]').onclick=e=>{rtSave();const x=arr(K).find(y=>y.id===it.id)||it;cp(K==='cards'?(x.desc||''):(x.brief||''),e.currentTarget,'✓ Texto copiado')};
+    d.querySelector('[data-mm=id]').onclick=e=>cp(it.id,e.currentTarget,'<span class="ms">check</span> ID copiado');
+    d.querySelector('[data-mm=txt]').onclick=e=>{rtSave();const x=arr(K).find(y=>y.id===it.id)||it;cp(K==='cards'?(x.desc||''):(x.brief||''),e.currentTarget,'<span class="ms">check</span> Texto copiado')};
     {const ar=d.querySelector('[data-mm=arch]');if(ar)ar.onclick=()=>{closePop();const b=$('#modal').querySelector('[data-m=arch]');if(b)b.click()}}
     {const pa=d.querySelector('[data-mm=parch]');if(pa)pa.onclick=()=>{closePop();const b=$('#modal').querySelector('[data-m=parch]');if(b)b.click()}}
     const mv=d.querySelector('[data-mm=move]');if(mv)mv.onclick=()=>datePick(anchor,it.date,v=>{if(v&&v!==it.date)upd('posts',it.id,{date:v})},true);
@@ -1958,29 +1972,29 @@ function closeModal(){rtSave();
 async function dlFile(id,name){const{data,error}=await sb.storage.from('anexos').createSignedUrl(id,600,{download:name||true});if(error||!data){note('Não foi possível baixar o arquivo.');return}
   const a=document.createElement('a');a.href=data.signedUrl;a.download=name||'';document.body.append(a);a.click();a.remove()}
 function filesHTML(it){
-  return `${(it.files||[]).map(f=>`<div class="file">${/^image\//.test(f.type||'')&&furl(f.id)?`<img src="${esc(furl(f.id))}" alt="">`:'📄'}<a href="${esc(furl(f.id)||'#')}" target="_blank" rel="noopener">${esc(f.name)}</a>${canWrite&&open.kind==='cards'&&/^image\//.test(f.type||'')?`<button class="tiny" data-cov="${esc(f.id)}">${it.cover===f.id?'tirar capa':'usar como capa'}</button>`:''}<button class="tiny" data-dl="${esc(f.id)}" data-dn="${esc(f.name)}">baixar</button>${canWrite?`<button class="tiny" data-fx="${esc(f.id)}">remover</button>`:''}</div>`).join('')}
-  ${(it.links||[]).map((x,i)=>{const u=lkU(x),inf=linkInfo(u);return `<div class="file lnk"><span class="lico" title="${esc(inf[1])}">${inf[0]}</span><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(lkN(x)||inf[1])}</b><small>${esc(u.replace(/^https?:\/\//,'').slice(0,70))}</small></a><button class="tiny" data-lc="${i}">copiar</button>${canWrite?`<button class="tiny" data-lx="${i}">remover</button>`:''}</div>`}).join('')}
+  return `${(it.files||[]).map(f=>`<div class="file">${/^image\//.test(f.type||'')&&furl(f.id)?`<img src="${esc(furl(f.id))}" alt="">`:'<span class="ms">description</span>'}<a href="${esc(furl(f.id)||'#')}" target="_blank" rel="noopener">${esc(f.name)}</a>${canWrite&&open.kind==='cards'&&/^image\//.test(f.type||'')?`<button class="tiny" data-cov="${esc(f.id)}">${it.cover===f.id?'tirar capa':'usar como capa'}</button>`:''}<button class="tiny" data-dl="${esc(f.id)}" data-dn="${esc(f.name)}">baixar</button>${canWrite?`<button class="tiny" data-fx="${esc(f.id)}">remover</button>`:''}</div>`).join('')}
+  ${(it.links||[]).map((x,i)=>{const u=lkU(x),inf=linkInfo(u);return `<div class="file lnk"><span class="lico" title="${esc(inf[1])}">${I(inf[2])}</span><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(lkN(x)||inf[1])}</b><small>${esc(u.replace(/^https?:\/\//,'').slice(0,70))}</small></a><button class="tiny" data-lc="${i}">copiar</button>${canWrite?`<button class="tiny" data-lx="${i}">remover</button>`:''}</div>`}).join('')}
   ${canWrite?`<div class="lform"><input id="lnk" placeholder="Cole o link do material (Drive, Canva, Docs…)" aria-label="Link do material"><input id="lnkn" placeholder="Nome (opcional)" aria-label="Nome do material" style="max-width:200px"><button class="btn g" data-m="lnk">+ Adicionar link</button></div><small id="up" style="color:var(--mute)">Suba os arquivos no Google Drive e cole o link aqui.</small>`:''}`}
 const lkU=x=>typeof x==='string'?x:(x&&x.u)||'';const lkN=x=>typeof x==='string'?'':(x&&x.n)||'';
-function linkInfo(u){const L=[[/docs\.google\.com\/document/,'📄','Google Docs'],[/docs\.google\.com\/spreadsheets/,'📊','Google Planilhas'],[/docs\.google\.com\/presentation/,'📽️','Google Apresentações'],[/docs\.google\.com\/forms|forms\.gle/,'📝','Google Forms'],[/drive\.google\.com\/drive\/folders/,'📁','Pasta do Drive'],[/drive\.google\.com/,'🗂️','Arquivo no Drive'],[/canva\.(com|link)/,'🎨','Canva'],[/figma\.com/,'🖌️','Figma'],[/youtu\.?be/,'▶️','YouTube'],[/instagram\.com/,'📸','Instagram'],[/notion\.(so|site)/,'🗒️','Notion'],[/miro\.com/,'🧩','Miro'],[/trello\.com/,'📋','Trello'],[/wetransfer|we\.tl/,'📦','WeTransfer'],[/dropbox/,'📦','Dropbox']];
-  for(const[r,i,n]of L)if(r.test(u))return[i,n];let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return['🔗',h||'Link']}
+function linkInfo(u){const L=[[/docs\.google\.com\/document/,'📄','Google Docs','description'],[/docs\.google\.com\/spreadsheets/,'📊','Google Planilhas','table_chart'],[/docs\.google\.com\/presentation/,'📽️','Google Apresentações','slideshow'],[/docs\.google\.com\/forms|forms\.gle/,'📝','Google Forms','assignment'],[/drive\.google\.com\/drive\/folders/,'📁','Pasta do Drive','folder'],[/drive\.google\.com/,'🗂️','Arquivo no Drive','cloud'],[/canva\.(com|link)/,'🎨','Canva','palette'],[/figma\.com/,'🖌️','Figma','brush'],[/youtu\.?be/,'▶️','YouTube','smart_display'],[/instagram\.com/,'📸','Instagram','photo_camera'],[/notion\.(so|site)/,'🗒️','Notion','sticky_note_2'],[/miro\.com/,'🧩','Miro','extension'],[/trello\.com/,'📋','Trello','view_kanban'],[/wetransfer|we\.tl/,'📦','WeTransfer','cloud_download'],[/dropbox/,'📦','Dropbox','cloud_download']];
+  for(const[r,i,n,ic]of L)if(r.test(u))return[i,n,ic];let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return['🔗',h||'Link','link']}
 const actHTML=it=>{const L=logs.filter(l=>l.id===it.id).slice(0,30);return L.length?L.map(l=>evHTML({...l,id:null},false).replace('<small>',`<small>${esc(new Date(l.at).toLocaleDateString('pt-BR'))} · `)).join(''):'<p style="color:var(--mute);font-size:13px">Sem registros ainda.</p>'};
 function commentHTML(k,isReply){const files=k.files||[];const reps=isReply?[]:comments.filter(r=>r.parent===k.id).sort((a,b)=>a.at-b.at);
   return `<div class="com ${isReply?'rep':''} ${k.assignee&&!k.resolved?'task':''}" data-cid="${esc(k.id)}">${pin(k.by)}<div><b>${esc(tname(k.by))}</b> <small>${new Date(k.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small>
     ${editingC===k.id?`<div class="rbox"><textarea id="ce" aria-label="Editar comentário">${esc(k.t||'')}</textarea>
-      ${!isReply?`<label class="row" style="gap:8px;font-size:13px">👤 Atribuído a <select id="cea" style="height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px"><option value="">Ninguém (só comentário)</option>${activeTeam().map(t=>`<option value="${esc(t.id)}" ${t.id===k.assignee?'selected':''}>${esc(tname(t.id))}</option>`).join('')}</select></label>`:''}
+      ${!isReply?`<label class="row" style="gap:8px;font-size:13px"><span class="ms">person</span> Atribuído a <select id="cea" style="height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px"><option value="">Ninguém (só comentário)</option>${activeTeam().map(t=>`<option value="${esc(t.id)}" ${t.id===k.assignee?'selected':''}>${esc(tname(t.id))}</option>`).join('')}</select></label>`:''}
       <div class="row"><button class="btn" data-m="cesave" data-c="${esc(k.id)}">Salvar</button><button class="btn g" data-m="cecancel">Cancelar</button></div></div>`:k.t?`<p>${mentionHL(k.t)}${k.editedAt?' <small class="edited" title="Editado em '+esc(new Date(k.editedAt).toLocaleString('pt-BR'))+'">(editado)</small>':''}</p>`:''}
-    ${files.length?`<div class="cgal">${files.map(f=>{const acts=`<span class="fact"><button data-dl="${esc(f.id)}" data-dn="${esc(f.name)}" title="Baixar ${esc(f.name)}" aria-label="Baixar">⬇</button>${canWrite&&k.id!=='tmp'?`<button data-cfx="${esc(k.id)}|${esc(f.id)}" title="Excluir arquivo" aria-label="Excluir arquivo">🗑</button>`:''}</span>`;
+    ${files.length?`<div class="cgal">${files.map(f=>{const acts=`<span class="fact"><button data-dl="${esc(f.id)}" data-dn="${esc(f.name)}" title="Baixar ${esc(f.name)}" aria-label="Baixar"><span class="ms">download</span></button>${canWrite&&k.id!=='tmp'?`<button data-cfx="${esc(k.id)}|${esc(f.id)}" title="Excluir arquivo" aria-label="Excluir arquivo"><span class="ms">delete</span></button>`:''}</span>`;
       return /^image\//.test(f.type||'')&&furl(f.id)?`<span class="fbox"><a href="${esc(furl(f.id))}" target="_blank" rel="noopener" title="${esc(f.name)}"><img src="${esc(furl(f.id))}" alt="${esc(f.name)}"></a>${acts}</span>`
-        :`<span class="fbox fdocw"><a class="fdoc" href="${esc(furl(f.id)||'#')}" target="_blank" rel="noopener">📄 ${esc(f.name)}</a><button class="tiny" data-dl="${esc(f.id)}" data-dn="${esc(f.name)}">baixar</button>${canWrite&&k.id!=='tmp'?`<button class="tiny" data-cfx="${esc(k.id)}|${esc(f.id)}">excluir</button>`:''}</span>`}).join('')}</div>`:''}
-    ${k.assignee?`<div class="asg ${k.resolved?'ok':''}">${pin(k.assignee)}${k.resolved?`✓ Resolvido por ${esc(tname(k.resolvedBy))}`:`Atribuído a ${esc(tname(k.assignee))}`}
-      ${canWrite&&k.id!=='tmp'?(k.resolved?`<button class="tiny" data-res="${esc(k.id)}">reabrir</button>`:`<button class="resolve" data-res="${esc(k.id)}">✓ Resolver</button>`):''}</div>`:''}
+        :`<span class="fbox fdocw"><a class="fdoc" href="${esc(furl(f.id)||'#')}" target="_blank" rel="noopener"><span class="ms">description</span> ${esc(f.name)}</a><button class="tiny" data-dl="${esc(f.id)}" data-dn="${esc(f.name)}">baixar</button>${canWrite&&k.id!=='tmp'?`<button class="tiny" data-cfx="${esc(k.id)}|${esc(f.id)}">excluir</button>`:''}</span>`}).join('')}</div>`:''}
+    ${k.assignee?`<div class="asg ${k.resolved?'ok':''}">${pin(k.assignee)}${k.resolved?`<span class="ms">check</span> Resolvido por ${esc(tname(k.resolvedBy))}`:`Atribuído a ${esc(tname(k.assignee))}`}
+      ${canWrite&&k.id!=='tmp'?(k.resolved?`<button class="tiny" data-res="${esc(k.id)}">reabrir</button>`:`<button class="resolve" data-res="${esc(k.id)}"><span class="ms">check</span> Resolver</button>`):''}</div>`:''}
     ${reactsHTML(k)}
-    <div class="cact">${canWrite&&k.id!=='tmp'?`<button class="tiny" data-rx="${esc(k.id)}" title="Reagir" aria-label="Reagir com emoji">😀+</button>`:''}${canWrite&&k.id!=='tmp'?(isReply?`<button class="tiny" data-rep="${esc(k.parent)}" data-to="${esc(k.by)}">↩ Responder</button>`:`<button class="tiny" data-rep="${esc(k.id)}">↩ Responder${reps.length?` · ${reps.length} resposta${reps.length>1?'s':''}`:''}</button>`):''}
-      ${canWrite&&k.id!=='tmp'&&(k.by===me||isAdmin)&&editingC!==k.id?`<button class="tiny" data-ced="${esc(k.id)}">✏️ Editar</button>${!isReply?`<button class="tiny" data-ced="${esc(k.id)}" data-fa="1">👤 ${k.assignee?'Trocar atribuição':'Atribuir'}</button>`:''}`:''}
-      ${canWrite&&k.id!=='tmp'&&(k.by===me||isAdmin)?`<button class="tiny cdel" data-cdel="${esc(k.id)}">🗑 Excluir</button>`:''}</div>
+    <div class="cact">${canWrite&&k.id!=='tmp'?`<button class="tiny" data-rx="${esc(k.id)}" title="Reagir" aria-label="Reagir com emoji"><span class="ms">add_reaction</span></button>`:''}${canWrite&&k.id!=='tmp'?(isReply?`<button class="tiny" data-rep="${esc(k.parent)}" data-to="${esc(k.by)}"><span class="ms">reply</span> Responder</button>`:`<button class="tiny" data-rep="${esc(k.id)}"><span class="ms">reply</span> Responder${reps.length?` · ${reps.length} resposta${reps.length>1?'s':''}`:''}</button>`):''}
+      ${canWrite&&k.id!=='tmp'&&(k.by===me||isAdmin)&&editingC!==k.id?`<button class="tiny" data-ced="${esc(k.id)}"><span class="ms">edit</span> Editar</button>${!isReply?`<button class="tiny" data-ced="${esc(k.id)}" data-fa="1"><span class="ms">person_add</span> ${k.assignee?'Trocar atribuição':'Atribuir'}</button>`:''}`:''}
+      ${canWrite&&k.id!=='tmp'&&(k.by===me||isAdmin)?`<button class="tiny cdel" data-cdel="${esc(k.id)}"><span class="ms">delete</span> Excluir</button>`:''}</div>
     ${reps.length?`<div class="reps">${reps.map(r=>commentHTML(r,true)).join('')}</div>`:''}
-    ${!isReply&&replyOpen===k.id?`<div class="rbox"><textarea id="rp" placeholder="Responder ${esc(tname(k.by))}… (use @ para marcar alguém)"></textarea><div class="row"><button type="button" class="btn g" data-emo="rp" aria-label="Inserir emoji">😀</button><button class="btn" data-m="rpsend" data-p="${esc(k.id)}">Responder</button><button class="btn g" data-m="rpcancel">Cancelar</button></div></div>`:''}
+    ${!isReply&&replyOpen===k.id?`<div class="rbox"><textarea id="rp" placeholder="Responder ${esc(tname(k.by))}… (use @ para marcar alguém)"></textarea><div class="row"><button type="button" class="btn g" data-emo="rp" aria-label="Inserir emoji"><span class="ms">sentiment_satisfied</span></button><button class="btn" data-m="rpsend" data-p="${esc(k.id)}">Responder</button><button class="btn g" data-m="rpcancel">Cancelar</button></div></div>`:''}
   </div></div>`}
 let replyOpen=null,editingC=null;
 const REACTS=['👍','❤️','😂','😮','🙏','🔥','✅','👀','👏','💪'];
@@ -2010,8 +2024,8 @@ const isEmoji=e=>typeof e==='string'&&e.length<=16&&/\p{Extended_Pictographic}|\
 function toggleReact(cid,e){const c=comments.find(x=>x.id===cid);if(!c||!isEmoji(e))return;const key='rx_'+me,cur=c[key]||[],nx=cur.includes(e)?cur.filter(x=>x!==e):[...cur,e];
   c[key]=nx;enqueue('cmrx'+cid,()=>db.doc('comments/'+cid).update({[key]:nx}));renderModal()}
 const commentsHTML=()=>`${canWrite?`<div class="cbox"><textarea id="cm" placeholder="Escreva um comentário. Digite @ para marcar alguém (só avisa, não atribui). Cole links do Drive ou prints."></textarea><small class="mhint" id="cmh"></small>
-    <div class="cfiles" id="cfiles">${pendingFiles.map((f,i)=>`<span class="fchip">📎 ${esc(f.name)}<button class="tiny" data-pfx="${i}" aria-label="Tirar arquivo">✕</button></span>`).join('')}</div>
-    <div class="row"><button type="button" class="btn g" data-emo="cm" title="Inserir emoji" aria-label="Inserir emoji">😀</button><label class="btn g" style="display:inline-flex;align-items:center;cursor:pointer" title="Ou cole o print com Ctrl+V no comentário">📸 Print<input type="file" id="cmfile" accept="image/*" multiple hidden></label><select id="cmto" aria-label="Atribuir comentário a"><option value="">Sem atribuir (só comentar)</option>${activeTeam().map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select>
+    <div class="cfiles" id="cfiles">${pendingFiles.map((f,i)=>`<span class="fchip"><span class="ms">attach_file</span> ${esc(f.name)}<button class="tiny" data-pfx="${i}" aria-label="Tirar arquivo"><span class="ms">close</span></button></span>`).join('')}</div>
+    <div class="row"><button type="button" class="btn g" data-emo="cm" title="Inserir emoji" aria-label="Inserir emoji"><span class="ms">sentiment_satisfied</span></button><label class="btn g" style="display:inline-flex;align-items:center;cursor:pointer" title="Ou cole o print com Ctrl+V no comentário"><span class="ms">photo_camera</span> Print<input type="file" id="cmfile" accept="image/*" multiple hidden></label><select id="cmto" aria-label="Atribuir comentário a"><option value="">Sem atribuir (só comentar)</option>${activeTeam().map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select>
       <button class="btn" data-m="cm" ${sending?'disabled':''}>${sending?'Enviando…':'Enviar'}</button></div><small id="cmup" style="color:var(--mute)"></small></div>`:''}
   ${comments.filter(c=>!c.parent).map(c=>commentHTML(c)).join('')||'<p style="color:var(--mute);font-size:13px">Nenhum comentário ainda.</p>'}`;
 const teamHTML=it=>`<div class="tm">${team().filter(t=>t.active!==false||(it.members||[]).includes(t.id)).map(t=>`<button data-tmb="${esc(t.id)}" aria-pressed="${(it.members||[]).includes(t.id)}" ${canWrite?'':'disabled'}>${pin(t.id)}${esc(t.name)}</button>`).join('')||'<small style="color:var(--mute)">Cadastre a equipe em Configurações.</small>'}</div>`;
@@ -2028,23 +2042,23 @@ function renderModal(first){
   const oldEd=document.getElementById('red'),keepEd=oldEd&&(document.activeElement===oldEd||oldEd.contains(document.activeElement)||(document.getElementById('pop')&&rtRange&&oldEd.contains(rtRange.startContainer)))?oldEd:null;
   const keepC=keepEd?rtCaret(keepEd):null;
   applyLay();
-  const TOOLS=`<div class="mtools"><button class="ib" data-m="lay" title="Alternar layout" aria-label="Alternar layout">◫</button><button class="ib" data-m="more" title="Mais opções" aria-label="Mais opções">⋯</button></div>`;
+  const TOOLS=`<div class="mtools"><button class="ib" data-m="lay" title="Alternar layout" aria-label="Alternar layout"><span class="ms">view_sidebar</span></button><button class="ib" data-m="more" title="Mais opções" aria-label="Mais opções">⋯</button></div>`;
   if(!first){KEEP.forEach(k=>{const el=document.getElementById(k);if(el)prev[k]=el.value});foc=document.activeElement&&document.activeElement.id}
   const keep=(k,v)=>foc===k?prev[k]:v;
   if(open.kind==='cards'){
     const ck=it.check||[],dn=ck.filter(x=>x.done).length;
-    m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>${TOOLS}
+    m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>${TOOLS}
     <textarea class="mt" id="mtitle" rows="1" ${ro} aria-label="Título">${esc(keep('mtitle',it.title))}</textarea>
-    ${it.trashed?`<div class="abanner">🗑 Na lixeira desde ${new Date(it.trashedAt||Date.now()).toLocaleDateString('pt-BR')}${it.trashedBy?' por '+esc(tname(it.trashedBy)):''}.${canWrite?' <button class="tiny" data-m="untrash">Restaurar</button>':''}</div>`:it.archived?`<div class="abanner">🗄 Arquivada em ${new Date(it.archivedAt||Date.now()).toLocaleDateString('pt-BR')}${it.archivedBy?' por '+esc(tname(it.archivedBy)):''}. Não aparece no quadro.${canWrite?' <button class="tiny" data-m="arch">Desarquivar</button>':''}</div>`:''}
-    <div class="sub"><button class="tiny locb" data-m="locate" title="Fechar e mostrar este cartão no quadro">📍 Ver no quadro</button> na coluna <select id="mlist" ${ro}>${board.lists.map(l=>`<option value="${esc(l.id)}" ${l.id===it.list?'selected':''}>${esc(l.name)}</option>`).join('')}</select>
+    ${it.trashed?`<div class="abanner"><span class="ms">delete</span> Na lixeira desde ${new Date(it.trashedAt||Date.now()).toLocaleDateString('pt-BR')}${it.trashedBy?' por '+esc(tname(it.trashedBy)):''}.${canWrite?' <button class="tiny" data-m="untrash">Restaurar</button>':''}</div>`:it.archived?`<div class="abanner"><span class="ms">inventory_2</span> Arquivada em ${new Date(it.archivedAt||Date.now()).toLocaleDateString('pt-BR')}${it.archivedBy?' por '+esc(tname(it.archivedBy)):''}. Não aparece no quadro.${canWrite?' <button class="tiny" data-m="arch">Desarquivar</button>':''}</div>`:''}
+    <div class="sub"><button class="tiny locb" data-m="locate" title="Fechar e mostrar este cartão no quadro"><span class="ms">location_on</span> Ver no quadro</button> na coluna <select id="mlist" ${ro}>${board.lists.map(l=>`<option value="${esc(l.id)}" ${l.id===it.list?'selected':''}>${esc(l.name)}</option>`).join('')}</select>
       ${canWrite?(()=>{const L=listOf(it.list)||{},isC=!!L.done&&/cancel/i.test(L.name||''),isD=!!L.done&&!isC;
-        return `${isC?'':`<button class="donebtn ${isD?'on':''}" data-m="done">${isD?'✓ Concluída · reabrir':'✓ Marcar como concluída'}</button>`}${isD?'':`<button class="cancelbtn ${isC?'on':''}" data-m="cancel">${isC?'✕ Cancelada · reabrir':'✕ Cancelar demanda'}</button>`}`})():''}</div>
+        return `${isC?'':`<button class="donebtn ${isD?'on':''}" data-m="done">${isD?'<span class="ms">check</span> Concluída · reabrir':'<span class="ms">check</span> Marcar como concluída'}</button>`}${isD?'':`<button class="cancelbtn ${isC?'on':''}" data-m="cancel">${isC?'<span class="ms">close</span> Cancelada · reabrir':'<span class="ms">close</span> Cancelar demanda'}</button>`}`})():''}</div>
     ${missionHTML(it)}
     <div class="mgrid"><div>
       <div class="sec"><h4>Descrição / briefing</h4>${rteHTML(it,'cards')}</div>
       <div class="sec"><h4>Checklist ${ck.length?`· ${dn}/${ck.length}`:''}</h4>${ck.length?`<div class="prog"><i style="width:${Math.round(dn/ck.length*100)}%"></i></div>`:''}
-        ${ck.map(x=>`<div class="ck ${x.done?'done':''}"><input type="checkbox" data-ck="${esc(x.id)}" ${x.done?'checked':''} ${ro} aria-label="Concluir item"><span><span class="ckt">${esc(x.t)}</span>${x.done&&x.doneBy?`<small class="ckby">✓ concluído por ${esc(tname(x.doneBy))}${x.doneAt?' · '+esc(new Date(x.doneAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','')):''}</small>`:''}</span>
-          <button type="button" class="ckav ${x.who?'':'empty'}" data-cka="${esc(x.id)}" ${canWrite?'':'disabled'} title="${x.who?'Responsável: '+esc(tname(x.who))+(canWrite?' · clique para trocar':''):'Escolher responsável'}" aria-label="${x.who?'Responsável: '+esc(tname(x.who)):'Escolher responsável'}">${x.who?pin(x.who):'👤'}</button>
+        ${ck.map(x=>`<div class="ck ${x.done?'done':''}"><input type="checkbox" data-ck="${esc(x.id)}" ${x.done?'checked':''} ${ro} aria-label="Concluir item"><span><span class="ckt">${esc(x.t)}</span>${x.done&&x.doneBy?`<small class="ckby"><span class="ms">check</span> concluído por ${esc(tname(x.doneBy))}${x.doneAt?' · '+esc(new Date(x.doneAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','')):''}</small>`:''}</span>
+          <button type="button" class="ckav ${x.who?'':'empty'}" data-cka="${esc(x.id)}" ${canWrite?'':'disabled'} title="${x.who?'Responsável: '+esc(tname(x.who))+(canWrite?' · clique para trocar':''):'Escolher responsável'}" aria-label="${x.who?'Responsável: '+esc(tname(x.who)):'Escolher responsável'}">${x.who?pin(x.who):'<span class="ms">person</span>'}</button>
           ${canWrite?`<button class="tiny" data-ckx="${esc(x.id)}">remover</button>`:''}</div>`).join('')}
         ${canWrite?'<div class="inl" style="margin-top:6px"><input id="ckn" placeholder="Novo item"><button class="btn g" data-m="ckadd">Adicionar</button></div>':''}</div>
       <div class="sec"><h4>Anexos</h4>${filesHTML(it)}</div>
@@ -2053,26 +2067,26 @@ function renderModal(first){
       <div class="sec"><h4>Responsáveis</h4>${teamHTML(it)}</div>
       <div class="sec"><h4>Etiquetas</h4><div class="labs">${(board.labels||[]).map(l=>`<button class="lab" style="background:${esc(l.color)}" data-lb="${esc(l.id)}" aria-pressed="${(it.labels||[]).includes(l.id)}" ${ro}>${esc(l.name)}</button>`).join('')}</div>${canWrite?'<button class="tiny" data-m="newlab">+ nova etiqueta</button>':''}</div>
       <div class="sec dueb"><h4>Prazo</h4>
-        <div class="row" style="flex-wrap:nowrap"><button class="fbtn ${it.due?'':'empty'}" id="mdue" ${ro} aria-label="Data do prazo" style="flex:1.4">📅 ${it.due?fmtFull(it.due):'Escolher data'}</button><button class="fbtn ${it.dueTime?'':'empty'}" id="mduet" ${ro} aria-label="Horário do prazo" style="flex:1">🕒 ${it.dueTime?esc(it.dueTime):'Horário'}</button></div>
+        <div class="row" style="flex-wrap:nowrap"><button class="fbtn ${it.due?'':'empty'}" id="mdue" ${ro} aria-label="Data do prazo" style="flex:1.4"><span class="ms">event</span> ${it.due?fmtFull(it.due):'Escolher data'}</button><button class="fbtn ${it.dueTime?'':'empty'}" id="mduet" ${ro} aria-label="Horário do prazo" style="flex:1"><span class="ms">schedule</span> ${it.dueTime?esc(it.dueTime):'Horário'}</button></div>
         ${canWrite?'<div class="row qd"><button data-qd="0">Hoje</button><button data-qd="1">Amanhã</button><button data-qd="7">+7 dias</button><button data-qd="x">Limpar</button></div>':''}
         ${it.due?`<span class="dst ${isLate(it)?'late':it.due===today()?'soon':''}">${esc(dueStatus(it))}</span>`:''}</div>
     </aside></div>
     <div class="sec" style="margin-top:6px"><h4>Histórico desta tarefa</h4>${actHTML(it)}</div>
-    <div class="foot"><span>Criada por ${esc(tname(it.by))} em ${new Date(it.at||Date.now()).toLocaleDateString('pt-BR')}</span>${canWrite?`<span class="row" style="gap:8px"><button class="btn g" data-m="arch">${it.archived?'🗄 Desarquivar':'🗄 Arquivar'}</button>${it.trashed?'':'<button class="del" data-m="del">🗑 Excluir tarefa</button>'}</span>`:''}</div>`;
+    <div class="foot"><span>Criada por ${esc(tname(it.by))} em ${new Date(it.at||Date.now()).toLocaleDateString('pt-BR')}</span>${canWrite?`<span class="row" style="gap:8px"><button class="btn g" data-m="arch">${it.archived?'<span class="ms">inventory_2</span> Desarquivar':'<span class="ms">inventory_2</span> Arquivar'}</button>${it.trashed?'':'<button class="del" data-m="del"><span class="ms">delete</span> Excluir tarefa</button>'}</span>`:''}</div>`;
   }else{
     const s=stOf(it.status);
-    m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button>${TOOLS}
+    m.innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button>${TOOLS}
     ${open.from?`<button class="tiny backb" data-m="back">‹ Voltar para ${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date(open.from+'T00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})))}</button>`:''}
-    <div class="code"><span class="pin" style="background:${s[2]};width:14px;height:14px"></span>${picon(it.perfil,26)}<textarea class="ptitle" id="pcode" rows="1" ${ro} aria-label="Título do post" title="Clique para editar o título">${esc(keep('pcode',pcode(it)))}</textarea>${canWrite&&it.title?'<button class="tiny" data-m="tauto" title="Voltar a gerar o título pela data, perfil, formato e tema">↺ automático</button>':''}<button class="tiny" data-m="copy">copiar título</button>
-      ${canWrite?`${it.status==='cancelado'?'':`<button class="donebtn ${isFin(it.status)?'on':''}" data-m="pdone">${isFin(it.status)?'✓ Concluído · reabrir':'✓ Marcar como concluído'}</button>`}${isFin(it.status)?'':`<button class="cancelbtn ${it.status==='cancelado'?'on':''}" data-m="pcancel">${it.status==='cancelado'?'✕ Cancelado · reabrir':'✕ Cancelar post'}</button>`}`:''}</div>
+    <div class="code"><span class="pin" style="background:${s[2]};width:14px;height:14px"></span>${picon(it.perfil,26)}<textarea class="ptitle" id="pcode" rows="1" ${ro} aria-label="Título do post" title="Clique para editar o título">${esc(keep('pcode',pcode(it)))}</textarea>${canWrite&&it.title?'<button class="tiny" data-m="tauto" title="Voltar a gerar o título pela data, perfil, formato e tema"><span class="ms">replay</span> automático</button>':''}<button class="tiny" data-m="copy">copiar título</button>
+      ${canWrite?`${it.status==='cancelado'?'':`<button class="donebtn ${isFin(it.status)?'on':''}" data-m="pdone">${isFin(it.status)?'<span class="ms">check</span> Concluído · reabrir':'<span class="ms">check</span> Marcar como concluído'}</button>`}${isFin(it.status)?'':`<button class="cancelbtn ${it.status==='cancelado'?'on':''}" data-m="pcancel">${it.status==='cancelado'?'<span class="ms">close</span> Cancelado · reabrir':'<span class="ms">close</span> Cancelar post'}</button>`}`:''}</div>
     <div class="mgrid"><div>
       <div class="sec"><h4>Briefing / roteiro dos cards</h4>${rteHTML(it,'posts')}</div>
       ${subsHTML(it)}
       <div class="sec"><h4>Anexos</h4>${filesHTML(it)}</div>
       <div class="sec"><h4>Comentários</h4>${commentsHTML()}</div>
     </div><aside class="side">
-      <div class="fld">Status<button type="button" class="spick" id="psta" style="--c:${esc(s[2])}" ${ro}><i class="sdot ${s[3]}" style="--c:#fff"></i>${esc(s[1])} ▾</button></div>
-      <div class="row" style="gap:8px"><div class="fld" style="flex:1.3">Data<button class="fbtn" id="pdate" ${ro}>📅 ${it.date?fmtFull(it.date):'Escolher'}</button></div><div class="fld" style="flex:1">Horário<button class="fbtn ${it.time?'':'empty'}" id="ptime" ${ro}>🕒 ${it.time?esc(it.time):'Horário'}</button></div></div>
+      <div class="fld">Status<button type="button" class="spick" id="psta" style="--c:${esc(s[2])}" ${ro}><i class="sdot ${s[3]}" style="--c:#fff"></i>${esc(s[1])} <span class="ms">expand_more</span></button></div>
+      <div class="row" style="gap:8px"><div class="fld" style="flex:1.3">Data<button class="fbtn" id="pdate" ${ro}><span class="ms">event</span> ${it.date?fmtFull(it.date):'Escolher'}</button></div><div class="fld" style="flex:1">Horário<button class="fbtn ${it.time?'':'empty'}" id="ptime" ${ro}><span class="ms">schedule</span> ${it.time?esc(it.time):'Horário'}</button></div></div>
       <label class="fld"><span style="display:flex;align-items:center;gap:6px">Perfil ${picon(it.perfil,18)}</span><select id="pper" ${ro}>${perfis().map(x=>`<option ${x===it.perfil?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
       <label class="fld">Formato<select id="pfor" ${ro}>${formatos().map(x=>`<option ${x===it.formato?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
       <label class="fld">Tema / concurso<input id="ptema" value="${esc(keep('ptema',it.tema||''))}" placeholder="Ex.: Receita Federal" ${ro}></label>
@@ -2080,7 +2094,7 @@ function renderModal(first){
       ${canWrite?'<div class="row"><button class="tiny" data-m="opts">editar perfis e formatos</button><button class="tiny" data-m="dup">duplicar post</button></div>':''}
     </aside></div>
     <div class="sec" style="margin-top:6px"><h4>Histórico deste post</h4>${actHTML(it)}</div>
-    <div class="foot"><span>Criado por ${esc(tname(it.by))} em ${new Date(it.at||Date.now()).toLocaleDateString('pt-BR')}</span>${canWrite?'<span class="row" style="gap:8px"><button class="btn g" data-m="parch">🗄 Arquivar</button><button class="del" data-m="del">Excluir post</button></span>':''}</div>`;
+    <div class="foot"><span>Criado por ${esc(tname(it.by))} em ${new Date(it.at||Date.now()).toLocaleDateString('pt-BR')}</span>${canWrite?'<span class="row" style="gap:8px"><button class="btn g" data-m="parch"><span class="ms">inventory_2</span> Arquivar</button><button class="del" data-m="del">Excluir post</button></span>':''}</div>`;
   }
   ['ckn','lnk','cm','cmto','sbn'].forEach(k=>{const el=document.getElementById(k);if(el&&prev[k])el.value=prev[k]});asgUI();
   if(keepEd){const nw=document.getElementById('red');if(nw){nw.replaceWith(keepEd);if(!document.getElementById('pop')){if(keepC!=null){rtSetCaret(keepEd,keepC);setTimeout(()=>{if(document.activeElement===keepEd&&rtCaret(keepEd)!==keepC)rtSetCaret(keepEd,keepC)},0)}else{keepEd.focus();if(rtRange&&keepEd.contains(rtRange.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(rtRange)}}}}}
@@ -2111,7 +2125,7 @@ function bindModal(it){
   on('#ptema','onkeydown',e=>{if(e.key==='Enter')e.target.blur()});
   m.querySelectorAll('[data-ck]').forEach(b=>b.onchange=()=>{const id=b.dataset.ck;U({check:it.check.map(x=>x.id===id?{...x,done:b.checked,doneBy:b.checked?me:null,doneAt:b.checked?Date.now():null}:x)});if(b.checked)resolveNotifs(it.id,'ck-'+id)});
   m.querySelectorAll('[data-cka]').forEach(b=>b.onclick=()=>{if(!canWrite)return;const x=(it.check||[]).find(y=>y.id===b.dataset.cka);if(!x)return;
-    pop(b,`<b style="font-size:13px">Responsável pelo item</b>${activeTeam().map(t=>`<button type="button" class="btn g" style="justify-content:flex-start;display:flex;gap:8px;align-items:center" data-who="${esc(t.id)}">${pin(t.id)} ${esc(tname(t.id))}${t.id===x.who?' ✓':''}</button>`).join('')}${x.who?'<button type="button" class="tiny" data-who="">✕ sem responsável</button>':''}`,d=>{d.dataset.nofocus=1;
+    pop(b,`<b style="font-size:13px">Responsável pelo item</b>${activeTeam().map(t=>`<button type="button" class="btn g" style="justify-content:flex-start;display:flex;gap:8px;align-items:center" data-who="${esc(t.id)}">${pin(t.id)} ${esc(tname(t.id))}${t.id===x.who?' <span class="ms">check</span>':''}</button>`).join('')}${x.who?'<button type="button" class="tiny" data-who=""><span class="ms">close</span> sem responsável</button>':''}`,d=>{d.dataset.nofocus=1;
       d.querySelectorAll('[data-who]').forEach(w=>w.onclick=()=>{closePop();const who=w.dataset.who||null;if(who===(x.who||null))return;
         U({check:it.check.map(y=>y.id===x.id?{...y,who}:y)});if(x.who)resolveNotifs(it.id,'ck-'+x.id);
         if(who&&!x.done)notify(who,'ck','cards',it,`atribuiu a você o item do checklist: "${x.t.slice(0,90)}"`,'ck-'+x.id)})})});
@@ -2161,7 +2175,7 @@ function bindModal(it){
   m.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{const to=b.dataset.to;replyOpen=(replyOpen===b.dataset.rep&&!to)?null:b.dataset.rep;renderModal();const r=$('#rp');if(r){try{r.value=r.value||localStorage.getItem('sd-r:'+replyOpen)||''}catch(e){}
     if(to&&to!==me){const t=tm(to),tag='@'+((t&&(t.nickname||t.name))||'').split(/\s+/)[0]+' ';if(!r.value.includes(tag.trim()))r.value=tag+r.value}r.focus();r.setSelectionRange(r.value.length,r.value.length);r.scrollIntoView({block:'center',behavior:'smooth'})}});
   {const r=m.querySelector('#rp');if(r){attachMention(r);r.addEventListener('input',()=>{try{r.value?localStorage.setItem('sd-r:'+replyOpen,r.value):localStorage.removeItem('sd-r:'+replyOpen)}catch(e){}});r.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))m.querySelector('[data-m=rpsend]').click()}}}
-  {const cm=m.querySelector('#cm');if(cm){attachMention(cm);const upH=()=>{const ids=mentionsIn(cm.value);const h=m.querySelector('#cmh');if(h)h.textContent=ids.length?`🔔 Vai avisar: ${ids.map(tname).join(', ')}`:''};cm.addEventListener('input',upH);upH()}}
+  {const cm=m.querySelector('#cm');if(cm){attachMention(cm);const upH=()=>{const ids=mentionsIn(cm.value);const h=m.querySelector('#cmh');if(h)h.innerHTML=ids.length?`<span class="ms">notifications</span> Vai avisar: ${esc(ids.map(tname).join(', '))}`:''};cm.addEventListener('input',upH);upH()}}
   m.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const c=comments.find(x=>x.id===b.dataset.res);if(!c)return;const r=!c.resolved;
     const p=r?{resolved:true,resolvedBy:me,resolvedAt:Date.now(),open:0}:{resolved:false,resolvedBy:null,open:1};Object.assign(c,p);renderModal();
     enqueue('cm'+c.id,()=>db.doc('comments/'+c.id).update(p));
@@ -2189,7 +2203,7 @@ $('#modal').addEventListener('click',e=>{
       mentionsIn(t).filter(x=>!before.includes(x)).forEach(x=>notify(x,'mention',K,it,`mencionou você: "${t.slice(0,100)}"`,c.parent||c.id))}
     editingC=null;renderModal();return}
   if(a==='rpsend'){sendReply(K,it,b.dataset.p);return}
-  if(a==='arch'&&K==='cards'){const v=!it.archived;U(v?{archived:true,archivedAt:Date.now(),archivedBy:me}:{archived:false,archivedAt:null,archivedBy:null});if(v){resolveNotifs(it.id);closeModal();note('Tarefa arquivada. Ela fica em 🗄 Arquivo.')}return}
+  if(a==='arch'&&K==='cards'){const v=!it.archived;U(v?{archived:true,archivedAt:Date.now(),archivedBy:me}:{archived:false,archivedAt:null,archivedBy:null});if(v){resolveNotifs(it.id);closeModal();note('Tarefa arquivada. Ela fica em <span class="ms">inventory_2</span> Arquivo.')}return}
   if(a==='untrash'&&K==='cards'){restoreCard(it);return}
   if(a==='mstart'||a==='mresume'){missionSet(it,me,'start');return}
   if(a==='mjoin'){U({members:[...(it.members||[]),me]});setTimeout(()=>{const c=cards.find(x=>x.id===it.id);if(c)missionSet(c,me,'start')},50);return}
@@ -2219,10 +2233,10 @@ $('#modal').addEventListener('click',e=>{
     d.querySelector('#opS').onclick=()=>{const sp=id=>d.querySelector(id).value.split('\n').map(x=>x.trim()).filter(Boolean);const pf=sp('#op1'),pic={};pf.forEach(n=>{if(icons[n])pic[n]=icons[n]});saveBoard({...board,perfis:pf,formatos:sp('#op2'),picons:pic});closePop();renderModal()}})}
   if(a==='dup'){pop(b,`<label class="fld">Duplicar para o dia<input type="date" id="dd" value="${esc(it.date)}"></label><button class="btn" id="ddS">Duplicar</button>`,d=>{
     d.querySelector('#ddS').onclick=()=>{const dt=d.querySelector('#dd').value;if(!dt)return;const id=dupPost(it,dt);closePop();openItem('posts',id)}})}
-  if(a==='parch'&&K==='posts'){softPosts([it],'arch');closeModal();note('Post arquivado. Ele sai do calendário e fica em 🗄 Arquivo.');return}
+  if(a==='parch'&&K==='posts'){softPosts([it],'arch');closeModal();note('Post arquivado. Ele sai do calendário e fica em <span class="ms">inventory_2</span> Arquivo.');return}
   if(a==='del'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Clique de novo para excluir';return}
-    if(K==='cards'){resolveNotifs(it.id);upd('cards',it.id,{trashed:true,trashedAt:Date.now(),trashedBy:me},true);closeModal();note('Tarefa movida para a lixeira. Ela fica em 🗄 Arquivo → Lixeira por 30 dias.');return}
-    if(K==='posts'){softPosts([it],'trash');closeModal();note('Post movido para a lixeira. Ele fica em 🗄 Arquivo → Lixeira por 30 dias.');return}
+    if(K==='cards'){resolveNotifs(it.id);upd('cards',it.id,{trashed:true,trashedAt:Date.now(),trashedBy:me},true);closeModal();note('Tarefa movida para a lixeira. Ela fica em <span class="ms">inventory_2</span> Arquivo → Lixeira por 30 dias.');return}
+    if(K==='posts'){softPosts([it],'trash');closeModal();note('Post movido para a lixeira. Ele fica em <span class="ms">inventory_2</span> Arquivo → Lixeira por 30 dias.');return}
     const col=K;resolveNotifs(it.id);logIt(col,null,itemTitle(col,it),col==='cards'?`excluiu a tarefa (estava em ${lname(it.list)})`:`excluiu o post de ${fmtD(it.date)}`);if(col==='cards')cards=cards.filter(x=>x.id!==it.id);else posts=posts.filter(x=>x.id!==it.id);closeModal();enqueue(col+it.id,()=>db.doc(col+'/'+it.id).delete())}
 });
 $('#shade').addEventListener('click',e=>{if(e.target.id==='shade'&&!(open&&open.kind==='me'&&!meOk()))closeModal()});
@@ -2266,7 +2280,7 @@ function attachMention(ta){if(ta.dataset.mn)return;ta.dataset.mn=1;let box=null,
 /* ---------- rascunhos (notas estilo Keep) ---------- */
 function asgUI(){[['cmto','.cbox','[data-m=cm]','Enviar','Enviar tarefa'],['cea','.rbox','[data-m=cesave]','Salvar','Salvar tarefa']].forEach(([id,box,btn,l0,l1])=>{
   const s=document.getElementById(id);if(!s)return;const bx=s.closest(box);if(!bx)return;const on=!!s.value,ta=bx.querySelector('textarea');bx.classList.toggle('asgon',on);
-  let tg=bx.querySelector('.asgtag');if(on&&ta){if(!tg){tg=document.createElement('div');tg.className='asgtag';ta.before(tg)}tg.innerHTML=`<span aria-hidden="true">👤</span><span>Vai virar <b>tarefa para ${esc(tname(s.value))}</b> · a pessoa recebe aviso e marca como resolvido</span>`}else if(tg)tg.remove();
+  let tg=bx.querySelector('.asgtag');if(on&&ta){if(!tg){tg=document.createElement('div');tg.className='asgtag';ta.before(tg)}tg.innerHTML=`<span aria-hidden="true"><span class="ms">person</span></span><span>Vai virar <b>tarefa para ${esc(tname(s.value))}</b> · a pessoa recebe aviso e marca como resolvido</span>`}else if(tg)tg.remove();
   const b=bx.querySelector(btn);if(b){b.classList.toggle('asgbtn',on);if(!b.disabled)b.textContent=on?l1:l0}})}
 document.addEventListener('change',e=>{if(e.target&&(e.target.id==='cmto'||e.target.id==='cea'))asgUI()},true);
 const growTa=el=>{if(!el||el.tagName!=='TEXTAREA')return;el.style.height='auto';el.style.height=el.scrollHeight+'px'};
@@ -2276,16 +2290,16 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nod
 let notes=[],NF={tab:'mine',q:''},noteDraft={open:false,title:'',text:'',list:false};
 const NCOL=['','#f28b82','#fbbc04','#fff475','#ccff90','#a7ffeb','#cbf0f8','#aecbfa','#d7aefb','#fdcfe8','#e6c9a8'];
 function noteCard(n){const items=(n.items||[]).filter(i=>(i.t||'').trim());
-  return `<div class="kn" style="${n.color?`--nc:${esc(n.color)}`:''}" data-note="${esc(n.id)}" tabindex="0">${n.pinned?'<span class="pinmark" title="Fixada">📌</span>':''}
+  return `<div class="kn" style="${n.color?`--nc:${esc(n.color)}`:''}" data-note="${esc(n.id)}" tabindex="0">${n.pinned?'<span class="pinmark" title="Fixada"><span class="ms">push_pin</span></span>':''}
     ${n.title?`<h4>${esc(n.title)}</h4>`:''}
-    ${n.list?items.slice(0,8).map(i=>`<div class="ci ${i.done?'d':''}">${i.done?'☑':'☐'} <span>${esc(i.t)}</span></div>`).join('')+(items.length>8?`<small>+${items.length-8} ${items.length-8===1?'item':'itens'}</small>`:''):(n.text?`<p>${esc(n.text)}</p>`:'')}
-    <small>${n.owner!==me?`de ${esc(tname(n.owner))} · `:''}${n.shared?'👥 compartilhada · ':''}${n.trashed?`🗑 apaga em ${Math.max(0,30-Math.floor((Date.now()-(n.trashedAt||Date.now()))/864e5))} dia(s) · `:n.archived?'🗄 arquivada · ':''}${new Date(n.upd||n.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</small></div>`}
+    ${n.list?items.slice(0,8).map(i=>`<div class="ci ${i.done?'d':''}">${i.done?'<span class="ms">check_box</span>':'<span class="ms">check_box_outline_blank</span>'} <span>${esc(i.t)}</span></div>`).join('')+(items.length>8?`<small>+${items.length-8} ${items.length-8===1?'item':'itens'}</small>`:''):(n.text?`<p>${esc(n.text)}</p>`:'')}
+    <small>${n.owner!==me?`de ${esc(tname(n.owner))} · `:''}${n.shared?'<span class="ms">group</span> compartilhada · ':''}${n.trashed?`<span class="ms">delete</span> apaga em ${Math.max(0,30-Math.floor((Date.now()-(n.trashedAt||Date.now()))/864e5))} dia(s) · `:n.archived?'<span class="ms">inventory_2</span> arquivada · ':''}${new Date(n.upd||n.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</small></div>`}
 function renderNotes(){if(view()!=='notes')return;
   ['mine','shared','arch','trash'].forEach(k=>$('#nt-'+k).setAttribute('aria-pressed',NF.tab===k));
   const nb=$('#newnote');
   if(NF.tab==='mine'){nb.style.display='';if(!nb.dataset.built){nb.dataset.built='1';
     nb.innerHTML=`<input id="nnt" placeholder="Título" aria-label="Título da nota" style="display:none"><textarea id="nnx" rows="1" placeholder="Criar uma nota…" aria-label="Texto da nota"></textarea><div id="nnitems" style="display:none;margin:4px 0"></div>
-      <div class="row" id="nnbar" style="display:none;justify-content:space-between;padding:4px 0 8px"><button class="tiny" id="nnl">☑ Lista de tarefas</button><span class="row"><button class="btn g" id="nnc">Cancelar</button><button class="btn" id="nns">Salvar</button></span></div>`;
+      <div class="row" id="nnbar" style="display:none;justify-content:space-between;padding:4px 0 8px"><button class="tiny" id="nnl"><span class="ms">checklist</span> Lista de tarefas</button><span class="row"><button class="btn g" id="nnc">Cancelar</button><button class="btn" id="nns">Salvar</button></span></div>`;
     const ex=()=>{$('#nnt').style.display='';$('#nnbar').style.display='';$('#nnx').rows=4};
     $('#nnx').onfocus=ex;
     const box=$('#nnitems');
@@ -2299,17 +2313,17 @@ function renderNotes(){if(view()!=='notes')return;
     const NDK='sd-note-new:'+me,saveND=()=>{const d={title:$('#nnt').value,text:$('#nnx').value,list:!!noteDraft.list,items:noteDraft.list?[...box.children].map(r=>({t:r.querySelector('[type=text]').value,done:r.querySelector('[type=checkbox]').checked})):[]};
       try{(d.title.trim()||d.text.trim()||d.items.some(i=>i.t.trim()))?localStorage.setItem(NDK,JSON.stringify(d)):localStorage.removeItem(NDK)}catch(e){}};
     nb.addEventListener('input',saveND);nb.addEventListener('change',saveND);nb.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key==='Backspace')saveND()});
-    const setMode=list=>{noteDraft.list=list;$('#nnl').textContent=list?'¶ Texto livre':'☑ Lista de tarefas';
+    const setMode=list=>{noteDraft.list=list;$('#nnl').innerHTML=list?'<span class="ms">notes</span> Texto livre':'<span class="ms">checklist</span> Lista de tarefas';
       if(list){const lines=$('#nnx').value.split('\n').map(v=>v.trim()).filter(Boolean);box.innerHTML='';(lines.length?lines:['']).forEach(l=>box.append(row(l,false)));$('#nnx').style.display='none';box.style.display='';const last=box.lastElementChild.querySelector('[type=text]');last.focus()}
       else{$('#nnx').value=items().map(i=>i.t).join('\n');box.style.display='none';box.innerHTML='';$('#nnx').style.display='';$('#nnx').focus()}};
-    $('#nnc').onclick=()=>{try{localStorage.removeItem(NDK)}catch(e){}$('#nnt').value='';$('#nnx').value='';box.innerHTML='';box.style.display='none';$('#nnx').style.display='';$('#nnt').style.display='none';$('#nnbar').style.display='none';$('#nnx').rows=1;noteDraft.list=false;$('#nnl').textContent='☑ Lista de tarefas';$('#nnx').placeholder='Criar uma nota…'};
+    $('#nnc').onclick=()=>{try{localStorage.removeItem(NDK)}catch(e){}$('#nnt').value='';$('#nnx').value='';box.innerHTML='';box.style.display='none';$('#nnx').style.display='';$('#nnt').style.display='none';$('#nnbar').style.display='none';$('#nnx').rows=1;noteDraft.list=false;$('#nnl').innerHTML='<span class="ms">checklist</span> Lista de tarefas';$('#nnx').placeholder='Criar uma nota…'};
     $('#nnl').onclick=()=>{ex();setMode(!noteDraft.list);saveND()};
     {let d=null;try{d=JSON.parse(localStorage.getItem(NDK)||'null')}catch(e){}if(d){ex();$('#nnt').value=d.title||'';$('#nnx').value=d.text||'';
-      if(d.list){noteDraft.list=true;$('#nnl').textContent='¶ Texto livre';box.innerHTML='';(d.items&&d.items.length?d.items:[{t:'',done:false}]).forEach(i=>box.append(row(i.t,i.done)));$('#nnx').style.display='none';box.style.display=''}
-      note('↺ Recuperamos a nota que você estava criando.')}}
+      if(d.list){noteDraft.list=true;$('#nnl').innerHTML='<span class="ms">notes</span> Texto livre';box.innerHTML='';(d.items&&d.items.length?d.items:[{t:'',done:false}]).forEach(i=>box.append(row(i.t,i.done)));$('#nnx').style.display='none';box.style.display=''}
+      note('<span class="ms">replay</span> Recuperamos a nota que você estava criando.')}}
     $('#nns').onclick=()=>{const t=$('#nnt').value.trim(),x=$('#nnx').value,its=noteDraft.list?items():[];if(!t&&!(noteDraft.list?its.length:x.trim()))return;
       const id=uid(),n={owner:me,title:t,list:noteDraft.list,text:noteDraft.list?'':x,items:its.map(i=>({id:uid(),t:i.t,done:i.done})),color:'',pinned:false,shared:false,at:Date.now(),upd:Date.now()};
-      notes.unshift({id,...n});$('#nnc').click();noteDraft.list=false;$('#nnl').textContent='☑ Lista de tarefas';renderNotes();enqueue('note'+id,()=>db.doc('notes/'+id).set(n))}}}
+      notes.unshift({id,...n});$('#nnc').click();noteDraft.list=false;$('#nnl').innerHTML='<span class="ms">checklist</span> Lista de tarefas';renderNotes();enqueue('note'+id,()=>db.doc('notes/'+id).set(n))}}}
   else nb.style.display='none';
   const inTab=n=>NF.tab==='trash'?n.owner===me&&n.trashed:NF.tab==='arch'?n.owner===me&&n.archived&&!n.trashed:!n.trashed&&!n.archived&&(NF.tab==='mine'?n.owner===me:n.shared&&n.owner!==me);
   const q=norm(NF.q),L=notes.filter(n=>inTab(n)&&(!q||norm((n.title||'')+' '+(n.text||'')+' '+(n.items||[]).map(i=>i.t).join(' ')).includes(q)));
@@ -2319,16 +2333,16 @@ function renderNotes(){if(view()!=='notes')return;
   if(NF.tab==='trash'&&L.length)$('#ngrid').insertAdjacentHTML('afterbegin','<p class="hint" style="column-span:all;margin:0 0 10px">Notas na lixeira são apagadas de vez depois de 30 dias. Abra uma nota para restaurar.</p>')}
 function openNote(id){open={kind:'note',id};applyLay();$('#shade').classList.add('on');renderNoteEditor()}
 function renderNoteEditor(){if(!open||open.kind!=='note')return;const n=notes.find(x=>x.id===open.id);if(!n){closeModal();return}const mine=n.owner===me,ro=mine?'':'disabled';
-  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar">✕</button><div class="nedit" style="background:color-mix(in srgb,${n.color||'var(--col)'} 30%,var(--col));margin:-20px -28px;padding:20px 28px;border-radius:14px">
+  $('#modal').innerHTML=`<button class="ib x" data-m="close" aria-label="Fechar"><span class="ms">close</span></button><div class="nedit" style="background:color-mix(in srgb,${n.color||'var(--col)'} 30%,var(--col));margin:-20px -28px;padding:20px 28px;border-radius:14px">
     <input class="nt" id="ntt" value="${esc(n.title||'')}" placeholder="Título" ${ro} aria-label="Título">
-    ${n.list?`<div id="nitems" style="margin:8px 0">${(n.items||[]).map(i=>`<div class="nchk ${i.done?'done':''}"><input type="checkbox" data-ni="${esc(i.id)}" ${i.done?'checked':''} ${ro}><textarea class="nti" type="text" rows="1" data-nit="${esc(i.id)}" ${ro}>${esc(i.t)}</textarea>${mine?`<button class="tiny" data-nix="${esc(i.id)}">✕</button>`:''}</div>`).join('')}
+    ${n.list?`<div id="nitems" style="margin:8px 0">${(n.items||[]).map(i=>`<div class="nchk ${i.done?'done':''}"><input type="checkbox" data-ni="${esc(i.id)}" ${i.done?'checked':''} ${ro}><textarea class="nti" type="text" rows="1" data-nit="${esc(i.id)}" ${ro}>${esc(i.t)}</textarea>${mine?`<button class="tiny" data-nix="${esc(i.id)}"><span class="ms">close</span></button>`:''}</div>`).join('')}
       ${mine?'<div class="nchk"><span style="width:18px"></span><textarea class="nti" type="text" rows="1" id="nnew" placeholder="+ Novo item (Enter)"></textarea></div>':''}</div>`
       :`<textarea id="ntx" ${ro} placeholder="Escreva aqui…" style="margin-top:8px">${esc(n.text||'')}</textarea>`}
     ${mine?`<div class="row" style="justify-content:space-between;margin-top:12px;gap:10px">
       <div class="ncolors">${NCOL.map(c=>`<button data-nc="${c}" aria-pressed="${(n.color||'')===c}" style="background:${c||'var(--card)'}" aria-label="Cor"></button>`).join('')}</div>
-      ${n.trashed?`<div class="row"><span class="hint" style="margin:0">Na lixeira</span><button class="btn" data-m="nrest">↩ Restaurar</button><button class="del" data-m="nkill">Excluir para sempre</button></div></div>`
-      :`<div class="row"><button class="btn g" data-m="npin">${n.pinned?'📌 Desafixar':'📌 Fixar'}</button><button class="btn g" data-m="nlist">${n.list?'¶ Virar texto':'☑ Virar lista'}</button>
-      <button class="btn g" data-m="nshare">${n.shared?'👥 Compartilhada · parar':'👥 Compartilhar com a equipe'}</button><button class="btn g" data-m="narch">${n.archived?'🗄 Desarquivar':'🗄 Arquivar'}</button><button class="del" data-m="ndel">🗑 Excluir</button></div></div>`}`
+      ${n.trashed?`<div class="row"><span class="hint" style="margin:0">Na lixeira</span><button class="btn" data-m="nrest"><span class="ms">restore_from_trash</span> Restaurar</button><button class="del" data-m="nkill">Excluir para sempre</button></div></div>`
+      :`<div class="row"><button class="btn g" data-m="npin">${n.pinned?'<span class="ms">push_pin</span> Desafixar':'<span class="ms">push_pin</span> Fixar'}</button><button class="btn g" data-m="nlist">${n.list?'<span class="ms">notes</span> Virar texto':'<span class="ms">checklist</span> Virar lista'}</button>
+      <button class="btn g" data-m="nshare">${n.shared?'<span class="ms">group</span> Compartilhada · parar':'<span class="ms">group</span> Compartilhar com a equipe'}</button><button class="btn g" data-m="narch">${n.archived?'<span class="ms">inventory_2</span> Desarquivar':'<span class="ms">inventory_2</span> Arquivar'}</button><button class="del" data-m="ndel"><span class="ms">delete</span> Excluir</button></div></div>`}`
       :`<p class="hint" style="margin-top:10px">Nota de ${esc(tname(n.owner))}, compartilhada com a equipe. Só quem criou pode editar.</p>`}</div>`;
   if(!mine)return;const m=$('#modal'),U=p=>{const t0=Date.now();Object.assign(n,p,{upd:t0});const cur=notes.find(x=>x.id===n.id);if(cur&&cur!==n)Object.assign(cur,p,{upd:t0});renderNotes();enqueue('note'+n.id,()=>db.doc('notes/'+n.id).update({...p,upd:Date.now()}))};
   {let tt;$('#ntt').oninput=e=>{clearTimeout(tt);tt=setTimeout(()=>U({title:e.target.value.trim()}),500)};$('#ntt').onchange=e=>{clearTimeout(tt);U({title:e.target.value.trim()})}}
@@ -2346,11 +2360,11 @@ function renderNoteEditor(){if(!open||open.kind!=='note')return;const n=notes.fi
   const kill=()=>{notes=notes.filter(x=>x.id!==n.id);closeModal();renderNotes();enqueue('note'+n.id,()=>db.doc('notes/'+n.id).delete())};
   if(n.trashed){m.querySelector('[data-m=nrest]').onclick=()=>{U({trashed:false,trashedAt:null});closeModal();note('Nota restaurada.')};
     const k=m.querySelector('[data-m=nkill]');k.onclick=()=>{if(!k.classList.contains('sure')){k.classList.add('sure');k.textContent='Clique de novo: não dá para desfazer';return}kill()};return}
-  m.querySelector('[data-m=narch]').onclick=()=>{const a=!n.archived;U({archived:a,pinned:a?false:n.pinned});closeModal();note(a?'Nota arquivada. Ela fica na aba 🗄 Arquivadas.':'Nota desarquivada.')};
+  m.querySelector('[data-m=narch]').onclick=()=>{const a=!n.archived;U({archived:a,pinned:a?false:n.pinned});closeModal();note(a?'Nota arquivada. Ela fica na aba <span class="ms">inventory_2</span> Arquivadas.':'Nota desarquivada.')};
   m.querySelector('[data-m=npin]').onclick=()=>{U({pinned:!n.pinned});renderNoteEditor()};
   m.querySelector('[data-m=nshare]').onclick=()=>{U({shared:!n.shared});renderNoteEditor()};
   m.querySelector('[data-m=nlist]').onclick=()=>{const toList=!n.list;U(toList?{list:true,items:(n.text||'').split('\n').map(v=>v.trim()).filter(Boolean).map(v=>({id:uid(),t:v,done:false})),text:''}:{list:false,text:(n.items||[]).map(i=>i.t).join('\n'),items:[]});renderNoteEditor()};
-  m.querySelector('[data-m=ndel]').onclick=()=>{U({trashed:true,trashedAt:Date.now(),pinned:false});closeModal();note('Nota movida para a 🗑 Lixeira. Dá para restaurar por 30 dias.')}}
+  m.querySelector('[data-m=ndel]').onclick=()=>{U({trashed:true,trashedAt:Date.now(),pinned:false});closeModal();note('Nota movida para a <span class="ms">delete</span> Lixeira. Dá para restaurar por 30 dias.')}}
 $('#ngrid').addEventListener('click',e=>{const c=e.target.closest('[data-note]');if(c)openNote(c.dataset.note)});
 $('#ngrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-note]');if(c&&e.key==='Enter')openNote(c.dataset.note)});
 $('#nt-mine').onclick=()=>{NF.tab='mine';renderNotes()};$('#nt-shared').onclick=()=>{NF.tab='shared';renderNotes()};$('#nt-arch').onclick=()=>{NF.tab='arch';renderNotes()};$('#nt-trash').onclick=()=>{NF.tab='trash';renderNotes()};
@@ -2402,11 +2416,11 @@ document.addEventListener('mousedown',e=>{const p=$('#pop');if(p&&!p.contains(e.
 
 /* ---------- banco (Supabase) com a mesma interface do quadro ---------- */
 const OBX='sd-outbox';let netState=true,obReady=false;
-function netOk(v){if(v===netState)return;netState=v;syncUI();if(v)note('✓ Conexão de volta. Tudo o que ficou guardado foi enviado.')}
+function netOk(v){if(v===netState)return;netState=v;syncUI();if(v)note('<span class="ms">check</span> Conexão de volta. Tudo o que ficou guardado foi enviado.')}
 function syncUI(n){if(n==null){try{n=JSON.parse(localStorage.getItem(OBX)||'[]').length}catch(e){n=0}}const el=document.getElementById('syncSt');if(!el)return;
-  if(!netState&&n){el.className='sync off';el.textContent=`⚠️ Sem conexão · ${n} alteraç${n>1?'ões':'ão'} guardada${n>1?'s':''}`;el.title='Fica salvo neste computador e é enviado sozinho quando a internet voltar.'}
-  else if(!netState){el.className='sync off';el.textContent='⚠️ Sem conexão';el.title='Pode continuar trabalhando: tudo fica guardado neste computador.'}
-  else if(n){el.className='sync wait';el.textContent='Salvando…';el.title=''}else{el.className='sync ok';el.textContent='✓ Salvo';el.title='Tudo salvo'}}
+  if(!netState&&n){el.className='sync off';el.innerHTML=msT(`<span class="ms">warning</span> Sem conexão · ${n} alteraç${n>1?'ões':'ão'} guardada${n>1?'s':''}`);el.title='Fica salvo neste computador e é enviado sozinho quando a internet voltar.'}
+  else if(!netState){el.className='sync off';el.innerHTML=msT('<span class="ms">warning</span> Sem conexão');el.title='Pode continuar trabalhando: tudo fica guardado neste computador.'}
+  else if(n){el.className='sync wait';el.textContent='Salvando…';el.title=''}else{el.className='sync ok';el.innerHTML=msT('<span class="ms">check</span> Salvo');el.title='Tudo salvo'}}
 addEventListener('offline',()=>{netState=false;syncUI()});addEventListener('online',()=>{netState=true;syncUI()});
 function makeDb(sb){
   const TBL={blueprints:'blueprints',boards:'settings',cards:'cards',posts:'posts',comments:'comments',log:'log',notifications:'notifications',notes:'notes'};
