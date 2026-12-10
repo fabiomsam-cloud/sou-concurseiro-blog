@@ -567,6 +567,34 @@
   .lead-capture-feedback.lead-capture-error{color:#C0392B;}
   @media (max-width:480px){ .lead-capture-form{flex-direction:column;} .lead-capture-input,.lead-capture-btn{width:100%;} }
 
+  /* Caixa de captação de leads dentro das matérias (nome, WhatsApp, e-mail,
+     escolaridade) + atalhos de WhatsApp (Central de atendimento e Suporte ao Aluno). */
+  .lead-box{margin:0 0 32px;padding:22px;border-radius:16px;background:var(--paper-alt);border:1px solid var(--line);}
+  .lead-box-title{font-size:18px;font-weight:800;line-height:1.25;margin:0 0 6px;color:var(--ink);}
+  .lead-box-sub{margin:0 0 14px;font-size:14px;color:var(--ink-soft);}
+  .lead-box-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .lead-box-form .full{grid-column:1 / -1;}
+  .lead-box-input{width:100%;font:inherit;font-size:14px;padding:11px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);}
+  .lead-box-input:focus{outline:none;border-color:var(--accent);}
+  .lead-box-consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft);line-height:1.4;}
+  .lead-box-consent input{margin-top:2px;flex:0 0 auto;}
+  .lead-box-btn{width:100%;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer;transition:opacity .15s;}
+  .lead-box-btn:hover{opacity:.92;}
+  .lead-box-btn:disabled{opacity:.6;cursor:default;}
+  .lead-box-hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0;}
+  .lead-box-feedback{grid-column:1 / -1;font-size:13px;font-weight:700;}
+  .lead-box-feedback.ok{color:var(--accent);}
+  .lead-box-feedback.err{color:#C0392B;}
+  .lead-box-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .lead-box-or::before,.lead-box-or::after{content:"";flex:1;height:1px;background:var(--line-strong);}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:10px;background:#1FAF54;color:#fff !important;font-weight:800;font-size:14.5px;text-decoration:none !important;}
+  .wa-btn:hover{opacity:.92;}
+  .lead-box-support{margin:12px 0 0;font-size:13px;color:var(--ink-soft);text-align:center;}
+  .lead-box-support a{color:var(--accent);font-weight:700;}
+  footer .contact-line{margin:6px 0 0;font-size:13px;}
+  footer .contact-line a{color:inherit;font-weight:700;text-decoration:underline;}
+  @media (max-width:560px){ .lead-box-form{grid-template-columns:1fr;} }
+
   /* Vitrine de Mentorias (#/mentorias): cards-teaser que levam pra página de
      vendas oficial de cada produto — aqui é só o "gostinho", não a venda.
      Grade de 2 colunas (em vez de 3) de propósito: cards maiores e mais
@@ -812,6 +840,7 @@
 <footer>
   <div class="wrap">
     <p class="u">© 2026 Sou Concurseiro e Vou Passar. Todos os direitos reservados.</p>
+    <p class="contact-line">Central de atendimento no WhatsApp: <a href="https://wa.me/559231999420?text=Ol%C3%A1!%20Vim%20do%20blog%20e%20quero%20falar%20com%20a%20central%20de%20atendimento." target="_blank" rel="noopener" data-track-click="produto" data-track-mentoria="WhatsApp Central" data-track-posicao="rodape">(92) 3199-9420</a> · Suporte ao Aluno: <a href="https://wa.me/5592984585786?text=Ol%C3%A1!%20Sou%20aluno%20e%20preciso%20de%20suporte." target="_blank" rel="noopener" data-track-click="produto" data-track-mentoria="WhatsApp Suporte" data-track-posicao="rodape">(92) 98458-5786</a></p>
   </div>
 </footer>
 
@@ -2194,6 +2223,7 @@
     if (prod){
       html += productCtaHtml(prod, "final", p.id);
     }
+    html += leadBoxHtml(p, "materia-final");
     if (p.relacionados && p.relacionados.length){
       const first = p.relacionados[0];
       const isRich = first && typeof first === "object" && "titulo" in first;
@@ -3051,6 +3081,120 @@
       body: JSON.stringify([payload])
     }).then((res) => res.ok).catch(() => false);
   }
+
+  // ---- Captação de leads dentro das matérias + atalhos de WhatsApp ----
+  // Grava em public.leads_whatsapp (anon só insere, nunca lê). Cada lead sai
+  // com a matéria/concurso de origem e as UTMs da visita (ex.: vindo do story),
+  // pra equipe saber "veio da matéria da SEDUC AM, tem interesse nisso".
+  const WPP_CENTRAL = "559231999420";  // Central de atendimento (vendas)
+  const WPP_SUPORTE = "5592984585786"; // Suporte ao Aluno
+  function waUrl(num, msg){ return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg); }
+  function escH(t){ return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function captureAttribution(){
+    try {
+      const q = new URLSearchParams(location.search);
+      const cur = {};
+      ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){ if (q.get(k)) cur[k] = q.get(k); });
+      if (Object.keys(cur).length){
+        sessionStorage.setItem("scvp_attr", JSON.stringify(cur));
+        if (!localStorage.getItem("scvp_first_attr")){
+          localStorage.setItem("scvp_first_attr", JSON.stringify(Object.assign({ ref: document.referrer || "" }, cur)));
+        }
+      } else if (!localStorage.getItem("scvp_first_attr") && document.referrer){
+        localStorage.setItem("scvp_first_attr", JSON.stringify({ ref: document.referrer }));
+      }
+    } catch (e){ /* silencioso */ }
+  }
+  function getAttribution(){
+    let cur = {}, first = {};
+    try { cur = JSON.parse(sessionStorage.getItem("scvp_attr") || "{}"); } catch (e){}
+    try { first = JSON.parse(localStorage.getItem("scvp_first_attr") || "{}"); } catch (e){}
+    return { cur: cur, first: first };
+  }
+  captureAttribution();
+
+  function leadBoxHtml(p, posicao){
+    const nome = p.concurso || p.titulo;
+    const msgCentral = "Olá! Vim da matéria do blog sobre o concurso " + nome + " e quero falar com a central de atendimento.";
+    return '<div class="lead-box" data-post="' + escH(p.id) + '" data-concurso="' + escH(nome) + '" data-uf="' + escH(p.uf || "") + '" data-posicao="' + escH(posicao) + '">' +
+      '<div class="lead-box-title">Quer receber novidades do concurso ' + escH(nome) + '?</div>' +
+      '<p class="lead-box-sub">Deixe seus dados e avisamos quando houver novidade importante: edital, inscrições, provas e resultados.</p>' +
+      '<form class="lead-box-form" novalidate>' +
+        '<input class="lead-box-input full" name="nome" type="text" placeholder="Seu nome" autocomplete="name" maxlength="120" required>' +
+        '<input class="lead-box-input" name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp com DDD" autocomplete="tel" maxlength="20" required>' +
+        '<input class="lead-box-input" name="email" type="email" placeholder="E-mail (opcional)" autocomplete="email" maxlength="160">' +
+        '<select class="lead-box-input full" name="escolaridade">' +
+          '<option value="">Escolaridade (opcional)</option>' +
+          '<option>Ensino fundamental</option><option>Ensino médio</option><option>Ensino superior</option><option>Pós-graduação</option>' +
+        '</select>' +
+        '<input class="lead-box-hp" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<label class="lead-box-consent full"><input type="checkbox" name="consent"> <span>Concordo em receber contato do Sou Concurseiro e Vou Passar por WhatsApp e e-mail sobre este concurso e sobre preparação. Posso pedir para sair quando quiser.</span></label>' +
+        '<button class="lead-box-btn full" type="submit">Quero receber novidades</button>' +
+        '<div class="lead-box-feedback full" hidden></div>' +
+      '</form>' +
+      '<div class="lead-box-or">ou</div>' +
+      '<a class="wa-btn" href="' + waUrl(WPP_CENTRAL, msgCentral) + '" target="_blank" rel="noopener" data-track-click="produto" data-track-post="' + escH(p.id) + '" data-track-mentoria="WhatsApp Central" data-track-posicao="' + escH(posicao) + '">💬 Falar com a central de atendimento</a>' +
+      '<p class="lead-box-support">Já é aluno? <a href="' + waUrl(WPP_SUPORTE, "Olá! Sou aluno e preciso de suporte.") + '" target="_blank" rel="noopener" data-track-click="produto" data-track-post="' + escH(p.id) + '" data-track-mentoria="WhatsApp Suporte" data-track-posicao="' + escH(posicao) + '">Fale com o Suporte ao Aluno</a></p>' +
+    '</div>';
+  }
+
+  document.addEventListener("submit", function(e){
+    const form = e.target.closest(".lead-box-form");
+    if (!form) return;
+    e.preventDefault();
+    const box = form.closest(".lead-box");
+    const fb = form.querySelector(".lead-box-feedback");
+    const btn = form.querySelector(".lead-box-btn");
+    function showFb(msg, ok){ fb.hidden = false; fb.className = "lead-box-feedback full " + (ok ? "ok" : "err"); fb.textContent = msg; }
+    if (form.site.value) return; // honeypot: robô preencheu
+    const nome = form.nome.value.trim();
+    const digits = form.whatsapp.value.replace(/\D/g, "");
+    const email = form.email.value.trim();
+    if (nome.length < 2){ showFb("Informe seu nome.", false); return; }
+    if (digits.length < 10 || digits.length > 13){ showFb("Confere o WhatsApp: precisa do DDD e do número completo.", false); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showFb("Confere o e-mail digitado.", false); return; }
+    if (!form.consent.checked){ showFb("Marque a caixa de consentimento para continuar.", false); return; }
+    btn.disabled = true; btn.textContent = "Enviando…";
+    const a = getAttribution();
+    const u = Object.assign({}, a.first, a.cur); // visita atual tem prioridade
+    const concurso = box.dataset.concurso;
+    fetch(SUPABASE_URL + "/rest/v1/leads_whatsapp", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify([{
+        post_id: box.dataset.post || null,
+        mentoria_nome: "Lead do blog",
+        posicao: box.dataset.posicao || "materia-final",
+        nome: nome,
+        whatsapp: digits,
+        email: email || null,
+        escolaridade: form.escolaridade.value || null,
+        concurso: concurso || null,
+        uf: box.dataset.uf || null,
+        origem: "blog",
+        consent: true,
+        consent_at: new Date().toISOString(),
+        utm_source: u.utm_source || null,
+        utm_medium: u.utm_medium || null,
+        utm_campaign: u.utm_campaign || null,
+        utm_content: u.utm_content || null,
+        utm_term: u.utm_term || null,
+        referrer: (a.first && a.first.ref) || document.referrer || null
+      }])
+    }).then(function(res){
+      if (!res.ok) throw new Error("http " + res.status);
+      form.style.display = "none";
+      const done = document.createElement("div");
+      done.className = "lead-box-feedback ok";
+      done.style.marginBottom = "4px";
+      done.textContent = "Pronto, " + nome.split(" ")[0] + "! Vamos te avisar sobre o concurso " + concurso + ".";
+      form.parentNode.insertBefore(done, form);
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Quero receber novidades";
+      showFb("Não deu para enviar agora. Tente de novo em instantes.", false);
+    });
+  });
 
   updateDateline();
   window.addEventListener("hashchange", route);

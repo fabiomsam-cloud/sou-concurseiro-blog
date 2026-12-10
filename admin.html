@@ -230,7 +230,7 @@
         <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">Ver blog ↗</a>
         <button class="btn btn-sm" id="btn-metrics" type="button">📊 Métricas comerciais</button>
         <button class="btn btn-sm" id="btn-depoimentos" type="button">🎬 Depoimentos</button>
-        <button class="btn btn-sm" id="btn-leads" type="button">💬 Leads WhatsApp</button>
+        <button class="btn btn-sm" id="btn-leads" type="button">💬 Leads do blog</button>
         <button class="btn btn-sm" id="btn-config" type="button">Identidade visual</button>
         <button class="btn btn-sm" id="btn-logout" type="button">Sair</button>
       </span>
@@ -1245,50 +1245,128 @@
     LEADS = await res.json();
   }
 
-  function renderLeads(){
-    let html = '<div class="toolbar"><h1>Leads WhatsApp ('+LEADS.length+')</h1>' +
-      '<button class="btn btn-sm" id="btn-leads-back">← Voltar</button></div>';
-    html += '<div class="hint" style="margin:-8px 0 16px;">Contatos deixados no mini-formulário de WhatsApp dentro das matérias com Mentoria Elite. Ninguém é avisado automaticamente — chame pelo WhatsApp e depois marque como atendido (exclui da lista).</div>';
+  // Filtros da tela de leads (ficam na memória enquanto a tela está aberta)
+  let leadFilterConcurso = "", leadFilterStatus = "novo", leadSearch = "";
 
-    if (!LEADS.length){
-      html += '<div class="empty">Nenhum lead capturado ainda.</div>';
+  function leadStatus(l){ return l.status === "atendido" ? "atendido" : "novo"; }
+  function leadsFiltered(){
+    const q = leadSearch.trim().toLowerCase();
+    return LEADS.filter(l => {
+      if (leadFilterConcurso && (l.concurso || l.post_id || "(sem concurso)") !== leadFilterConcurso) return false;
+      if (leadFilterStatus && leadStatus(l) !== leadFilterStatus) return false;
+      if (q){
+        const hay = [l.nome, l.whatsapp, l.email, l.concurso, l.post_id].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function leadFmtDate(iso){
+    const dt = new Date(iso);
+    return dt.toLocaleDateString("pt-BR") + " " + dt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  }
+  function leadOrigem(l){
+    const parts = [l.utm_source, l.utm_medium, l.utm_campaign, l.utm_content].filter(Boolean);
+    return parts.length ? parts.join(" / ") : (l.origem || "blog");
+  }
+
+  function renderLeads(){
+    const concursos = Array.from(new Set(LEADS.map(l => l.concurso || l.post_id || "(sem concurso)"))).sort();
+    const list = leadsFiltered();
+    let html = '<div class="toolbar"><h1>Leads do blog ('+list.length+' de '+LEADS.length+')</h1>' +
+      '<button class="btn btn-sm" id="btn-leads-back">← Voltar</button></div>';
+    html += '<div class="hint" style="margin:-8px 0 16px;">Contatos deixados nas matérias (nome, WhatsApp, e-mail, escolaridade), já com o concurso de origem e as UTMs da visita. Ninguém é avisado automaticamente: filtre por concurso, exporte e repasse à central.</div>';
+    html += '<div class="metric-custom-range" style="margin:0 0 16px;">' +
+      '<div class="field"><label>Concurso / matéria</label><select id="lead-f-concurso"><option value="">Todos</option>' +
+        concursos.map(c => '<option value="'+esc(c)+'"'+(c===leadFilterConcurso?' selected':'')+'>'+esc(c)+'</option>').join("") + '</select></div>' +
+      '<div class="field"><label>Status</label><select id="lead-f-status">' +
+        '<option value="novo"'+(leadFilterStatus==="novo"?' selected':'')+'>Novos</option>' +
+        '<option value="atendido"'+(leadFilterStatus==="atendido"?' selected':'')+'>Atendidos</option>' +
+        '<option value=""'+(leadFilterStatus===""?' selected':'')+'>Todos</option></select></div>' +
+      '<div class="field"><label>Buscar</label><input id="lead-f-q" type="text" placeholder="nome, número, e-mail" value="'+esc(leadSearch)+'"></div>' +
+      '<button class="btn" id="btn-leads-csv" type="button">⬇ Exportar CSV ('+list.length+')</button>' +
+    '</div>';
+
+    if (!list.length){
+      html += '<div class="empty">Nenhum lead com esses filtros.</div>';
     } else {
-      LEADS.forEach(l => {
-        const dt = new Date(l.created_at);
-        const dataFmt = dt.toLocaleDateString("pt-BR") + " " + dt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+      list.forEach(l => {
         const waDigits = (l.whatsapp || "").replace(/\D/g, "");
-        const waLink = waDigits ? "https://wa.me/55" + waDigits : null;
+        const waLink = waDigits ? "https://wa.me/" + (waDigits.length <= 11 ? "55" : "") + waDigits : null;
+        const atendido = leadStatus(l) === "atendido";
         html += '<div class="post-row">' +
           '<div class="post-body">' +
             '<div class="post-title">' + esc(l.nome || "(sem nome)") + ' — ' + esc(l.whatsapp || "") + '</div>' +
             '<div class="post-meta">' +
-              '<span>' + esc(l.mentoria_nome || "—") + '</span>' +
-              (l.post_id ? '<span>post: ' + esc(l.post_id) + '</span>' : '') +
-              (l.posicao ? '<span>posição: ' + esc(l.posicao) + '</span>' : '') +
-              '<span>' + dataFmt + '</span>' +
+              '<span>' + esc(l.concurso || l.post_id || "—") + '</span>' +
+              (l.email ? '<span>' + esc(l.email) + '</span>' : '') +
+              (l.escolaridade ? '<span>' + esc(l.escolaridade) + '</span>' : '') +
+              '<span>origem: ' + esc(leadOrigem(l)) + '</span>' +
+              '<span>' + leadFmtDate(l.created_at) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="post-actions">' +
             (waLink ? '<a class="btn btn-sm" href="'+waLink+'" target="_blank" rel="noopener">Abrir WhatsApp</a>' : '') +
-            '<button class="btn btn-sm btn-danger" data-lead-del="'+l.id+'">Marcar como atendido</button>' +
+            (atendido
+              ? '<button class="btn btn-sm" data-lead-st="novo" data-lead-id="'+l.id+'">Reabrir</button>'
+              : '<button class="btn btn-sm" data-lead-st="atendido" data-lead-id="'+l.id+'">Marcar como atendido</button>') +
           '</div>' +
         '</div>';
       });
     }
     $("#main-app").innerHTML = html;
     $("#btn-leads-back").addEventListener("click", () => { showLeads = false; render(); });
-    document.querySelectorAll("[data-lead-del]").forEach(el => {
-      el.addEventListener("click", () => deleteLead(parseInt(el.dataset.leadDel, 10)));
+    $("#lead-f-concurso").addEventListener("change", e => { leadFilterConcurso = e.target.value; renderLeads(); });
+    $("#lead-f-status").addEventListener("change", e => { leadFilterStatus = e.target.value; renderLeads(); });
+    $("#lead-f-q").addEventListener("input", e => {
+      leadSearch = e.target.value; renderLeads();
+      const el = $("#lead-f-q"); el.focus(); el.setSelectionRange(el.value.length, el.value.length);
+    });
+    $("#btn-leads-csv").addEventListener("click", exportLeadsCsv);
+    document.querySelectorAll("[data-lead-st]").forEach(el => {
+      el.addEventListener("click", () => setLeadStatus(el.dataset.leadId, el.dataset.leadSt));
     });
   }
 
-  async function deleteLead(id){
-    if (!confirm("Marcar esse lead como atendido? Ele some da lista (não dá pra desfazer).")) return;
+  // CSV compatível com Excel PT-BR (separador ";" e BOM UTF-8)
+  function exportLeadsCsv(){
+    const rows = leadsFiltered();
+    const cols = [
+      ["Data","created_at"],["Nome","nome"],["WhatsApp","whatsapp"],["E-mail","email"],["Escolaridade","escolaridade"],
+      ["Concurso","concurso"],["Matéria (id)","post_id"],["UF","uf"],["Origem","origem"],
+      ["utm_source","utm_source"],["utm_medium","utm_medium"],["utm_campaign","utm_campaign"],["utm_content","utm_content"],
+      ["Status","__status"]
+    ];
+    const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [cols.map(c => q(c[0])).join(";")];
+    rows.forEach(l => {
+      lines.push(cols.map(c => {
+        if (c[1] === "created_at") return q(leadFmtDate(l.created_at));
+        if (c[1] === "__status") return q(leadStatus(l));
+        return q(l[c[1]]);
+      }).join(";"));
+    });
+    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    const slug = (leadFilterConcurso || "todos").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    a.href = URL.createObjectURL(blob);
+    a.download = "leads-blog-" + slug + "-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("CSV exportado com " + rows.length + " leads.");
+  }
+
+  // Não apaga mais o lead (os dados são necessários pra exportar): só muda o status.
+  async function setLeadStatus(id, status){
     try {
-      const res = await authFetch("/rest/v1/leads_whatsapp?id=eq." + id, { method: "DELETE" });
-      if (!res.ok) throw new Error("Falha ao remover (HTTP " + res.status + ")");
+      const res = await authFetch("/rest/v1/leads_whatsapp?id=eq." + encodeURIComponent(id), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ status: status })
+      });
+      if (!res.ok) throw new Error("Falha ao atualizar (HTTP " + res.status + ")");
       await loadLeads();
-      toast("Lead marcado como atendido.");
+      toast(status === "atendido" ? "Lead marcado como atendido." : "Lead reaberto.");
       renderLeads();
     } catch(e){ toast(e.message, true); }
   }
