@@ -890,7 +890,7 @@
     '.pn-tbl{width:100%;border-collapse:collapse;font-size:13px}.pn-tbl th{text-align:right;color:var(--ink-soft);font-size:11px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}.pn-tbl th:first-child,.pn-tbl td:first-child{text-align:left}' +
     '.pn-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}.pn-tbl td:first-child{font-weight:600;max-width:340px}.pn-tbl td small{display:block;color:var(--ink-soft);font-weight:500}' +
     '.pn-tw{overflow-x:auto}.pn-empty{color:var(--ink-soft);font-size:13px;padding:8px 0}' +
-    '.pn-chart{display:flex;align-items:flex-end;gap:3px;height:120px}.pn-chart div{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}' +
+    '.pn-chart{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:150px;border-bottom:1px solid var(--line);padding-top:18px}.pn-col{flex:1;max-width:56px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pn-col b{font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:3px}.pn-col i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px;opacity:.9}.pn-col.zero i{background:var(--line);opacity:1}.pn-col.hoje i{opacity:1}.pn-xl{display:flex;justify-content:center;gap:6px;margin-top:6px}.pn-xl span{flex:1;max-width:56px;text-align:center;font-size:11px;color:var(--ink-soft)}' +
     '.pn-chart-l{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:4px}' +
     '</style>';
 
@@ -920,6 +920,13 @@
       });
       if (!res.ok) throw new Error("Não foi possível carregar o painel (" + res.status + ").");
       const d = await res.json();
+      if (painelDias < 7){
+        try {
+          const r2 = await authFetch("/rest/v1/rpc/admin_painel", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ since: new Date(now.getTime() - 6*86400000).toISOString(), until: until.toISOString() }) });
+          if (r2.ok){ const d2 = await r2.json(); d.diario_grafico = d2.diario; }
+        } catch (e2){}
+      }
       if (!showMetrics) return;
       box.innerHTML = painelHtml(d);
     } catch (e){ box.innerHTML = '<div class="pn-empty">'+esc(e.message)+'</div>'; }
@@ -967,12 +974,24 @@
     }
     if (ins.length) h += '<div class="pn-ins"><b>Resumo do período</b><ul style="margin:6px 0 0;padding-left:18px">'+ins.map(function(i){return '<li>'+i+'</li>';}).join("")+'</ul></div>';
 
-    // série diária
-    const dias = d.diario || [];
+    // série diária (sempre mostra pelo menos os últimos 7 dias)
+    const dias = (d.diario_grafico && d.diario_grafico.length ? d.diario_grafico : d.diario) || [];
     const maxL = Math.max.apply(null, dias.map(function(x){ return x.leituras; }).concat([1]));
-    h += '<div class="pn-card"><h3>Leituras por dia</h3><p class="sub">Cada barra é um dia.</p><div class="pn-chart">' +
-      dias.map(function(x){ return '<div title="'+x.dia+': '+x.leituras+' leituras, '+x.leads+' leads, '+x.cliques+' cliques" style="height:'+Math.max(2, x.leituras/maxL*100)+'%"></div>'; }).join("") +
-      '</div>' + (dias.length ? '<div class="pn-chart-l"><span>'+dias[0].dia.split("-").reverse().slice(0,2).join("/")+'</span><span>'+dias[dias.length-1].dia.split("-").reverse().slice(0,2).join("/")+'</span></div>' : '') + '</div>';
+    const lbl = function(x){ const p = x.dia.split("-"); return p[2] + "/" + p[1]; };
+    const hojeIso = new Date().toISOString().slice(0,10);
+    const many = dias.length > 16;
+    h += '<div class="pn-card"><h3>Leituras por dia</h3><p class="sub">'+(painelDias<=7 ? "Últimos 7 dias." : "Cada barra é um dia.")+'</p>';
+    if (!dias.length) h += '<div class="pn-empty">Sem dados.</div>';
+    else {
+      h += '<div class="pn-chart">' + dias.map(function(x){
+        return '<div class="pn-col'+(x.leituras?"":" zero")+'" title="'+lbl(x)+': '+x.leituras+' leituras, '+x.leads+' leads, '+x.cliques+' cliques">' +
+          (many ? '' : '<b>'+x.leituras+'</b>') + '<i style="height:'+(x.leituras ? Math.max(4, x.leituras/maxL*100) : 3)+'%"></i></div>';
+      }).join("") + '</div>';
+      h += many
+        ? '<div class="pn-chart-l"><span>'+lbl(dias[0])+'</span><span>'+lbl(dias[dias.length-1])+'</span></div>'
+        : '<div class="pn-xl">' + dias.map(function(x){ return '<span>'+lbl(x)+'</span>'; }).join("") + '</div>';
+    }
+    h += '</div>';
 
     h += '<div class="pn-grid">' +
       '<div class="pn-card"><h3>De onde vem o acesso</h3><p class="sub">Calculado pelo link usado (stories, bio, Google…). Acessos antigos ficam como "não identificado".</p>' + pnBars(d.canais, "canal", "leituras") + '</div>' +
@@ -1397,7 +1416,6 @@
     const list = leadsFiltered();
     let html = '<div class="toolbar"><h1>Leads do blog ('+list.length+' de '+LEADS.length+')</h1>' +
       '<button class="btn btn-sm" id="btn-leads-back">← Voltar</button></div>';
-    html += '<div class="hint" style="margin:-8px 0 16px;">Contatos deixados nas matérias (nome, WhatsApp, e-mail, escolaridade), já com o concurso de origem e as UTMs da visita. Ninguém é avisado automaticamente: filtre por concurso, exporte e repasse à central.</div>';
     html += '<div class="metric-custom-range" style="margin:0 0 16px;">' +
       '<div class="field"><label>Concurso / matéria</label><select id="lead-f-concurso"><option value="">Todos</option>' +
         concursos.map(c => '<option value="'+esc(c)+'"'+(c===leadFilterConcurso?' selected':'')+'>'+esc(c)+'</option>').join("") + '</select></div>' +
