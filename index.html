@@ -2223,6 +2223,62 @@
     });
   }
 
+  function redistributeCtas(){
+    const body = document.querySelector(".article-body");
+    if (!body) return;
+    const box = document.querySelector(".lead-box");
+    const postId = box ? box.dataset.post : "";
+    const prodEl = document.querySelector(".product-cta");
+    const mentBtn = body.querySelector('a[style*="background:var(--accent)"]');
+    function blockOf(a){ let d = a; while (d.parentElement && d.parentElement !== body && !d.parentElement.classList.contains("table-scroll")) d = d.parentElement; return d; }
+    function capOf(div){ const n = div.nextElementSibling; return (n && n.tagName === "P" && /text-align:\s*center/i.test(n.getAttribute("style") || "")) ? n : null; }
+    const quest = body.querySelector('a[href*="souquestoes.com.br"]');
+    const comun = body.querySelector('a[href*="sndflw.com"]');
+    let questHref = "";
+    let questBlock = null, questCap = null;
+    if (quest){ questHref = quest.href; questBlock = blockOf(quest); questCap = capOf(questBlock); if (questCap) questCap.remove(); questBlock.remove(); }
+    if (comun && !comun.closest(".mid-cta")){ const d = blockOf(comun); const c = capOf(d); if (c) c.remove(); d.remove(); }
+    if (mentBtn){
+      const d = blockOf(mentBtn), c = capOf(d);
+      const nome = (prodEl && prodEl.dataset.trackMentoria) || ("Mentoria Elite " + ((box && box.dataset.concurso) || ""));
+      mentBtn.setAttribute("data-track-click", "produto");
+      mentBtn.setAttribute("data-track-post", postId || "");
+      mentBtn.setAttribute("data-track-mentoria", nome);
+      mentBtn.setAttribute("data-track-posicao", "topo");
+      if (c) c.textContent = "Aulas ao vivo, simulados, ANNE (IA) e acompanhamento do Prof. Fabio Silva.";
+      const tbl = body.querySelector(".table-scroll, table");
+      const anchor = tbl ? (tbl.closest(".table-scroll") || tbl) : body.children[Math.min(2, body.children.length - 1)];
+      anchor.after(d);
+      if (c) d.after(c);
+      document.querySelectorAll(".product-cta").forEach(function(el){
+        const nx = el.nextElementSibling;
+        if (nx && nx.classList.contains("lead-capture")) nx.remove();
+        el.remove();
+      });
+    }
+    if (questBlock){
+      const kids = Array.prototype.slice.call(body.children);
+      const faqIdx = kids.findIndex(function(k){ return k.classList.contains("faq-head"); });
+      const limit = faqIdx > 0 ? faqIdx : kids.length;
+      let i = Math.floor(kids.length * 0.62);
+      while (i < limit - 1 && kids[i].tagName !== "P") i++;
+      if (i >= limit) i = limit - 1;
+      let ref = kids[i];
+      while (ref && ref.tagName !== "P" && i > 0){ i--; ref = kids[i]; }
+      ref.after(questBlock);
+      if (questCap) questBlock.after(questCap);
+    }
+    if (false){
+      const sup = box.querySelector(".lead-box-support");
+      if (sup){
+        const p = document.createElement("p");
+        p.className = "lead-box-support";
+        p.innerHTML = 'Quer treinar? <a href="' + escH(questHref) + '" target="_blank" rel="noopener">Pratique questões grátis no Sou Questões</a>';
+        sup.after(p);
+      }
+    }
+  }
+
   function renderArticle(id){
     clearHeroAutoTimer();
     const p = POSTS.find(x => x.id === id);
@@ -2380,6 +2436,7 @@
       t.parentNode.insertBefore(wrap, t);
       wrap.appendChild(t);
     });
+    try { redistributeCtas(); } catch (e){}
     $("#back-link").addEventListener("click", () => { location.hash = "#/"; });
     document.querySelectorAll(".rel-item").forEach(item => {
       item.querySelector(".rel-q").addEventListener("click", () => {
