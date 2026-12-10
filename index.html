@@ -2994,13 +2994,13 @@
           "Prefer": "return=minimal"
         },
         body: JSON.stringify([(function(){
-          var a = getAttribution(), c = a.cur || {}, f = a.first || {}, vid = "";
+          var c = {}, vid = "";
+          try { c = JSON.parse(sessionStorage.getItem("scvp_sess") || "{}"); } catch (e){}
           try { vid = localStorage.getItem("scvp_vid"); if (!vid){ vid = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2,10); localStorage.setItem("scvp_vid", vid); } } catch (e){}
-          var ref = f.ref || document.referrer || "";
           return { post_id: id, visitor_id: vid || null,
-            utm_source: c.utm_source || f.utm_source || null, utm_medium: c.utm_medium || f.utm_medium || null,
-            utm_campaign: c.utm_campaign || f.utm_campaign || null, utm_content: c.utm_content || null,
-            referrer: ref ? ref.slice(0,300) : null,
+            utm_source: c.utm_source || null, utm_medium: c.utm_medium || null,
+            utm_campaign: c.utm_campaign || null, utm_content: c.utm_content || null,
+            referrer: c.ref || null,
             device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop" };
         })()])
       }).catch(function(){ /* silencioso — não bloqueia a leitura da matéria */ });
@@ -3323,6 +3323,18 @@
     try { first = JSON.parse(localStorage.getItem("scvp_first_attr") || "{}"); } catch (e){}
     return { cur: cur, first: first };
   }
+  function captureSession(){
+    try {
+      if (sessionStorage.getItem("scvp_sess")) return;
+      const q = new URLSearchParams(location.search), o = {};
+      ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){ if (q.get(k)) o[k] = q.get(k); });
+      let ref = document.referrer || "";
+      try { if (ref && new URL(ref).hostname === location.hostname) ref = ""; } catch (e){}
+      if (ref) o.ref = ref.slice(0, 300);
+      sessionStorage.setItem("scvp_sess", JSON.stringify(o));
+    } catch (e){}
+  }
+  captureSession();
   captureAttribution();
 
   function leadBoxHtml(p, posicao){
