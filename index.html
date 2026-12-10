@@ -569,26 +569,42 @@
 
   /* Caixa de captação de leads dentro das matérias (nome, WhatsApp, e-mail,
      escolaridade) + atalhos de WhatsApp (Central de atendimento e Suporte ao Aluno). */
-  .lead-box{margin:0 0 32px;padding:22px;border-radius:16px;background:var(--paper-alt);border:1px solid var(--line);}
-  .lead-box-title{font-size:18px;font-weight:800;line-height:1.25;margin:0 0 6px;color:var(--ink);}
-  .lead-box-sub{margin:0 0 14px;font-size:14px;color:var(--ink-soft);}
-  .lead-box-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .lead-box{position:relative;overflow:hidden;margin:0 0 32px;padding:26px;border-radius:20px;background:linear-gradient(145deg,var(--paper-alt) 0%,var(--paper) 100%);border:1px solid var(--line-strong);box-shadow:0 18px 40px -22px rgba(29,79,163,.45);}
+  .lead-box::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#1D4FA3,#6C9BEA,#25D366);}
+  .lead-box::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(108,155,234,.22),transparent 70%);pointer-events:none;}
+  .lead-box-title{font-size:21px;font-weight:900;line-height:1.2;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em;}
+  .lead-box-title::before{content:"🔔 ";}
+  .lead-box-sub{margin:0 0 16px;font-size:14px;color:var(--ink-soft);}
+  .lead-box-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1;}
   .lead-box-form .full{grid-column:1 / -1;}
-  .lead-box-input{width:100%;font:inherit;font-size:14px;padding:11px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);}
-  .lead-box-input:focus{outline:none;border-color:var(--accent);}
+  .lead-box-input{width:100%;font:inherit;font-size:15px;padding:14px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+  .lead-box-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(108,155,234,.22);}
   .lead-box-consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft);line-height:1.4;}
-  .lead-box-consent input{margin-top:2px;flex:0 0 auto;}
-  .lead-box-btn{width:100%;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer;transition:opacity .15s;}
-  .lead-box-btn:hover{opacity:.92;}
-  .lead-box-btn:disabled{opacity:.6;cursor:default;}
+  .lead-box-consent input{margin-top:2px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent);}
+  .lead-box-btn{width:100%;font-weight:900;font-size:16px;padding:15px 18px;border-radius:12px;border:none;background:linear-gradient(135deg,#1D4FA3,#3B7BE0);color:#fff;cursor:pointer;box-shadow:0 10px 22px -8px rgba(29,79,163,.7);transition:transform .15s,box-shadow .15s;animation:scvpPulse 2.4s ease-in-out infinite;}
+  .lead-box-btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -8px rgba(29,79,163,.8);}
+  .lead-box-btn:disabled{opacity:.6;cursor:default;animation:none;}
+  @keyframes scvpPulse{0%,100%{box-shadow:0 10px 22px -8px rgba(29,79,163,.7),0 0 0 0 rgba(59,123,224,.55);}50%{box-shadow:0 10px 22px -8px rgba(29,79,163,.7),0 0 0 12px rgba(59,123,224,0);}}
+  @keyframes scvpPulseG{0%,100%{box-shadow:0 10px 22px -8px rgba(31,175,84,.75),0 0 0 0 rgba(37,211,102,.55);}50%{box-shadow:0 10px 22px -8px rgba(31,175,84,.75),0 0 0 12px rgba(37,211,102,0);}}
+  @keyframes scvpShine{0%{transform:translateX(-120%) skewX(-20deg);}60%,100%{transform:translateX(320%) skewX(-20deg);}}
+  .article-body a[href*="souquestoes.com.br"],.article-body a[href*="sndflw.com"]{position:relative;overflow:hidden;display:inline-flex !important;align-items:center;justify-content:center;gap:10px;max-width:100%;box-sizing:border-box;padding:17px 30px !important;border-radius:14px !important;font-size:17px !important;font-weight:900 !important;color:#fff !important;text-decoration:none !important;transition:transform .15s;}
+  .article-body a[href*="souquestoes.com.br"]{background:linear-gradient(135deg,#1D4FA3,#3B7BE0) !important;animation:scvpPulse 2.4s ease-in-out infinite;}
+  .article-body a[href*="sndflw.com"]{background:linear-gradient(135deg,#1FAF54,#25D366) !important;animation:scvpPulseG 2.4s ease-in-out infinite;}
+  .article-body a[href*="souquestoes.com.br"]::before{content:"📝";}
+  .article-body a[href*="sndflw.com"]::before{content:"💬";}
+  .article-body a[href*="souquestoes.com.br"]::after,.article-body a[href*="sndflw.com"]::after{content:"→";font-size:20px;transition:transform .15s;}
+  .article-body a[href*="souquestoes.com.br"]:hover,.article-body a[href*="sndflw.com"]:hover{transform:translateY(-3px) scale(1.02);}
+  .article-body a[href*="souquestoes.com.br"]:hover::after,.article-body a[href*="sndflw.com"]:hover::after{transform:translateX(5px);}
+  .article-body a[href*="souquestoes.com.br"] ,.article-body a[href*="sndflw.com"]{background-size:200% 100%;}
+  @media (prefers-reduced-motion:reduce){.lead-box-btn,.wa-btn,.article-body a[href*="souquestoes.com.br"],.article-body a[href*="sndflw.com"]{animation:none !important;}}
   .lead-box-hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0;}
   .lead-box-feedback{grid-column:1 / -1;font-size:13px;font-weight:700;}
   .lead-box-feedback.ok{color:var(--accent);}
   .lead-box-feedback.err{color:#C0392B;}
   .lead-box-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
   .lead-box-or::before,.lead-box-or::after{content:"";flex:1;height:1px;background:var(--line-strong);}
-  .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:10px;background:#1FAF54;color:#fff !important;font-weight:800;font-size:14.5px;text-decoration:none !important;}
-  .wa-btn:hover{opacity:.92;}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 16px;border-radius:12px;background:linear-gradient(135deg,#1FAF54,#25D366);color:#fff !important;font-weight:900;font-size:16px;text-decoration:none !important;box-shadow:0 10px 22px -8px rgba(31,175,84,.75);animation:scvpPulseG 2.4s ease-in-out infinite;transition:transform .15s;}
+  .wa-btn:hover{transform:translateY(-2px);}
   .lead-box-support{margin:12px 0 0;font-size:13px;color:var(--ink-soft);text-align:center;}
   .lead-box-support a{color:var(--accent);font-weight:700;}
   footer .contact-line{margin:6px 0 0;font-size:13px;}
@@ -2791,7 +2807,16 @@
           "Content-Type": "application/json",
           "Prefer": "return=minimal"
         },
-        body: JSON.stringify([{ post_id: id }])
+        body: JSON.stringify([(function(){
+          var a = getAttribution(), c = a.cur || {}, f = a.first || {}, vid = "";
+          try { vid = localStorage.getItem("scvp_vid"); if (!vid){ vid = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2,10); localStorage.setItem("scvp_vid", vid); } } catch (e){}
+          var ref = f.ref || document.referrer || "";
+          return { post_id: id, visitor_id: vid || null,
+            utm_source: c.utm_source || f.utm_source || null, utm_medium: c.utm_medium || f.utm_medium || null,
+            utm_campaign: c.utm_campaign || f.utm_campaign || null, utm_content: c.utm_content || null,
+            referrer: ref ? ref.slice(0,300) : null,
+            device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop" };
+        })()])
       }).catch(function(){ /* silencioso — não bloqueia a leitura da matéria */ });
     } catch (e){ /* silencioso */ }
   }
@@ -3124,8 +3149,8 @@
         '<input class="lead-box-input full" name="nome" type="text" placeholder="Seu nome" autocomplete="name" maxlength="120" required>' +
         '<input class="lead-box-input" name="whatsapp" type="tel" inputmode="tel" placeholder="WhatsApp com DDD" autocomplete="tel" maxlength="20" required>' +
         '<input class="lead-box-input" name="email" type="email" placeholder="E-mail (opcional)" autocomplete="email" maxlength="160">' +
-        '<select class="lead-box-input full" name="escolaridade">' +
-          '<option value="">Escolaridade (opcional)</option>' +
+        '<select class="lead-box-input full" name="escolaridade" required>' +
+          '<option value="">Escolaridade (obrigatório)</option>' +
           '<option>Ensino fundamental</option><option>Ensino médio</option><option>Ensino superior</option><option>Pós-graduação</option>' +
         '</select>' +
         '<input class="lead-box-hp" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -3154,6 +3179,7 @@
     if (nome.length < 2){ showFb("Informe seu nome.", false); return; }
     if (digits.length < 10 || digits.length > 13){ showFb("Confere o WhatsApp: precisa do DDD e do número completo.", false); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showFb("Confere o e-mail digitado.", false); return; }
+    if (!form.escolaridade.value){ showFb("Selecione sua escolaridade.", false); return; }
     if (!form.consent.checked){ showFb("Marque a caixa de consentimento para continuar.", false); return; }
     btn.disabled = true; btn.textContent = "Enviando…";
     const a = getAttribution();
