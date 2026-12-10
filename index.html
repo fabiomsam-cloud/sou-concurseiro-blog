@@ -204,7 +204,7 @@
   .hero-nav.next{animation:heroNavNudge 2.6s ease-in-out infinite;}
   .hero-nav.next:hover{animation-play-state:paused;}
   @media (prefers-reduced-motion:reduce){ .hero-nav.next{animation:none;} }
-  @media (max-width:640px){ .hero-nav{display:none;} .hero-img{aspect-ratio:16/9;} }
+  @media (max-width:640px){ .hero-nav{width:34px;height:34px;font-size:16px;opacity:.92;} .hero-nav.prev{left:8px;} .hero-nav.next{right:8px;} .hero-img{aspect-ratio:16/9;} }
   .hero-dots{display:flex;gap:6px;justify-content:center;padding:16px 0 12px;}
   /* O ponto visível continua exatamente do mesmo tamanho discreto de
      antes (7px/20px) — a área de toque é ampliada só "por baixo", via um
@@ -509,6 +509,17 @@
   :root[data-theme="dark"] .article-body table td{background:transparent !important;color:var(--ink) !important;border-color:var(--line) !important;}
   :root[data-theme="dark"] .article-body table tr{background:transparent !important;}
   :root[data-theme="dark"] .article-body table span{color:inherit !important;}
+  /* Mesmas regras acima, mas para quem usa o tema escuro do celular/PC (prefers-color-scheme)
+     sem ter clicado no botão do site — nesse caso NÃO existe data-theme="dark", então as
+     regras acima não valiam e o texto claro das tabelas ficava sobre linhas claras. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .article-body [style*="color"]:not([style*="background"]){color:var(--ink) !important;}
+    :root:not([data-theme="light"]) .article-body [style*="background"]:not([style*="color"]){background:var(--paper-alt) !important;}
+    :root:not([data-theme="light"]) .article-body table th{background:var(--paper-alt) !important;color:var(--ink) !important;border-color:var(--line) !important;}
+    :root:not([data-theme="light"]) .article-body table td{background:transparent !important;color:var(--ink) !important;border-color:var(--line) !important;}
+    :root:not([data-theme="light"]) .article-body table tr{background:transparent !important;}
+    :root:not([data-theme="light"]) .article-body table span{color:inherit !important;}
+  }
   .related{margin-top:34px;padding-top:22px;border-top:2px solid var(--line-strong);}
   .related h3{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:0 0 4px;}
   .related ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
@@ -1538,7 +1549,7 @@
         // Só decide a direção depois de um mínimo de movimento — um
         // toque quase parado não deve "travar" o gesto num eixo ainda.
         if (Math.abs(dx) > 10 || Math.abs(dy) > 10){
-          touchAxis = Math.abs(dy) > Math.abs(dx) * 1.2 ? "y" : "x";
+          touchAxis = Math.abs(dy) > Math.abs(dx) * 2.2 ? "y" : "x";
           if (touchAxis === "x") track.classList.add("dragging");
         }
       }
