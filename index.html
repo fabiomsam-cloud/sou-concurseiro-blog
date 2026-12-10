@@ -2171,9 +2171,15 @@
   function enhanceFaq(){
     const body = document.querySelector(".article-body");
     if (!body) return;
-    const h2 = Array.prototype.find.call(body.querySelectorAll("h2"), function(h){ return /^\s*perguntas frequentes/i.test(h.textContent); });
-    if (!h2) return;
-    const head = h2.parentElement === body ? null : null;
+    const found = Array.prototype.filter.call(body.querySelectorAll("h2"), function(h){ return /^\s*(perguntas frequentes|tamb[eé]m nessa cobertura)/i.test(h.textContent); });
+    found.forEach(function(h2){ buildAccordion(h2); });
+    if (found.some(function(h){ return /tamb[eé]m nessa/i.test(h.textContent) || h.closest(".faq-head"); })){
+      const hasCob = found.some(function(h){ return /tamb[eé]m nessa/i.test(h.textContent); });
+      if (hasCob){ const rel = document.querySelector(".related"); if (rel) rel.remove(); }
+    }
+  }
+  function buildAccordion(h2){
+    const isCob = /tamb[eé]m nessa/i.test(h2.textContent);
     const items = [];
     let node = h2.nextElementSibling, cur = null;
     while (node){
@@ -2186,21 +2192,24 @@
     if (!items.length) return;
     const wrapHead = document.createElement("div");
     wrapHead.className = "faq-head";
-    wrapHead.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><path d="M12 17h.01"/></svg>';
+    wrapHead.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (isCob
+      ? '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>'
+      : '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><path d="M12 17h.01"/>') + '</svg>';
     h2.parentNode.insertBefore(wrapHead, h2);
     wrapHead.appendChild(h2);
     const sub = document.createElement("p");
     sub.className = "faq-sub";
-    sub.textContent = "Tire suas dúvidas sobre este concurso";
+    sub.textContent = isCob ? "Os principais pontos desta cobertura" : "Tire suas dúvidas sobre este concurso";
     wrapHead.after(sub);
     const list = document.createElement("div");
     list.className = "faq-list";
     sub.after(list);
+    const grp = isCob ? "cob" : "faq";
     items.forEach(function(it, i){
       const d = document.createElement("details");
       d.className = "faq-item";
-      d.setAttribute("name", "faq");
-      if (i === 0) d.open = true;
+      d.setAttribute("name", grp);
+      if (i === 0 && !isCob) d.open = true;
       const sm = document.createElement("summary");
       const sp = document.createElement("span");
       sp.innerHTML = it.q.innerHTML;
