@@ -229,6 +229,11 @@
   .l-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);}
   .l-chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);}
   .l-chip.r i{background:var(--amber);}
+  button.l-chip{font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s;}
+  button.l-chip:hover{border-color:var(--ok);color:var(--ink);transform:translateY(-1px);}
+  button.l-chip.r:hover{border-color:var(--amber);}
+  button.l-chip.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);}
+  button.l-chip.r.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);}
   .l-new{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#1D4FA3,#3B7BE0);color:#fff;font:800 14px "Inter",system-ui,sans-serif;box-shadow:0 12px 22px -12px rgba(29,79,163,.9);transition:transform .15s;}
   .l-new:hover{transform:translateY(-2px);}
   .l-new svg{width:18px;height:18px;}
@@ -530,8 +535,8 @@
       posts = posts.filter(p => (p.titulo+" "+p.id+" "+p.categoria+" "+(p.concurso||"")).toLowerCase().includes(q));
     }
     let html = '<div class="l-tb"><div><h1>Matérias</h1><div class="l-chips">' +
-        '<span class="l-chip"><i></i>' + nPub + (nPub === 1 ? ' publicada' : ' publicadas') + '</span>' +
-        '<span class="l-chip r"><i></i>' + nRasc + (nRasc === 1 ? ' rascunho' : ' rascunhos') + '</span></div></div>' +
+        '<button type="button" class="l-chip' + (listStatus === "publicado" ? ' on' : '') + '" data-chip="publicado" title="Ver só as publicadas"><i></i>' + nPub + (nPub === 1 ? ' publicada' : ' publicadas') + '</button>' +
+        '<button type="button" class="l-chip r' + (listStatus === "rascunho" ? ' on' : '') + '" data-chip="rascunho" title="Ver só os rascunhos"><i></i>' + nRasc + (nRasc === 1 ? ' rascunho' : ' rascunhos') + '</button></div></div>' +
       '<button class="l-new" id="btn-new" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova matéria</button></div>' +
       '<div class="l-filters"><div class="l-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="list-search" placeholder="Buscar por título, id, categoria..." value="'+esc(listQuery)+'"></div>' +
       '<div class="l-seg" id="list-seg">' +
@@ -572,6 +577,9 @@
     $("#main-app").innerHTML = html;
 
     $("#btn-new").addEventListener("click", () => { editingId = "__new__"; render(); });
+    document.querySelectorAll(".l-chip[data-chip]").forEach(b => {
+      b.addEventListener("click", () => { listStatus = (listStatus === b.dataset.chip) ? "" : b.dataset.chip; renderList(); });
+    });
     document.querySelectorAll("#list-seg button").forEach(b => {
       b.addEventListener("click", () => { listStatus = b.dataset.st; renderList(); });
     });
