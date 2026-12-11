@@ -871,6 +871,10 @@
 
   // ======================================================== PAINEL (novo)
   let painelDias = 7;
+  // período personalizado (datas no fuso de quem está usando)
+  const pnIso = function(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+  let painelDe = pnIso(new Date(Date.now()-29*86400000)), painelAte = pnIso(new Date());
+  const pnBr = function(iso){ const p = iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; };
   const PAINEL_CSS = '<style>' +
     '.pn-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}' +
     '.pn-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer}' +
@@ -891,17 +895,34 @@
     '.pn-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}.pn-tbl td:first-child{font-weight:600;max-width:340px}.pn-tbl td small{display:block;color:var(--ink-soft);font-weight:500}' +
     '.pn-tw{overflow-x:auto}.pn-empty{color:var(--ink-soft);font-size:13px;padding:8px 0}' +
     '.pn-chart{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:150px;border-bottom:1px solid var(--line);padding-top:18px}.pn-col{flex:1;max-width:56px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pn-col b{font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:3px}.pn-col i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px;opacity:.9}.pn-col.zero i{background:var(--line);opacity:1}.pn-col.hoje i{opacity:1}.pn-xl{display:flex;justify-content:center;gap:6px;margin-top:6px}.pn-xl span{flex:1;max-width:56px;text-align:center;font-size:11px;color:var(--ink-soft)}' +
+    '.pn-range{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:-6px 0 18px}.pn-range label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--ink-soft)}' +
+    '.pn-range input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);color:var(--ink);font:inherit;color-scheme:light dark}.pn-rmsg{font-size:12px;color:var(--danger);align-self:center}' +
     '.pn-chart-l{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:4px}' +
     '</style>';
 
   function renderPainel(){
     let html = PAINEL_CSS + '<div class="toolbar"><h1>Painel do blog</h1></div>';
+    const cus = painelDias === "custom";
     html += '<div class="pn-chips">' + [[1,"Hoje"],[7,"7 dias"],[30,"30 dias"],[90,"90 dias"]].map(function(x){
       return '<button type="button" class="pn-chip'+(painelDias===x[0]?" active":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';
-    }).join("") + '</div><div id="pn-body"><div class="pn-empty">Carregando…</div></div>';
+    }).join("") +
+      '<button type="button" class="pn-chip'+(cus?" active":"")+'" data-d="custom">📅 '+(cus ? pnBr(painelDe).slice(0,5)+' a '+pnBr(painelAte).slice(0,5) : 'Personalizado')+'</button>' +
+      '</div>' +
+      (cus ? '<form class="pn-range" id="pn-range"><label>De<input type="date" id="pn-de" value="'+painelDe+'" max="'+pnIso(new Date())+'" required></label>' +
+        '<label>Até<input type="date" id="pn-ate" value="'+painelAte+'" max="'+pnIso(new Date())+'" required></label>' +
+        '<button type="submit" class="pn-chip active">Aplicar</button><span class="pn-rmsg" id="pn-rmsg"></span></form>' : '') +
+      '<div id="pn-body"><div class="pn-empty">Carregando…</div></div>';
     $("#main-app").innerHTML = html;
-    document.querySelectorAll(".pn-chip").forEach(function(b){
-      b.addEventListener("click", function(){ painelDias = +b.dataset.d; renderPainel(); });
+    document.querySelectorAll(".pn-chip[data-d]").forEach(function(b){
+      b.addEventListener("click", function(){ painelDias = b.dataset.d === "custom" ? "custom" : +b.dataset.d; renderPainel(); });
+    });
+    const fr = $("#pn-range");
+    if (fr) fr.addEventListener("submit", function(e){
+      e.preventDefault();
+      const de = $("#pn-de").value, ate = $("#pn-ate").value;
+      if (!de || !ate) return;
+      if (de > ate){ $("#pn-rmsg").textContent = "A data inicial precisa ser antes da final."; return; }
+      painelDe = de; painelAte = ate; renderPainel();
     });
     loadPainel();
   }
@@ -910,17 +931,21 @@
     const box = $("#pn-body");
     try {
       const now = new Date();
-      let since;
-      if (painelDias === 1){ since = new Date(now); since.setHours(0,0,0,0); }
+      let since, until = new Date(now.getTime() + 60000);
+      if (painelDias === "custom"){
+        since = new Date(painelDe+"T00:00:00");                 // começo do dia inicial
+        until = new Date(painelAte+"T00:00:00"); until.setDate(until.getDate()+1);  // até o fim do dia final
+        if (until > now) until = new Date(now.getTime() + 60000);
+      }
+      else if (painelDias === 1){ since = new Date(now); since.setHours(0,0,0,0); }
       else { since = new Date(now.getTime() - painelDias*86400000); }
-      const until = new Date(now.getTime() + 60000);
       const res = await authFetch("/rest/v1/rpc/admin_painel", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ since: since.toISOString(), until: until.toISOString() })
       });
       if (!res.ok) throw new Error("Não foi possível carregar o painel (" + res.status + ").");
       const d = await res.json();
-      if (painelDias < 7){
+      if (painelDias !== "custom" && painelDias < 7){
         try {
           const r2 = await authFetch("/rest/v1/rpc/admin_painel", { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ since: new Date(now.getTime() - 6*86400000).toISOString(), until: until.toISOString() }) });
@@ -980,7 +1005,7 @@
     const lbl = function(x){ const p = x.dia.split("-"); return p[2] + "/" + p[1]; };
     const hojeIso = new Date().toISOString().slice(0,10);
     const many = dias.length > 16;
-    h += '<div class="pn-card"><h3>Leituras por dia</h3><p class="sub">'+(painelDias<=7 ? "Últimos 7 dias." : "Cada barra é um dia.")+'</p>';
+    h += '<div class="pn-card"><h3>Leituras por dia</h3><p class="sub">'+(painelDias==="custom" ? "De "+pnBr(painelDe)+" a "+pnBr(painelAte)+". Cada barra é um dia." : painelDias<=7 ? "Últimos 7 dias." : "Cada barra é um dia.")+'</p>';
     if (!dias.length) h += '<div class="pn-empty">Sem dados.</div>';
     else {
       h += '<div class="pn-chart">' + dias.map(function(x){
