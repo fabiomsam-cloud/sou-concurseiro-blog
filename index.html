@@ -2368,11 +2368,11 @@
       if (p.closest(".close-card, .mid-cta, .lead-box, .lead-capture, .product-cta, table, ul, ol, .faq-list, .article-fontes")) return;
       const st = (p.getAttribute("style") || "");
       if (/text-align:\s*center/i.test(st) || /font-size:\s*1[0-4]px/i.test(st)) return;
-      if (p.querySelector("a[style*='display'], img, br")) return;
+      if (p.querySelector("a[style*='display'], img")) return;
       const text = p.textContent;
       if (text.length < MINLEN) return;
       const br = sentenceBreaks(text);
-      if (br.length < 2) return;
+      if (br.length < 1) return;
       // agrupa frases: no máximo MAXSENT por bloco e ~MAXCH caracteres
       const cuts = [];
       let start = 0, count = 1;
