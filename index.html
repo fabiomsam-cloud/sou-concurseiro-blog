@@ -685,16 +685,23 @@
   .side-mais-lidas .side-item{padding:13px 6px;}
   .side-mais-lidas .side-rank{width:26px;height:26px;font-size:13px;}
   @media (prefers-reduced-motion:reduce){ .ml-live i{animation:none;} }
-  .ml-toast{position:fixed;left:16px;bottom:16px;z-index:60;max-width:370px;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+  .ml-toast{position:fixed;left:18px;bottom:18px;z-index:60;width:min(380px,calc(100vw - 36px));display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#16295a 0%,#1D4FA3 100%);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 12px 17px 14px;box-shadow:0 20px 44px -16px rgba(10,30,80,.65),0 2px 0 rgba(255,255,255,.06) inset;cursor:pointer;overflow:hidden;opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.9,.3,1.2);}
   .ml-toast.on{opacity:1;transform:none;pointer-events:auto;}
-  .ml-toast .mt-ic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;}
-  .ml-toast .mt-ic svg{width:19px;height:19px;color:#fff;}
-  .ml-toast .mt-tx{flex:1;min-width:0;font-size:12.5px;line-height:1.35;}
-  .ml-toast .mt-tx b{display:block;font-weight:800;font-size:12px;opacity:.85;margin-bottom:2px;}
-  .ml-toast .mt-tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:13.5px;}
-  .ml-toast .mt-x{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:inherit;opacity:.7;font-size:18px;line-height:1;cursor:pointer;}
-  .ml-toast .mt-x:hover{opacity:1;background:rgba(255,255,255,.12);}
-  @media (max-width:640px){ .ml-toast{left:12px;right:68px;bottom:14px;max-width:none;} }
+  .ml-toast .mt-ic{flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#FFC766,#F08A24);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -4px rgba(240,138,36,.6);}
+  .ml-toast .mt-ic svg{width:22px;height:22px;color:#fff;}
+  .ml-toast .mt-tx{flex:1;min-width:0;line-height:1.3;}
+  .ml-toast .mt-tx b{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#FFD38A;margin-bottom:4px;}
+  .ml-toast .mt-tx b::before{content:"";width:7px;height:7px;border-radius:50%;background:#FFB84D;box-shadow:0 0 0 0 rgba(255,184,77,.7);animation:mtPulse 1.6s infinite;}
+  @keyframes mtPulse{70%{box-shadow:0 0 0 7px rgba(255,184,77,0);}100%{box-shadow:0 0 0 0 rgba(255,184,77,0);}}
+  .ml-toast .mt-tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:14px;color:#fff;}
+  .ml-toast .mt-go{display:block;margin-top:5px;font-size:12px;font-weight:700;color:rgba(255,255,255,.78);}
+  .ml-toast:hover .mt-go{color:#fff;}
+  .ml-toast .mt-x{flex:0 0 auto;align-self:flex-start;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;opacity:.8;font-size:16px;line-height:1;cursor:pointer;}
+  .ml-toast .mt-x:hover{opacity:1;background:rgba(255,255,255,.22);}
+  .ml-toast .mt-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#FFC766,#F08A24);transform-origin:left;transform:scaleX(1);}
+  .ml-toast.on .mt-bar{animation:mtBar 6s linear forwards;}
+  @keyframes mtBar{to{transform:scaleX(0);}}
+  @media (max-width:640px){ .ml-toast{left:12px;right:68px;bottom:14px;width:auto;} }
   @media (prefers-reduced-motion:reduce){ .ml-toast{transition:opacity .01s linear;transform:none;} .grid .card:hover{transform:none;} }
   .card{align-items:stretch;}
   .seal-wrap{position:relative;flex:0 0 auto;width:112px;height:112px;}
@@ -3187,17 +3194,20 @@
     try { startMaisLidasToasts(); } catch (e){}
   }
 
-  // Avisos "mais lidas": as 5 matérias mais lidas do dia (se o dia ainda não
-  // tem leituras, usa a semana), uma por vez, com intervalo entre elas.
-  // Clicáveis (vão pra matéria) e dispensáveis (X para de mostrar na visita).
+  // Avisos "em destaque hoje": os 5 concursos da manchete (carrossel), um por
+  // vez e bem espaçados (1º aos 15s, cada aviso fica 6s, 90s de pausa entre
+  // eles). Mostra as leituras do dia quando existem. Clicáveis e dispensáveis
+  // (X para de mostrar na visita). Retoma de onde parou se a página recarregar.
   function startMaisLidasToasts(){
     if (window.__mlToastStarted) return;
     try { if (sessionStorage.getItem("scvp_toast_off")) return; } catch (e){}
-    const hoje = maisLidasCache.hoje || [];
-    const usaHoje = hoje.length > 0;
-    const quando = usaHoje ? "hoje" : "esta semana";
-    const items = (usaHoje ? hoje : (maisLidasCache.semana || [])).filter(r => POSTS.some(p => p.id === r.post_id)).slice(0, 5);
+    const sortedAll = POSTS.slice().sort((a,b) => (b.data_publicacao > a.data_publicacao ? 1 : -1));
+    const man = sortedAll.filter(p => p.classificacao === "manchete")
+      .sort((a,b) => (a.ordem_destaque ?? 999) - (b.ordem_destaque ?? 999)).slice(0, 5);
+    const items = (man.length ? man : sortedAll.slice(0, 5));
     if (!items.length) return;
+    const views = {};
+    ((maisLidasCache.hoje) || []).forEach(r => { views[r.post_id] = r.views; });
     window.__mlToastStarted = true;
     const el = document.createElement("div");
     el.className = "ml-toast";
@@ -3205,30 +3215,32 @@
     el.setAttribute("aria-live", "polite");
     document.body.appendChild(el);
     let i = 0, off = false, timer = null;
+    try { i = Math.min(parseInt(sessionStorage.getItem("scvp_toast_i") || "0", 10) || 0, items.length); } catch (e){}
     const flame = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-1 4-1 6.5C11 11 12 12 13 12c1.2 0 2-1 2-2.4 2 1.4 3 3.4 3 5.4a6 6 0 0 1-12 0c0-3 2-5 3-6.5C10 7 11 5 12 3z"/></svg>';
     function currentId(){ const m = location.hash.match(/#\/materia\/([^?&\/]+)/); return m ? m[1] : null; }
     function stop(){ off = true; clearTimeout(timer); el.classList.remove("on"); try { sessionStorage.setItem("scvp_toast_off", "1"); } catch (e){} }
-    function hide(next){ el.classList.remove("on"); if (next && !off) timer = setTimeout(show, 12000); }
+    function hide(next){ el.classList.remove("on"); if (next && !off) timer = setTimeout(show, 90000); }
     function show(){
       if (off) return;
       if (document.hidden){ timer = setTimeout(show, 3000); return; }
       if (i >= items.length) return;
-      const r = items[i++];
-      const p = POSTS.find(x => x.id === r.post_id);
+      const p = items[i++];
+      try { sessionStorage.setItem("scvp_toast_i", String(i)); } catch (e){}
       if (!p || currentId() === p.id){ show(); return; }
+      const v = views[p.id];
       el.dataset.id = p.id;
-      el.innerHTML = '<span class="mt-ic">'+flame+'</span><div class="mt-tx"><b></b><span class="mt-tt"></span></div><button class="mt-x" type="button" aria-label="Fechar avisos">×</button>';
-      el.querySelector("b").textContent = r.views + (r.views === 1 ? " leitura " : " leituras ") + quando;
+      el.innerHTML = '<span class="mt-ic">'+flame+'</span><div class="mt-tx"><b></b><span class="mt-tt"></span><span class="mt-go">Ler agora →</span></div><button class="mt-x" type="button" aria-label="Fechar avisos">×</button><i class="mt-bar"></i>';
+      el.querySelector("b").textContent = v ? (v + (v === 1 ? " leitura hoje" : " leituras hoje")) : "Em destaque hoje";
       el.querySelector(".mt-tt").textContent = p.titulo;
       el.classList.add("on");
-      timer = setTimeout(function(){ hide(true); }, 7000);
+      timer = setTimeout(function(){ hide(true); }, 6000);
     }
     el.addEventListener("click", function(e){
       if (e.target.closest(".mt-x")){ stop(); return; }
       const id = el.dataset.id;
       if (id){ clearTimeout(timer); hide(true); location.hash = "#/materia/" + id; }
     });
-    timer = setTimeout(show, 8000);
+    timer = setTimeout(show, 15000);
   }
 
   // Carrega a identidade visual (logo) cadastrada no painel admin, se houver.
