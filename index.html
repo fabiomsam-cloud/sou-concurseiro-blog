@@ -658,16 +658,14 @@
   .side-mais-lidas h4{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;color:var(--ink);margin:0 0 2px;}
   .side-mais-lidas h4 svg{width:18px;height:18px;color:var(--amber);flex:0 0 auto;}
   .ml-sub{margin:0 0 12px;font-size:12.5px;color:var(--ink-soft);}
-  .side-item{padding:12px 10px;margin:0 0 4px;border:1px solid transparent;border-bottom:1px solid var(--line);border-radius:12px;transition:background .15s,border-color .15s;}
+  .side-item{padding:12px 6px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;align-items:center;transition:background .15s;}
+  .side-item:last-child{border-bottom:0;}
   .side-item:hover{background:var(--paper-alt);}
-  .side-item.top{background:var(--amber-soft);border:1px solid rgba(184,121,26,.35);margin-bottom:10px;padding:14px 12px;}
-  .side-item.top .side-rank{background:var(--amber);color:#fff;}
-  .side-item.top .side-item-title{font-size:14.5px;}
-  .side-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--amber);margin:0 0 6px;letter-spacing:.02em;}
-  .side-item-meta{display:flex;align-items:center;gap:5px;}
+  .side-rank{background:var(--paper-alt);color:var(--ink);border:1px solid var(--line-strong);font-weight:800;}
+  .side-item:hover .side-rank{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .side-item-title{font-size:13.5px;font-weight:700;line-height:1.35;margin:0 0 5px;}
+  .side-item-meta{display:flex;align-items:center;gap:5px;color:var(--ink-soft);font-weight:600;}
   .side-item-meta svg{width:13px;height:13px;flex:0 0 auto;}
-  .side-bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden;}
-  .side-bar span{display:block;height:100%;border-radius:2px;background:var(--amber);}
   .ml-toast{position:fixed;left:16px;bottom:16px;z-index:60;max-width:370px;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
   .ml-toast.on{opacity:1;transform:none;pointer-events:auto;}
   .ml-toast .mt-ic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;}
@@ -1263,9 +1261,21 @@
     "Ambiental": '<path d="M5 21c0-9.4 6.3-16 16-16 0 9.4-6.3 16-16 16z"/><path d="M5 21c2.7-4.3 6.3-7.6 11-9.8"/>',
     "Bancário": '<path d="M3 10l9-6 9 6"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="4" y1="20" x2="20" y2="20"/><line x1="6" y1="10" x2="6" y2="20"/><line x1="10" y1="10" x2="10" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><line x1="18" y1="10" x2="18" y2="20"/>',
     "Tribunais": '<rect x="3" y="3" width="6" height="10" rx="1.2" transform="rotate(-45 6 8)"/><line x1="13" y1="13" x2="20" y2="20"/><line x1="3" y1="21" x2="13" y2="21"/>',
-    "Assistência Social": '<path d="M12 20s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9z"/>'
+    "Assistência Social": '<path d="M12 20s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9z"/>',
+    "Administrativo": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    "Bancos": '<path d="M3 10l9-6 9 6"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="4" y1="20" x2="20" y2="20"/><line x1="6" y1="10" x2="6" y2="20"/><line x1="10" y1="10" x2="10" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><line x1="18" y1="10" x2="18" y2="20"/>',
+    "Turismo": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "Tribunais de Contas": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+    "Fiscal Municipal": '<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/>',
+    "Regulação": '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+    "Militar": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+    "Conselho de Classe": '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M21 20c0-2.5-1.5-4.6-4-5.5"/>',
+    "Educação Superior": '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3z"/><path d="M21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
+    "Controle": '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l2 2 3.5-4"/>',
+    "Estatais": '<path d="M3 21V11l6 4v-4l6 4V5h4v16z"/>',
+    "Administração": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'
   };
-  const CAT_ICON_DEFAULT = '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/>';
+  const CAT_ICON_DEFAULT = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>';
   function catIconHtml(cat){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (CAT_ICON[cat] || CAT_ICON_DEFAULT) + '</svg>';
   }
@@ -2014,7 +2024,7 @@
     // extra, mas não é a única forma (isso já se mostrou pouco óbvio,
     // principalmente no celular).
     const catCountsHome = {};
-    POSTS.forEach(p => { catCountsHome[p.categoria] = (catCountsHome[p.categoria]||0) + 1; });
+    POSTS.forEach(p => { if (p.categoria === "Dicas de Estudo") return; catCountsHome[p.categoria] = (catCountsHome[p.categoria]||0) + 1; });
     const catsSortedHome = Object.keys(catCountsHome).sort((a,b) => catCountsHome[b]-catCountsHome[a]);
     if (catsSortedHome.length){
       html += '<div class="wrap carreira-section">';
@@ -2192,7 +2202,7 @@
     // Editorias: navegação por carreira com ícones, separada da lista de
     // destaques abaixo (referência: sidebar "Editorias" do Gran Cursos).
     const catCountsSide = {};
-    sortedPosts.forEach(p => { catCountsSide[p.categoria] = (catCountsSide[p.categoria]||0) + 1; });
+    sortedPosts.forEach(p => { if (p.categoria === "Dicas de Estudo") return; catCountsSide[p.categoria] = (catCountsSide[p.categoria]||0) + 1; });
     const catsSortedSide = Object.keys(catCountsSide).sort((a,b) => catCountsSide[b]-catCountsSide[a]);
     html += '<div class="side-editorias"><h4>Editorias</h4>';
     catsSortedSide.forEach(c => {
@@ -3130,14 +3140,11 @@
     let html = "";
     valid.forEach((r, i) => {
       const p = POSTS.find(x => x.id === r.post_id);
-      const pct = Math.max(6, Math.round(r.views / (max || 1) * 100));
-      html += '<div class="side-item'+(i===0?' top':'')+'" data-id="'+p.id+'" tabindex="0">' +
+      html += '<div class="side-item" data-id="'+p.id+'" tabindex="0">' +
         '<span class="side-rank mono">'+(i+1)+'</span>' +
         '<div class="side-item-body">' +
-          (i===0 ? '<div class="side-badge">Mais lida '+(maisLidasTab==="hoje"?'de hoje':'da semana')+'</div>' : '') +
           '<div class="side-item-title">'+p.titulo+'</div>' +
           '<div class="side-item-meta mono">'+eye+r.views+(r.views===1?' leitura':' leituras')+'</div>' +
-          '<div class="side-bar"><span style="width:'+pct+'%"></span></div>' +
         '</div>' +
       '</div>';
     });
