@@ -2331,6 +2331,85 @@
   }
 
 
+  // Quebra parágrafos longos em blocos curtos (até 2 frases, ~300 caracteres)
+  // para facilitar a leitura. Divide só em fim de frase e preserva links,
+  // negritos e demais marcações. Não mexe em botões, legendas centralizadas,
+  // listas, tabelas nem textos curtos.
+  function splitLongParagraphs(root){
+    const body = root || document.querySelector(".article-body");
+    if (!body) return;
+    const ABREV = /(?:^|[\s(])(?:n[º°o]|art|arts|dr|dra|sr|sra|prof|profa|des|min|av|ex|etc|pág|p|cap|inc|al|lc|lei|ltda|s\.a|v|vs|obs|c\/c|cf|aprox|tel|fl|fls)$/i;
+    const MAXCH = 300, MAXSENT = 2, MINLEN = 260;
+    function sentenceBreaks(text){
+      const out = [];
+      const re = /([.!?…]+["”')\]]*)(\s+)(?=["“(\[]?[A-ZÀ-ÚÇ0-9])/g;
+      let m;
+      while ((m = re.exec(text))){
+        const endIdx = m.index + m[1].length;
+        const before = text.slice(0, m.index + 1);
+        if (m[1] === "." && ABREV.test(before.slice(0, -1))) continue;
+        if (/\b[A-ZÀ-Ú]\.$/.test(before)) continue;
+        out.push({ end: endIdx, next: m.index + m[0].length });
+      }
+      return out;
+    }
+    function locate(p, offset){
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let n, acc = 0;
+      while ((n = w.nextNode())){
+        const len = n.nodeValue.length;
+        if (offset <= acc + len) return { node: n, off: offset - acc };
+        acc += len;
+      }
+      return null;
+    }
+    const paras = Array.prototype.slice.call(body.querySelectorAll("p"));
+    paras.forEach(function(p){
+      if (p.closest(".close-card, .mid-cta, .lead-box, .lead-capture, .product-cta, table, ul, ol, .faq-list, .article-fontes")) return;
+      const st = (p.getAttribute("style") || "");
+      if (/text-align:\s*center/i.test(st) || /font-size:\s*1[0-4]px/i.test(st)) return;
+      if (p.querySelector("a[style*='display'], img, br")) return;
+      const text = p.textContent;
+      if (text.length < MINLEN) return;
+      const br = sentenceBreaks(text);
+      if (br.length < 2) return;
+      // agrupa frases: no máximo MAXSENT por bloco e ~MAXCH caracteres
+      const cuts = [];
+      let start = 0, count = 1;
+      const ends = br.map(function(b){ return b.end; }).concat([text.length]);
+      let curStart = 0;
+      for (let i = 0; i < br.length; i++){
+        const segLen = br[i].end - curStart;
+        const nextLen = (i + 1 < br.length ? br[i + 1].end : text.length) - curStart;
+        if (count >= MAXSENT || nextLen > MAXCH){
+          cuts.push(br[i]);
+          curStart = br[i].next;
+          count = 1;
+        } else {
+          count++;
+        }
+      }
+      // evita sobra minúscula no fim
+      while (cuts.length && (text.length - cuts[cuts.length - 1].next) < 60) cuts.pop();
+      if (!cuts.length) return;
+      for (let k = cuts.length - 1; k >= 0; k--){
+        const s = locate(p, cuts[k].next), e = locate(p, cuts[k].end);
+        if (!s || !e) continue;
+        const r = document.createRange();
+        r.setStart(s.node, s.off);
+        r.setEndAfter(p.lastChild);
+        const frag = r.extractContents();
+        const np = p.cloneNode(false);
+        np.removeAttribute("id");
+        np.appendChild(frag);
+        p.after(np);
+        const tail = p.lastChild;
+        if (tail && tail.nodeType === 3) tail.nodeValue = tail.nodeValue.replace(/\s+$/, "");
+        if (np.firstChild && np.firstChild.nodeType === 3) np.firstChild.nodeValue = np.firstChild.nodeValue.replace(/^\s+/, "");
+      }
+    });
+  }
+
   function enhanceFaq(){
     const body = document.querySelector(".article-body");
     if (!body) return;
@@ -2625,6 +2704,7 @@
 
     html += '</div>';
     app.innerHTML = html;
+    try { splitLongParagraphs(); } catch (e){}
     try { enhanceFaq(); } catch (e){}
     // Tabelas dentro do corpo do post vêm de HTML colado por fora e podem ter
     // mais colunas do que cabem numa tela de celular. Em vez de deixar a
@@ -3150,6 +3230,7 @@
   // por chave anônima. Sem dado nenhum ainda, a seção mostra um aviso
   // honesto em vez de inventar número de leitura.
   function trackPostView(id){
+    if (isInterno()) return;
     try {
       fetch(SUPABASE_URL + "/rest/v1/post_views", {
         method: "POST",
@@ -3182,6 +3263,7 @@
   // (post_id vazio). Usado pela aba "Métricas comerciais" do admin, pra
   // rankear quais matérias/mentorias geram mais interesse comercial.
   function trackProductClick(postId, mentoriaNome, posicao){
+    if (isInterno()) return;
     try {
       fetch(SUPABASE_URL + "/rest/v1/product_clicks", {
         method: "POST",
@@ -3552,6 +3634,14 @@
       sessionStorage.setItem("scvp_sess", JSON.stringify(o));
     } catch (e){}
   }
+  // Acesso interno (equipe): não conta nas métricas. Liga com ?interno=1 na URL
+  // (uma vez por aparelho) ou automaticamente após entrar no admin; desliga com ?interno=0.
+  try {
+    const qi = new URLSearchParams(location.search).get("interno");
+    if (qi === "1") localStorage.setItem("scvp_interno", "1");
+    if (qi === "0") localStorage.removeItem("scvp_interno");
+  } catch (e){}
+  function isInterno(){ try { return localStorage.getItem("scvp_interno") === "1"; } catch (e){ return false; } }
   captureSession();
   captureAttribution();
 
