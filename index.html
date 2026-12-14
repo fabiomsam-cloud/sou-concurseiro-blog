@@ -2064,7 +2064,20 @@
     // toda matéria nova "some" da grade até ser empurrada pra fora do
     // carrossel por posts mais novos ainda.
     const heroIds = new Set(manchetePosts.length ? heroSlides.map(p => p.id) : []);
-    const rest = hasActiveFilter ? sorted.filter(matchesFilters) : sorted.filter(p => !heroIds.has(p.id)).filter(matchesFilters);
+    let rest = hasActiveFilter ? sorted.filter(matchesFilters) : sorted.filter(p => !heroIds.has(p.id)).filter(matchesFilters);
+    // Sem filtro: intercala matérias de concurso e Dicas de Estudo (2 concursos
+    // para cada dica, mantendo a ordem por data dentro de cada grupo), pra grade
+    // não ficar só com dicas quando elas forem as publicadas mais recentemente.
+    if (!hasActiveFilter){
+      const dicasR = rest.filter(p => p.categoria === "Dicas de Estudo");
+      const concR = rest.filter(p => p.categoria !== "Dicas de Estudo");
+      const mix = []; let ci = 0, di = 0;
+      while (ci < concR.length || di < dicasR.length){
+        for (let k = 0; k < 2 && ci < concR.length; k++) mix.push(concR[ci++]);
+        if (di < dicasR.length) mix.push(dicasR[di++]);
+      }
+      rest = mix;
+    }
 
     let html = "";
     if (heroSlides.length){
