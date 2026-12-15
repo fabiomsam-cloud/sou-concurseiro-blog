@@ -653,7 +653,6 @@
       ["noticia","Notícia"],
       ["dica-de-estudo","Dica de estudo"]
     ]);
-    html += '<div class="hint">Controla em qual seção do menu (Notícias/Dicas de Estudo) a matéria entra. Não mexe em Categoria nem UF.</div>';
     html += '<div class="row2" style="margin-top:14px;">';
     html += field_select("classificacao", "Destaque na home", post.classificacao || "recente", [
       ["manchete","Manchete (carrossel do topo)"],
@@ -663,13 +662,6 @@
     ]);
     html += field_text("ordem_destaque", "Ordem dentro do destaque (1 = primeiro, opcional)", post.ordem_destaque, "", "deixe em branco pra ordenar por mais recente");
     html += '</div>';
-    const manchCount = POSTS.filter(x => x.classificacao === "manchete" && x.id !== post.id).length;
-    const destCount = POSTS.filter(x => x.classificacao === "destaque" && x.id !== post.id).length;
-    html += '<div class="hint" id="destaque-count-hint">' +
-      'Marque Manchete/Destaque só se quiser forçar essa matéria numa das 5 vagas (senão, deixe "Publicação recente"). Hoje: <strong>'+manchCount+'/5</strong> Manchete, <strong>'+destCount+'/5</strong> Destaque.' +
-      (manchCount >= 5 || destCount >= 5 ? ' <span style="color:var(--danger)">No limite — marcar tira outra da lista.</span>' : '') +
-      ' Sem nenhuma marcada, o site usa as mais recentes automaticamente.' +
-    '</div>';
     html += '</div>';
 
     html += '<div class="form-card"><h3>Calendário do concurso</h3>';
@@ -684,12 +676,10 @@
       ["prova-realizada", "Prova realizada"],
       ["resultado-divulgado", "Resultado divulgado"]
     ]);
-    html += '<div class="hint">Alimenta o selo de status na página da matéria e a organização da página de Calendário de Concursos.</div>';
     html += '<div class="row2" style="margin-top:14px;">';
     html += field_text("previsao_edital", "Previsão de edital (texto livre, opcional)", post.previsao_edital, "", "ex: 1º semestre de 2026");
     html += field_date("data_edital", "Data do edital (quando já publicado)", post.data_edital);
     html += '</div>';
-    html += '<div class="hint" style="margin-top:6px;">Preencha "Previsão de edital" enquanto o edital ainda não saiu (texto livre); troque pela "Data do edital" exata assim que for publicado.</div>';
     html += '<div class="row3" style="margin-top:14px;">';
     html += field_date("data_inscricao_inicio", "Início das inscrições", post.data_inscricao_inicio);
     html += field_date("data_inscricao_fim", "Fim das inscrições", post.data_inscricao_fim);
@@ -698,14 +688,12 @@
     html += '<div class="row2" style="margin-top:14px;">';
     html += field_date("data_resultado", "Data do resultado", post.data_resultado);
     html += '</div>';
-    html += '<div class="hint" style="margin-top:6px;">Deixe em branco qualquer data que ainda não existe — a matéria e o Calendário de Concursos só mostram o que estiver preenchido.</div>';
     html += '</div>';
 
     html += '<div class="form-card"><h3>Mentoria Elite (banner na matéria)</h3>';
     html += field_select("mentoria_nome", "Mentoria vinculada", post.mentoria_nome || "", [
       ["", "Nenhuma / automático"]
     ].concat(MENTORIAS_CATALOGO.map(m => [m.nome, m.cat + " — " + m.nome])));
-    html += '<div class="hint">Escolhendo uma mentoria, o banner dela aparece sozinho na matéria (no meio do texto e no final) — não precisa colar nada no conteúdo. Deixando em "automático", o site usa o vínculo por concurso já configurado por fora (quando existir); sem nenhum dos dois, a matéria fica sem banner de mentoria.</div>';
     html += '</div>';
 
     html += '<div class="form-card"><h3>Conteúdo</h3>';
@@ -713,7 +701,6 @@
     html += field_textarea("resumo", "Resumo (aparece nos cards e na home)", post.resumo, 3);
     html += field_textarea("conteudo", "Corpo da matéria", post.conteudo, 14, "mono");
     html += '<button class="btn btn-sm" id="btn-insert-link" type="button" style="margin-top:8px;">🔗 Inserir link</button>';
-    html += '<div class="hint">"## " vira subtítulo · linha com "&lt;" é HTML puro · resto vira parágrafo. Selecione um texto e clique "Inserir link" pra linkar.</div>';
     html += '<div class="row2" style="margin-top:14px;">';
     html += field_text("highlight_num", "Número de destaque (opcional)", post.highlight_num, "", "ex: 400");
     html += field_text("highlight_label", "Legenda do destaque", post.highlight_label, "", "ex: vagas previstas");
@@ -729,7 +716,6 @@
 
     html += '<div class="form-card"><h3>SEO (metadados)</h3>';
     html += field_textarea("meta_descricao", "Meta descrição", post.meta_descricao, 2);
-    html += '<div class="hint">Usado no Google e ao compartilhar no WhatsApp/redes. Em branco, usa o Resumo. Ideal: até 155 caracteres.</div>';
     html += '<div class="meta-editor" id="meta-editor" style="margin-top:16px;">' + metaRowsHtml(post.metadados) + '</div>';
     html += '<button class="btn btn-sm" id="meta-add" type="button">+ Adicionar metadado</button>';
     html += '<div class="hint" style="margin-top:10px;">Pra tags extras além da descrição acima — ex: Property <code>article:description</code>, Content com o texto. Property é o nome da tag, Content é o valor dela.</div>';
@@ -775,7 +761,6 @@
     '</div></div>';
 
     html += '<div class="form-card"><h3>Também nessa cobertura (relacionados)</h3>';
-    html += '<div class="rel-explainer"><span class="ico">🔗</span><div>Aparece na matéria em "Também nessa cobertura", levando pra outras matérias relacionadas (ex: a pilar e as satélites do mesmo concurso). Busque abaixo e clique pra vincular; se a matéria ainda não existir no blog, use "Adicionar item em branco".</div></div>';
     html += '<div class="rel-search-wrap">' +
       '<input type="text" id="rel-search" class="rel-search-input" placeholder="🔍 Buscar matéria existente por título, ID ou concurso...">' +
       '<div class="rel-search-results" id="rel-search-results"></div>' +
@@ -832,14 +817,6 @@
     $("#img-file-thumb").addEventListener("change", (e) => uploadImage(e.target.files[0], isNew ? $("#id").value : post.id, {
       inputId: "imagem_miniatura", previewId: "img-preview-thumb", statusId: "img-upload-status-thumb", emptyLabel: "Usa a de capa"
     }));
-    $("#classificacao").addEventListener("change", () => {
-      const val = $("#classificacao").value;
-      const mc = POSTS.filter(x => x.classificacao === "manchete" && x.id !== post.id).length + (val === "manchete" ? 1 : 0);
-      const dc = POSTS.filter(x => x.classificacao === "destaque" && x.id !== post.id).length + (val === "destaque" ? 1 : 0);
-      $("#destaque-count-hint").innerHTML = 'Marque Manchete/Destaque só se quiser forçar essa matéria numa das 5 vagas (senão, deixe "Publicação recente"). Com essa escolha: <strong>'+mc+'/5</strong> Manchete, <strong>'+dc+'/5</strong> Destaque.' +
-        (mc > 5 || dc > 5 ? ' <span style="color:var(--danger)">Passou do limite — a de ordem mais alta fica de fora.</span>' : '') +
-        ' Sem nenhuma marcada, o site usa as mais recentes automaticamente.';
-    });
     $("#btn-insert-link").addEventListener("click", insertLinkIntoConteudo);
     $("#btn-save").addEventListener("click", () => savePost(isNew, post.id));
     if (isNew) $("#id").addEventListener("input", () => { $("#id").value = slugify($("#id").value); });
